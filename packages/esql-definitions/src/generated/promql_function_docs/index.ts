@@ -11,6 +11,7 @@
 import type { DefinitionDocs } from '../../definition_types';
 
 import absDocs from './abs';
+import absentDocs from './absent';
 import absentOverTimeDocs from './absent_over_time';
 import acosDocs from './acos';
 import acoshDocs from './acosh';
@@ -97,6 +98,7 @@ import yearDocs from './year';
 
 export const promqlFunctionDocs: Record<string, DefinitionDocs> = {
   abs: absDocs,
+  absent: absentDocs,
   absent_over_time: absentOverTimeDocs,
   acos: acosDocs,
   acosh: acoshDocs,
