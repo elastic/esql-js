@@ -26,10 +26,16 @@ export const METADATA_FIELDS = [
   '_source',
   '_version',
 
-  // Other
-  '_tsid',
-
   // Gated
   '_slice',
   '_tier',
+];
+
+export const CPS_METADATA_FIELDS = [
+  '_project._id',
+  '_project._alias',
+  '_project._type',
+  '_project._organization',
+  '_project._csp',
+  '_project._region',
 ];
