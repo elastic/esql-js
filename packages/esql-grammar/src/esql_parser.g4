@@ -83,11 +83,11 @@ processingCommand
     | mmrCommand
     | highlightCommand
     | denseVectorCommand
+    | describeCommand
     // in development
     | lookupCommand
     | dedupCommand
     | fillNullCommand
-    | describeCommand
     | intoCommand
     | nestedExpandCommand
     ;
@@ -409,7 +409,7 @@ tsCollapseCommand
     ;
 
 describeCommand
-    : DEV_DESCRIBE
+    : DESCRIBE
     ;
 
 //
@@ -424,7 +424,7 @@ dedupCommand
     ;
 
 intoCommand
-    : DEV_INTO indexPattern
+    : DEV_INTO indexPattern commandNamedParameters
     ;
 
 highlightCommand

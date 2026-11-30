@@ -11,6 +11,7 @@
 import type { PromqlFunctionDefinition } from '../../definition_types';
 
 import absDefinition from './abs';
+import absentDefinition from './absent';
 import absentOverTimeDefinition from './absent_over_time';
 import acosDefinition from './acos';
 import acoshDefinition from './acosh';
@@ -97,6 +98,7 @@ import yearDefinition from './year';
 
 export const promqlFunctionDefinitions: PromqlFunctionDefinition[] = [
   absDefinition,
+  absentDefinition,
   absentOverTimeDefinition,
   acosDefinition,
   acoshDefinition,
