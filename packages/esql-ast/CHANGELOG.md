@@ -1,5 +1,15 @@
 # @elastic/esql-ast
 
+## 4.45.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.45.0
+  - @elastic/esql-definitions@4.45.0
+  - @elastic/esql-grammar@4.45.0
+  - @elastic/esql-promql-grammar@4.45.0
+
 ## 4.44.0
 
 ### Patch Changes
