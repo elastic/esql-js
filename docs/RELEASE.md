@@ -70,15 +70,11 @@ The following secrets must be configured in the repository settings:
 |---|---|
 | `NPM_TOKEN` | Authenticates `pnpm changeset:publish` against the npm registry. Must have publish access to the `@elastic` scope. |
 | `GITHUB_TOKEN` | Automatically provided by GitHub Actions. Used to open the version PR and create GitHub Releases. No manual setup needed. |
-| `VSCE_PAT` | Publishes the VS Code extension to the VS Code Marketplace. An Azure DevOps PAT of a member of the `Elastic` Marketplace publisher, with organization **All accessible organizations** and scope **Marketplace (Manage)**. |
 | `OVSX_PAT` | Publishes the VS Code extension to Open VSX. An access token of a member of the `Elastic` Open VSX namespace. |
 
 `NPM_TOKEN` is passed to the Changesets action, which writes it into `~/.npmrc` before publishing; pnpm reads the registry auth token from there.
 
-`VSCE_PAT` stops working on **December 1, 2026**, when Azure DevOps retires global PATs; Marketplace publishing does not accept organization-scoped PATs. Before then, switch the **Publish to VS Code Marketplace** step to one of:
-
-- **Trusted publishing:** `vsce publish --oidc`, with `id-token: write` on the job and a trust policy for this workflow registered on the Marketplace. It needs no secret. `vsce` already supports it, but as of October 2026 the Marketplace does not ([microsoft/vscode-vsce#1275](https://github.com/microsoft/vscode-vsce/issues/1275)).
-- **Microsoft Entra ID:** sign in with [`azure/login`](https://github.com/Azure/login) over OIDC as a managed identity that is a member of the `Elastic` publisher, then run `vsce publish --azure-credential`. See [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+The VS Code Marketplace needs no secret: the extension is published with [trusted publishing](https://devblogs.microsoft.com/blog/trusted-publishing-visual-studio-marketplace/) (`vsce publish --oidc`). It requires a policy on the [`Elastic` publisher](https://marketplace.visualstudio.com/manage/publishers/Elastic) under **Trusted Publishing**, with owner `elastic`, repository `esql-js`, and workflow `release.yml`.
 
 ---
 
