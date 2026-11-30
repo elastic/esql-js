@@ -1,5 +1,19 @@
 # @elastic/esql-parser
 
+## 4.45.0
+
+### Patch Changes
+
+- [#305](https://github.com/elastic/esql-js/pull/305) [`3404c1f`](https://github.com/elastic/esql-js/commit/3404c1fd8b10ace10998191cbedbb936d8dae1ed) Thanks [@vadimkibana](https://github.com/vadimkibana)! - Report ES|QL and PromQL syntax error columns relative to the error's line instead of the start of the query.
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.45.0
+  - @elastic/esql-definitions@4.45.0
+  - @elastic/esql-grammar@4.45.0
+  - @elastic/esql-promql-grammar@4.45.0
+  - @elastic/esql-traversal@4.45.0
+  - @elastic/esql-ast@4.45.0
+
 ## 4.44.0
 
 ### Minor Changes
