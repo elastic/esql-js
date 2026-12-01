@@ -27,6 +27,7 @@ import type {
   ESQLAstHighlightCommand,
   ESQLAstDenseVectorCommand,
   ESQLAstFillNullCommand,
+  ESQLAstIntoCommand,
   ESQLAstRerankCommand,
   ESQLAstTsInfoCommand,
   ESQLAstUriPartsCommand,
@@ -663,6 +664,12 @@ export class DenseVectorCommandVisitorContext<
   Methods extends VisitorMethods = VisitorMethods,
   Data extends SharedData = SharedData,
 > extends CommandVisitorContext<Methods, Data, ESQLAstDenseVectorCommand> {}
+
+// INTO <indexPattern> [WITH <map>]
+export class IntoCommandVisitorContext<
+  Methods extends VisitorMethods = VisitorMethods,
+  Data extends SharedData = SharedData,
+> extends CommandVisitorContext<Methods, Data, ESQLAstIntoCommand> {}
 
 // Expressions -----------------------------------------------------------------
 
