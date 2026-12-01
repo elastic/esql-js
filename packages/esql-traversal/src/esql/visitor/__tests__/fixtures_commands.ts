@@ -11,6 +11,7 @@ import type {
   ESQLAstCompletionCommand,
   ESQLAstDenseVectorCommand,
   ESQLAstFillNullCommand,
+  ESQLAstIntoCommand,
   ESQLAstIpLocationCommand,
   ESQLAstItem,
   ESQLAstJoinCommand,
@@ -377,4 +378,23 @@ export const fromFillNull = (): ESQLAstQueryExpression => {
   };
 
   return Builder.expression.query([from(), fillNull, limit(10)]);
+};
+
+// FROM index | LIMIT 10 | INTO dest WITH {"collisions": "replace"}
+export const fromInto = (): ESQLAstQueryExpression => {
+  const destination = expr.source.index('dest');
+  const namedParameters = expr.map({
+    entries: [expr.entry('collisions', expr.literal.string('replace'))],
+  });
+
+  const into: ESQLAstIntoCommand = {
+    ...Builder.command({
+      name: 'into',
+      args: [destination, Builder.option({ name: 'with', args: [namedParameters] })],
+    }),
+    destination,
+    namedParameters,
+  };
+
+  return Builder.expression.query([from(), limit(10), into]);
 };
