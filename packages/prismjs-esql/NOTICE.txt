@@ -1,7 +1,7 @@
 @elastic/prismjs-esql (Prism.js and Refractor syntax highlighting support for ES|QL).
 Copyright 2026 Elasticsearch B.V.
 
-The PromQL grammar is bundled from refractor, which redistributes the Prism language grammar.
+Third-party license notice for the bundled Prism PromQL grammar (via refractor).
 
 (The MIT License)
 
