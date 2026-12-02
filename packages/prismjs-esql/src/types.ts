@@ -26,7 +26,6 @@ export interface PrismGlobal {
 interface PrismTokenizeEnvironment {
   code: string;
   grammar: PrismLanguageDefinition;
-  language: string;
   tokens: unknown[];
 }
 

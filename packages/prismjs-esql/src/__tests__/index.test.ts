@@ -10,7 +10,7 @@
 import { refractor } from 'refractor';
 import type { Syntax } from 'refractor';
 import type { Root, Element } from 'hast';
-import { esql, promql } from '..';
+import { esql } from '..';
 
 refractor.register(esql as Syntax);
 
@@ -95,15 +95,17 @@ test('named operators', () => {
   expect(tokens).toMatchSnapshot();
 });
 
-test('registers ordinary ES|QL without a PromQL grammar', () => {
-  const prism = { languages: {} };
+test('registers an alias for ES|QL without a separate PromQL grammar', () => {
+  const prism = { languages: {} } as Parameters<typeof esql>[0];
 
   expect(() => esql(prism)).not.toThrow();
   expect(prism.languages).toHaveProperty('esql.command');
+  expect(prism.languages.promql).toBe(prism.languages.esql);
+  esql(prism);
+  expect(prism.languages.promql).toBe(prism.languages.esql);
 });
 
 test('highlights the PromQL expression within an ES|QL pipeline', () => {
-  expect(refractor.registered('promql')).toBe(false);
   const tokens = tokenize(`SET exemplars = true;
 /* example */ PROMQL index="cluster|metrics-*", metrics-otel-* step=1m error_rate=(
   rate(requests_total{status=~"500|503#retry"}[5m])
@@ -153,12 +155,32 @@ test('ends a nested PROMQL expression at the enclosing EXPLAIN parenthesis', () 
   expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
 });
 
-test('highlights standalone PromQL with its own grammar', () => {
-  refractor.register(promql as Syntax);
-  const tokens = walk(
-    '',
-    refractor.highlight('sum by (service) (rate(requests_total[5m]))', 'promql')
-  );
+test.each([
+  'sum by (service) (rate(requests_total[5m]))',
+  'sort(rate(requests_total[5m]))',
+  'rate(requests_total{job=~"api|worker"}[5m])',
+])('highlights standalone PromQL tagged as ES|QL (%s)', (query) => {
+  const tokens = tokenize(query);
 
   expect(tokens).toContainEqual(['5m', 'token+context-range.token+range-duration+number']);
+});
+
+test.each(['SORT (score)', '| SORT (score)'])('preserves ES|QL command fragments (%s)', (query) => {
+  expect(tokenize(query)).toContainEqual(['SORT', 'token+command+keyword']);
+});
+
+test.each(['rate(requests_total[5m])', 'PROMQL rate(requests_total[5m]) | LIMIT 10'])(
+  'highlights the promql alias exactly like esql (%s)',
+  (query) => {
+    expect(refractor.highlight(query, 'promql')).toEqual(refractor.highlight(query, 'esql'));
+  }
+);
+
+test('preserves a PromQL grammar registered by the caller', () => {
+  const existing = { function: /rate/ };
+  const prism = { languages: { promql: existing } };
+
+  esql(prism);
+
+  expect(prism.languages.promql).toBe(existing);
 });
