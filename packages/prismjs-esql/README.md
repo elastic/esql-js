@@ -1,6 +1,6 @@
 # `@elastic/prismjs-esql`
 
-ES|QL grammar for [Prism.js](https://prismjs.com/) and [refractor](https://github.com/wooorm/refractor).
+ES|QL and PromQL grammars for [Prism.js](https://prismjs.com/) and [refractor](https://github.com/wooorm/refractor).
 
 ## Install
 
@@ -13,13 +13,13 @@ npm install @elastic/prismjs-esql
 ### With refractor
 
 ```js
-import { register } from 'refractor';
+import { refractor } from 'refractor';
 import { esql } from '@elastic/prismjs-esql';
 
-register(esql);
+refractor.register(esql);
 
-// Highlight a snippet
-const result = refractor.highlight('FROM index | WHERE x > 100', 'esql');
+const esqlSnippet = refractor.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', 'esql');
+const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'esql');
 ```
 
 ### With Prism.js
@@ -28,10 +28,17 @@ const result = refractor.highlight('FROM index | WHERE x > 100', 'esql');
 import Prism from 'prismjs';
 import { esql } from '@elastic/prismjs-esql';
 
-Prism.languages.esql = esql.languages.esql;
+esql(Prism);
 
-const html = Prism.highlight('FROM index | WHERE x > 100', Prism.languages.esql, 'esql');
+const esqlHtml = Prism.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', Prism.languages.esql, 'esql');
+const promqlHtml = Prism.highlight('rate(requests_total[5m])', Prism.languages.esql, 'esql');
 ```
+
+Use `esql` for ES|QL snippets, standalone PromQL expressions, and ES|QL pipelines that start with the `PROMQL` command.
+Markdown renderers can also use `promql` as a fence label for the same highlighter. An existing `promql` registration
+continues to take precedence for that label.
+
+PromQL detection uses Prism's tokenization hooks, which run through `Prism.highlight` and compatible renderers.
 
 ## Licence
 
