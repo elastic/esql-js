@@ -9,9 +9,11 @@
 
 import { refractor } from 'refractor';
 import type { Syntax } from 'refractor';
+import promql from 'refractor/promql';
 import type { Root, Element } from 'hast';
 import { esql } from '..';
 
+refractor.register(promql);
 refractor.register(esql as Syntax);
 
 type Token = [text: string, type: string];
@@ -93,4 +95,64 @@ test('named operators', () => {
 
   expect(tokens).toContainEqual(['NOT', 'token+named-unary-operator+keyword']);
   expect(tokens).toMatchSnapshot();
+});
+
+test('registers ordinary ES|QL without a PromQL grammar', () => {
+  const prism = { languages: {} };
+
+  expect(() => esql(prism)).not.toThrow();
+  expect(prism.languages).toHaveProperty('esql.command');
+});
+
+test('highlights standalone PromQL with its own grammar', () => {
+  const tokens = walk(
+    '',
+    refractor.highlight('sum by (service) (rate(requests_total[5m]))', 'promql')
+  );
+
+  expect(tokens).toContainEqual(['5m', 'token+context-range.token+range-duration+number']);
+});
+
+test('highlights the PromQL expression within an ES|QL pipeline', () => {
+  const tokens = tokenize(`SET exemplars = true;
+/* example */ PROMQL index="cluster|metrics-*", metrics-otel-* step=1m error_rate=(
+  rate(requests_total{status=~"500|503#retry"}[5m])
+  # this pipe | is part of a comment
+)
+| WHERE error_rate > 0.15`);
+
+  expect(tokens).toContainEqual(['PROMQL', 'token+promql-command.token+command+keyword']);
+  expect(tokens).toContainEqual(['"cluster|metrics-*"', 'token+promql-command.token+string']);
+  expect(tokens).toContainEqual([
+    'rate',
+    'token+promql-command.token+promql-expression.token+function',
+  ]);
+  expect(tokens).toContainEqual([
+    '"500|503#retry"',
+    'token+promql-command.token+promql-expression.token+context-labels.token+label-value+attr-value',
+  ]);
+  expect(tokens).toContainEqual([
+    '# this pipe | is part of a comment',
+    'token+promql-command.token+promql-expression.token+comment',
+  ]);
+  expect(tokens).toContainEqual(['WHERE', 'token+command+keyword']);
+});
+
+test('highlights an unwrapped expression with ES|QL parameters', () => {
+  const tokens = tokenize('promql step=1m rate(requests_total[?_tend - ?_tstart]) | LIMIT 10');
+
+  for (const parameter of ['?_tend', '?_tstart']) {
+    expect(tokens).toContainEqual([
+      parameter,
+      'token+promql-command.token+promql-expression.token+variable',
+    ]);
+  }
+  expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
+});
+
+test('keeps PromQL-looking text in ES|QL comments and strings', () => {
+  const tokens = tokenize('/* ; PROMQL rate(x[5m]) */ ROW text = "; PROMQL up" | LIMIT 1');
+
+  expect(tokens).toContainEqual(['/* ; PROMQL rate(x[5m]) */', 'token+multiline-comment+comment']);
+  expect(tokens).toContainEqual(['"; PROMQL up"', 'token+string']);
 });

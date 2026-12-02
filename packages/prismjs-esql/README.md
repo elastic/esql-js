@@ -13,13 +13,15 @@ npm install @elastic/prismjs-esql
 ### With refractor
 
 ```js
-import { register } from 'refractor';
+import { refractor } from 'refractor';
+import promql from 'refractor/promql';
 import { esql } from '@elastic/prismjs-esql';
 
-register(esql);
+refractor.register(promql);
+refractor.register(esql);
 
-// Highlight a snippet
-const result = refractor.highlight('FROM index | WHERE x > 100', 'esql');
+const esqlSnippet = refractor.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', 'esql');
+const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'promql');
 ```
 
 ### With Prism.js
@@ -28,10 +30,16 @@ const result = refractor.highlight('FROM index | WHERE x > 100', 'esql');
 import Prism from 'prismjs';
 import { esql } from '@elastic/prismjs-esql';
 
-Prism.languages.esql = esql.languages.esql;
+// Load the PromQL grammar on this Prism instance before registering ES|QL.
+globalThis.Prism = Prism;
+await import('prismjs/components/prism-promql.js');
+esql(Prism);
 
-const html = Prism.highlight('FROM index | WHERE x > 100', Prism.languages.esql, 'esql');
+const html = Prism.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', Prism.languages.esql, 'esql');
 ```
+
+Register PromQL before ES|QL to highlight PromQL expressions in the ES|QL `PROMQL` command.
+The PromQL grammar is optional for regular ES|QL highlighting.
 
 ## Licence
 

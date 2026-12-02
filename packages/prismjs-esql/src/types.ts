@@ -28,5 +28,7 @@ export type PrismTokenizerRuleShorthand = RegExp;
 export interface PrismTokenizerRule {
   pattern: RegExp;
   greedy?: true;
+  lookbehind?: true;
+  inside?: PrismLanguageDefinition;
   alias?: string[];
 }
