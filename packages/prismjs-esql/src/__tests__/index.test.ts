@@ -10,6 +10,7 @@
 import { refractor } from 'refractor';
 import type { Syntax } from 'refractor';
 import type { Root, Element } from 'hast';
+import promql from 'refractor/promql';
 import { esql } from '..';
 
 refractor.register(esql as Syntax);
@@ -183,4 +184,39 @@ test('preserves a PromQL grammar registered by the caller', () => {
   esql(prism);
 
   expect(prism.languages.promql).toBe(existing);
+});
+
+test.each(['MV_COUNT(a) > 1', 'ABS(x)', 'field IN (1, 2)', 'x > 100'])(
+  'keeps ES|QL expressions without a command as ES|QL (%s)',
+  (query) => {
+    // A copy of the grammar skips the PromQL hook and gives plain ES|QL output.
+    const plainEsql = { ...refractor.languages.esql };
+
+    expect(refractor.highlight(query, 'esql')).toEqual(refractor.highlight(query, plainEsql));
+  }
+);
+
+describe('standalone PromQL', () => {
+  const languages: Parameters<typeof promql>[0]['languages'] = {};
+  promql({ languages });
+  const highlightPromql = (query: string) => refractor.highlight(query, languages.promql);
+
+  test.each(['up{job="api"}', '{__name__="up"}', 'sum without (instance) (up)'])(
+    'highlights PromQL syntax under both labels (%s)',
+    (query) => {
+      expect(refractor.highlight(query, 'esql')).toEqual(highlightPromql(query));
+      expect(refractor.highlight(query, 'promql')).toEqual(highlightPromql(query));
+    }
+  );
+
+  test('highlights any expression under the promql label', () => {
+    expect(refractor.highlight('up == 1', 'promql')).toEqual(highlightPromql('up == 1'));
+  });
+});
+
+test('ends PROMQL options at a comparison with a bare metric', () => {
+  const tokens = tokenize('PROMQL step=1m up == 0 | LIMIT 1');
+
+  expect(tokens).toContainEqual(['==', 'token+operator']);
+  expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
 });

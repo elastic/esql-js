@@ -35,15 +35,33 @@ const trivia = /^(?:\s|\/[/*])/;
 const optionName = /^(?:\??\w+$|["\x60])/;
 const delimiter = /^[(),;=|]$/;
 const parameter = /^\?\w*$/;
+const rangeSelector = /\[\d+(?:ms|[smhdwy])/;
+const labelMatcher = /\{[A-Za-z_]/;
+const labelName = /^[A-Za-z_]/;
+const groupingModifier = /^(?:by|without)$/i;
 
-function isStandalonePromql(tokens: RegExpExecArray[]): boolean {
+// Range selectors, label matchers and grouping modifiers have no ES|QL meaning.
+function isPromqlSyntax(text: string, next: string | undefined): boolean {
+  return (
+    rangeSelector.test(text) ||
+    labelMatcher.test(text) ||
+    (text.endsWith('{') && labelName.test(next ?? '')) ||
+    (groupingModifier.test(text) && next === '(')
+  );
+}
+
+function isStandalonePromql(tokens: RegExpExecArray[], language: string | undefined): boolean {
   const first = tokens[0]?.[0];
   if (!first || tokens.some(([text]) => text === '|')) {
     return false;
   }
   // PromQL's sort() function shares its name with an ES|QL command.
+  if (esqlCommandStarts.has(first.toUpperCase()) && !(first === 'sort' && tokens[1]?.[0] === '(')) {
+    return false;
+  }
+  // Without a command, the text could also be an ES|QL expression such as ABS(x) > 1.
   return (
-    !esqlCommandStarts.has(first.toUpperCase()) || (first === 'sort' && tokens[1]?.[0] === '(')
+    language === 'promql' || tokens.some(([text], i) => isPromqlSyntax(text, tokens[i + 1]?.[0]))
   );
 }
 
@@ -70,8 +88,13 @@ function expressionRange(
   cursor++;
 
   // Options have scalar or comma-separated values. An opening parenthesis
-  // after an assignment starts the named result expression.
-  while (optionName.test(text() ?? '') && tokens[cursor + 1]?.[0] === '=') {
+  // after an assignment starts the named result expression. A second "="
+  // makes a PromQL comparison such as `up == 0` instead.
+  while (
+    optionName.test(text() ?? '') &&
+    tokens[cursor + 1]?.[0] === '=' &&
+    tokens[cursor + 2]?.[0] !== '='
+  ) {
     cursor += 2;
     const value = text();
     if (value === undefined || delimiter.test(value)) {
@@ -122,9 +145,9 @@ export function registerPromqlHighlighting(prism: PrismGlobal): void {
     if (env.grammar !== prism.languages.esql) {
       return;
     }
-    const { code, grammar } = env;
+    const { code, grammar, language } = env;
     const lexemes = [...code.matchAll(lexeme)].filter(([text]) => !trivia.test(text));
-    if (isStandalonePromql(lexemes)) {
+    if (isStandalonePromql(lexemes, language)) {
       env.tokens = tokenize(code, promqlGrammar);
       return;
     }
