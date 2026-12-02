@@ -15,43 +15,40 @@ import {
   namedBinaryOperatorNames,
   namedUnaryOperatorNames,
 } from '@elastic/esql-definitions/keywords';
-import { embeddedPromql } from './promql';
-import type { PrismLanguageDefinition, RefractorLanguageDefinition } from './types';
+import { registerEmbeddedPromql } from './embedded_promql';
+
+export { promql } from './promql';
+import type { RefractorLanguageDefinition } from './types';
 
 const keywords = [...optionNames, ...sortModifierNames];
 
-const protectedTokens = {
-  // Single line comment: // comment
-  comment: {
-    pattern: /\/\/.*/,
-    greedy: true,
-  },
-
-  // Slash-star multiline comments: /* comment */
-  'multiline-comment': {
-    pattern: /\/\*[\s\S]*?\*\//,
-    greedy: true,
-    alias: ['comment'],
-  },
-
-  // Triple quoted strings: """string"""
-  'triple-quoted-string': {
-    pattern: /"""(?:\\.|[^\\"])*"""/,
-    greedy: true,
-    alias: ['string'],
-  },
-
-  // Single quoted strings: "string"
-  string: {
-    pattern: /"(?:\\.|[^\\"])*"/,
-    greedy: true,
-  },
-} satisfies PrismLanguageDefinition;
-
 export const esql: RefractorLanguageDefinition = function esql(Prism) {
-  const grammar: PrismLanguageDefinition = {
-    ...protectedTokens,
+  Prism.languages.esql = {
+    // Single line comment: // comment
+    comment: {
+      pattern: /\/\/.*/,
+      greedy: true,
+    },
 
+    // Slash-star multiline comments: /* comment */
+    'multiline-comment': {
+      pattern: /\/\*[\s\S]*?\*\//,
+      greedy: true,
+      alias: ['comment'],
+    },
+
+    // Triple quoted strings: """string"""
+    'triple-quoted-string': {
+      pattern: /"""(?:\\.|[^\\"])*"""/,
+      greedy: true,
+      alias: ['string'],
+    },
+
+    // Single quoted strings: "string"
+    string: {
+      pattern: /"(?:\\.|[^\\"])*"/,
+      greedy: true,
+    },
     // ES|LQ params: "?paramName", "?1", "?"
     variable: /\?\w{1,999}/,
 
@@ -108,15 +105,7 @@ export const esql: RefractorLanguageDefinition = function esql(Prism) {
     punctuation: /\||,|\(|\)|\[|\]|\{|\}/,
   };
 
-  const promql = Prism.languages.promql;
-  Prism.languages.esql = promql
-    ? {
-        // Existing strings and comments take precedence over command detection.
-        ...protectedTokens,
-        'promql-command': embeddedPromql(grammar, promql),
-        ...grammar,
-      }
-    : grammar;
+  registerEmbeddedPromql(Prism);
 } as RefractorLanguageDefinition;
 
 esql.displayName = 'esql';

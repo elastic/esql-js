@@ -17,6 +17,17 @@ export interface PrismGlobal {
   languages: {
     [language: string]: PrismLanguageDefinition;
   };
+  tokenize?(code: string, grammar: PrismLanguageDefinition): unknown[];
+  hooks?: {
+    add(name: 'after-tokenize', callback: (env: PrismTokenizeEnvironment) => void): void;
+  };
+}
+
+interface PrismTokenizeEnvironment {
+  code: string;
+  grammar: PrismLanguageDefinition;
+  language: string;
+  tokens: unknown[];
 }
 
 export interface PrismLanguageDefinition {
@@ -28,7 +39,5 @@ export type PrismTokenizerRuleShorthand = RegExp;
 export interface PrismTokenizerRule {
   pattern: RegExp;
   greedy?: true;
-  lookbehind?: true;
-  inside?: PrismLanguageDefinition;
   alias?: string[];
 }

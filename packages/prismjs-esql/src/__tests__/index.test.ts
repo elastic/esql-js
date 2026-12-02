@@ -9,11 +9,9 @@
 
 import { refractor } from 'refractor';
 import type { Syntax } from 'refractor';
-import promql from 'refractor/promql';
 import type { Root, Element } from 'hast';
-import { esql } from '..';
+import { esql, promql } from '..';
 
-refractor.register(promql);
 refractor.register(esql as Syntax);
 
 type Token = [text: string, type: string];
@@ -104,37 +102,25 @@ test('registers ordinary ES|QL without a PromQL grammar', () => {
   expect(prism.languages).toHaveProperty('esql.command');
 });
 
-test('highlights standalone PromQL with its own grammar', () => {
-  const tokens = walk(
-    '',
-    refractor.highlight('sum by (service) (rate(requests_total[5m]))', 'promql')
-  );
-
-  expect(tokens).toContainEqual(['5m', 'token+context-range.token+range-duration+number']);
-});
-
 test('highlights the PromQL expression within an ES|QL pipeline', () => {
+  expect(refractor.registered('promql')).toBe(false);
   const tokens = tokenize(`SET exemplars = true;
 /* example */ PROMQL index="cluster|metrics-*", metrics-otel-* step=1m error_rate=(
   rate(requests_total{status=~"500|503#retry"}[5m])
   # this pipe | is part of a comment
+  // this pipe | is an ES|QL comment
 )
 | WHERE error_rate > 0.15`);
 
-  expect(tokens).toContainEqual(['PROMQL', 'token+promql-command.token+command+keyword']);
-  expect(tokens).toContainEqual(['"cluster|metrics-*"', 'token+promql-command.token+string']);
-  expect(tokens).toContainEqual([
-    'rate',
-    'token+promql-command.token+promql-expression.token+function',
-  ]);
+  expect(tokens).toContainEqual(['PROMQL', 'token+command+keyword']);
+  expect(tokens).toContainEqual(['"cluster|metrics-*"', 'token+string']);
+  expect(tokens).toContainEqual(['rate', 'token+function']);
   expect(tokens).toContainEqual([
     '"500|503#retry"',
-    'token+promql-command.token+promql-expression.token+context-labels.token+label-value+attr-value',
+    'token+context-labels.token+label-value+attr-value',
   ]);
-  expect(tokens).toContainEqual([
-    '# this pipe | is part of a comment',
-    'token+promql-command.token+promql-expression.token+comment',
-  ]);
+  expect(tokens).toContainEqual(['# this pipe | is part of a comment', 'token+comment']);
+  expect(tokens).toContainEqual(['// this pipe | is an ES|QL comment', 'token+comment']);
   expect(tokens).toContainEqual(['WHERE', 'token+command+keyword']);
 });
 
@@ -142,10 +128,7 @@ test('highlights an unwrapped expression with ES|QL parameters', () => {
   const tokens = tokenize('promql step=1m rate(requests_total[?_tend - ?_tstart]) | LIMIT 10');
 
   for (const parameter of ['?_tend', '?_tstart']) {
-    expect(tokens).toContainEqual([
-      parameter,
-      'token+promql-command.token+promql-expression.token+variable',
-    ]);
+    expect(tokens).toContainEqual([parameter, 'token+variable']);
   }
   expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
 });
@@ -155,4 +138,27 @@ test('keeps PromQL-looking text in ES|QL comments and strings', () => {
 
   expect(tokens).toContainEqual(['/* ; PROMQL rate(x[5m]) */', 'token+multiline-comment+comment']);
   expect(tokens).toContainEqual(['"; PROMQL up"', 'token+string']);
+});
+
+test('preserves ES|QL text in backtick identifiers', () => {
+  const tokens = tokenize('ROW field = `text; PROMQL rate(foo[5m])`');
+
+  expect(tokens.some(([, type]) => type.includes('range-duration'))).toBe(false);
+});
+
+test('ends a nested PROMQL expression at the enclosing EXPLAIN parenthesis', () => {
+  const tokens = tokenize('EXPLAIN (PROMQL rate(requests_total[5m])) | LIMIT 10');
+
+  expect(tokens).toContainEqual(['5m', 'token+context-range.token+range-duration+number']);
+  expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
+});
+
+test('highlights standalone PromQL with its own grammar', () => {
+  refractor.register(promql as Syntax);
+  const tokens = walk(
+    '',
+    refractor.highlight('sum by (service) (rate(requests_total[5m]))', 'promql')
+  );
+
+  expect(tokens).toContainEqual(['5m', 'token+context-range.token+range-duration+number']);
 });

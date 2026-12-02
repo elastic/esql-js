@@ -1,6 +1,6 @@
 # `@elastic/prismjs-esql`
 
-ES|QL grammar for [Prism.js](https://prismjs.com/) and [refractor](https://github.com/wooorm/refractor).
+ES|QL and PromQL grammars for [Prism.js](https://prismjs.com/) and [refractor](https://github.com/wooorm/refractor).
 
 ## Install
 
@@ -14,11 +14,10 @@ npm install @elastic/prismjs-esql
 
 ```js
 import { refractor } from 'refractor';
-import promql from 'refractor/promql';
-import { esql } from '@elastic/prismjs-esql';
+import { esql, promql } from '@elastic/prismjs-esql';
 
-refractor.register(promql);
 refractor.register(esql);
+refractor.register(promql);
 
 const esqlSnippet = refractor.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', 'esql');
 const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'promql');
@@ -28,18 +27,18 @@ const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'promql');
 
 ```js
 import Prism from 'prismjs';
-import { esql } from '@elastic/prismjs-esql';
+import { esql, promql } from '@elastic/prismjs-esql';
 
-// Load the PromQL grammar on this Prism instance before registering ES|QL.
-globalThis.Prism = Prism;
-await import('prismjs/components/prism-promql.js');
 esql(Prism);
+promql(Prism);
 
-const html = Prism.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', Prism.languages.esql, 'esql');
+const esqlHtml = Prism.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', Prism.languages.esql, 'esql');
+const promqlHtml = Prism.highlight('rate(requests_total[5m])', Prism.languages.promql, 'promql');
 ```
 
-Register PromQL before ES|QL to highlight PromQL expressions in the ES|QL `PROMQL` command.
-The PromQL grammar is optional for regular ES|QL highlighting.
+Register `esql` to highlight expressions inside the ES|QL `PROMQL` command. Register `promql` to highlight standalone
+expressions. Both use the same PromQL grammar and can be registered independently. Mixed-language highlighting uses
+Prism’s tokenization hooks, which run through `Prism.highlight` and compatible renderers.
 
 ## Licence
 
