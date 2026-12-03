@@ -1,5 +1,7 @@
 # @elastic/pretty-printer
 
+## 4.46.0
+
 ## 4.45.0
 
 ## 4.44.0
