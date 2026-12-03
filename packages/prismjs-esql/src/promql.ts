@@ -29,15 +29,7 @@ import type { PrismGlobal, PrismLanguageDefinition } from './types';
 export const promqlGrammar: PrismLanguageDefinition = (() => {
   const languages: PrismGlobal['languages'] = {};
   promql({ languages });
-  const grammar = languages.promql;
-  // refractor only treats a `#` at the start of a line as a comment. In PromQL
-  // any `#` outside a string starts a comment, so skip the code and strings
-  // before it on the same line.
-  grammar.comment = {
-    pattern: /^((?:[^#"'`\r\n]|"(?:\\.|[^\\"\r\n])*"|'(?:\\.|[^\\'\r\n])*'|`[^`\r\n]*`)*)#.*/m,
-    lookbehind: true,
-  };
-  return grammar;
+  return languages.promql;
 })();
 
 type Rules = Record<string, RegExp>;

@@ -209,18 +209,6 @@ describe('PromQL outside the PROMQL command', () => {
   });
 });
 
-test.each(['esql', 'promql'])('highlights a PromQL comment after code (%s)', (language) => {
-  const query = `sum(rate(requests_total{job="a#b", path='/#'}[5m])) # per second
-up # it's up`;
-  const code = language === 'esql' ? `PROMQL step=1m ${query}` : query;
-  const tokens = walk('', refractor.highlight(code, language));
-
-  expect(tokens).toContainEqual(['# per second', 'token+comment']);
-  expect(tokens).toContainEqual(["# it's up", 'token+comment']);
-  expect(tokens).toContainEqual(['"a#b"', 'token+context-labels.token+label-value+attr-value']);
-  expect(tokens).toContainEqual(["'/#'", 'token+context-labels.token+label-value+attr-value']);
-});
-
 test('ends PROMQL options at a comparison with a bare metric', () => {
   const tokens = tokenize('PROMQL step=1m up == 0 | LIMIT 1');
 

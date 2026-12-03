@@ -37,7 +37,6 @@ export type PrismTokenizerRuleShorthand = RegExp;
 
 export interface PrismTokenizerRule {
   pattern: RegExp;
-  lookbehind?: true;
   greedy?: true;
   alias?: string[];
 }
