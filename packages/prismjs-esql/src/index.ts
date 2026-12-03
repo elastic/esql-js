@@ -15,7 +15,7 @@ import {
   namedBinaryOperatorNames,
   namedUnaryOperatorNames,
 } from '@elastic/esql-definitions/keywords';
-import { registerPromqlHighlighting } from './promql';
+import { highlightPromqlCommand, promqlGrammar } from './promql';
 import type { RefractorLanguageDefinition } from './types';
 
 const keywords = [...optionNames, ...sortModifierNames];
@@ -103,7 +103,9 @@ export const esql: RefractorLanguageDefinition = function esql(Prism) {
     punctuation: /\||,|\(|\)|\[|\]|\{|\}/,
   };
 
-  registerPromqlHighlighting(Prism);
+  // Standalone PromQL. A PromQL grammar the caller already registered wins.
+  Prism.languages.promql ??= promqlGrammar;
+  highlightPromqlCommand(Prism);
 } as RefractorLanguageDefinition;
 
 esql.displayName = 'esql';

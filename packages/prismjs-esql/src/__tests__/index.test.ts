@@ -155,6 +155,13 @@ test('ends a nested PROMQL expression at the enclosing EXPLAIN parenthesis', () 
   expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
 });
 
+test('highlights the PROMQL query of a subquery', () => {
+  const tokens = tokenize('FROM logs | WHERE host IN (PROMQL up{job="api"}) | LIMIT 1');
+
+  expect(tokens).toContainEqual(['job', 'token+context-labels.token+label-key+attr-name']);
+  expect(tokens).toContainEqual(['LIMIT', 'token+command+keyword']);
+});
+
 test.each(['SORT (score)', '| SORT (score)'])('preserves ES|QL command fragments (%s)', (query) => {
   expect(tokenize(query)).toContainEqual(['SORT', 'token+command+keyword']);
 });
