@@ -14,8 +14,6 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   dts: false,
-  // Bundle the standalone language so all callers use the same grammar.
-  noExternal: [/^refractor\/promql$/],
   splitting: false,
   target: 'es2022',
   // ESM as .mjs so Node treats it as ESM without "type": "module" in root
