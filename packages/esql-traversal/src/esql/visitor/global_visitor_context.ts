@@ -20,6 +20,7 @@ import type {
   ESQLAstHighlightCommand,
   ESQLAstDenseVectorCommand,
   ESQLAstFillNullCommand,
+  ESQLAstIntoCommand,
   ESQLAstRerankCommand,
   ESQLAstTsInfoCommand,
   ESQLAstUriPartsCommand,
@@ -411,6 +412,14 @@ export class GlobalVisitorContext<
           parent,
           commandNode as ESQLAstFillNullCommand,
           input as types.VisitorInput<Methods, 'visitFillNullCommand'>
+        );
+      }
+      case 'into': {
+        if (!this.methods.visitIntoCommand) break;
+        return this.visitIntoCommand(
+          parent,
+          commandNode as ESQLAstIntoCommand,
+          input as types.VisitorInput<Methods, 'visitIntoCommand'>
         );
       }
       case 'ts_collapse': {
@@ -808,6 +817,15 @@ export class GlobalVisitorContext<
   ): types.VisitorOutput<Methods, 'visitDenseVectorCommand'> {
     const context = new contexts.DenseVectorCommandVisitorContext(this, node, parent);
     return this.visitWithSpecificContext('visitDenseVectorCommand', context, input);
+  }
+
+  public visitIntoCommand(
+    parent: contexts.VisitorContext | null,
+    node: ESQLAstIntoCommand,
+    input: types.VisitorInput<Methods, 'visitIntoCommand'>
+  ): types.VisitorOutput<Methods, 'visitIntoCommand'> {
+    const context = new contexts.IntoCommandVisitorContext(this, node, parent);
+    return this.visitWithSpecificContext('visitIntoCommand', context, input);
   }
 
   // #endregion

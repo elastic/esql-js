@@ -28,7 +28,8 @@ export type ESQLAstCommand =
   | ESQLAstRegisteredDomainCommand
   | ESQLAstHighlightCommand
   | ESQLAstDenseVectorCommand
-  | ESQLAstFillNullCommand;
+  | ESQLAstFillNullCommand
+  | ESQLAstIntoCommand;
 
 export type ESQLAstAllCommands = ESQLAstCommand | ESQLAstHeaderCommand;
 
@@ -214,6 +215,18 @@ export interface ESQLAstHighlightCommand extends ESQLCommand<'highlight'> {
 export interface ESQLAstFillNullCommand extends ESQLCommand<'fillnull'> {
   value?: ESQLLiteral | ESQLParam | ESQLIdentifier;
   fields: Array<ESQLColumn | ESQLParam | ESQLIdentifier>;
+}
+
+/**
+ * Represents an INTO command, which writes the query results into a destination index.
+ *
+ * ```
+ * INTO <destination> [WITH { "<option>": <value>, ... }]
+ * ```
+ */
+export interface ESQLAstIntoCommand extends ESQLCommand<'into'> {
+  destination?: ESQLSource;
+  namedParameters?: ESQLMap;
 }
 
 export interface ESQLAstDenseVectorCommand extends ESQLCommand<'dense_vector'> {

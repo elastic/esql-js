@@ -523,3 +523,36 @@ test('can visit FILLNULL value and fields', () => {
 
   expect(list).toEqual([0, 'x', 'y*']);
 });
+
+test('can visit INTO command via specific visitor', () => {
+  const ast = fixtures.fromInto().commands;
+  const visitor = new Visitor()
+    .on('visitIntoCommand', (ctx) => `INTO[${ctx.node.destination?.name}]`)
+    .on('visitCommand', (ctx) => ctx.name())
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].join(' | '));
+
+  expect(visitor.visitQuery(ast)).toBe('FROM | LIMIT | INTO[dest]');
+});
+
+test('"visitCommand" captures INTO when visitIntoCommand is not registered', () => {
+  const ast = fixtures.fromInto().commands;
+  const visitor = new Visitor()
+    .on('visitCommand', (ctx) => ctx.name())
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].join(' | '));
+
+  expect(visitor.visitQuery(ast)).toBe('FROM | LIMIT | INTO');
+});
+
+test('can visit INTO destination and options', () => {
+  const ast = fixtures.fromInto().commands;
+  const visitor = new Visitor()
+    .on('visitSourceExpression', (ctx) => ctx.node.name)
+    .on('visitExpression', () => null)
+    .on('visitCommandOption', (ctx) => ctx.node.name)
+    .on('visitIntoCommand', (ctx) => [...ctx.visitArgs(), ...ctx.visitOptions()])
+    .on('visitCommand', () => null)
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].flat());
+  const list = visitor.visitQuery(ast).filter((x) => x !== null && x !== undefined);
+
+  expect(list).toEqual(['dest', 'with']);
+});

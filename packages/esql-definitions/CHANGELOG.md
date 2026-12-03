@@ -1,5 +1,7 @@
 # @elastic/esql-definitions
 
+## 4.46.0
+
 ## 4.45.0
 
 ## 4.44.0

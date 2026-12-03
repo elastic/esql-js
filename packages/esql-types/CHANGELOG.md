@@ -1,5 +1,11 @@
 # @elastic/esql-types
 
+## 4.46.0
+
+### Minor Changes
+
+- [#308](https://github.com/elastic/esql-js/pull/308) [`2150fa0`](https://github.com/elastic/esql-js/commit/2150fa094658fd306cb5b4df94c647a073be2ae2) Thanks [@momovdg](https://github.com/momovdg)! - Support the `INTO` processing command (`INTO <destination> [WITH { ... }]`) in ES|QL parsing, traversal, and formatting.
+
 ## 4.45.0
 
 ## 4.44.0

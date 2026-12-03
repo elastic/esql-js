@@ -1,5 +1,12 @@
 # @elastic/highlightjs-esql
 
+## 4.46.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.46.0
+
 ## 4.45.0
 
 ### Patch Changes
