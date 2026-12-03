@@ -19,7 +19,7 @@ import { esql } from '@elastic/prismjs-esql';
 refractor.register(esql);
 
 const esqlSnippet = refractor.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', 'esql');
-const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'esql');
+const promqlSnippet = refractor.highlight('rate(requests_total[5m])', 'promql');
 ```
 
 ### With Prism.js
@@ -31,14 +31,14 @@ import { esql } from '@elastic/prismjs-esql';
 esql(Prism);
 
 const esqlHtml = Prism.highlight('PROMQL rate(requests_total[5m]) | LIMIT 10', Prism.languages.esql, 'esql');
-const promqlHtml = Prism.highlight('rate(requests_total[5m])', Prism.languages.esql, 'esql');
+const promqlHtml = Prism.highlight('rate(requests_total[5m])', Prism.languages.promql, 'promql');
 ```
 
-Use `esql` for ES|QL snippets, standalone PromQL expressions, and ES|QL pipelines that start with the `PROMQL` command.
-Markdown renderers can also use `promql` as a fence label for the same highlighter. An existing `promql` registration
-continues to take precedence for that label.
+Use `esql` for ES|QL. The expression of the `PROMQL` command is highlighted as PromQL; any other text is highlighted
+as ES|QL. Use `promql` for standalone PromQL. An existing `promql` registration takes precedence.
 
-PromQL detection uses Prism's tokenization hooks, which run through `Prism.highlight` and compatible renderers.
+PROMQL command highlighting uses Prism's tokenization hooks, which run through `Prism.highlight` and compatible
+renderers.
 
 ## Licence
 

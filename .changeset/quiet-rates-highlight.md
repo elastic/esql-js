@@ -2,4 +2,4 @@
 '@elastic/prismjs-esql': minor
 ---
 
-Highlight standalone PromQL and expressions inside the `PROMQL` command through the existing ES|QL language. The `promql` language label aliases `esql` when a PromQL grammar has not already been registered.
+Highlight the expression of the `PROMQL` command as PromQL, and register a `promql` language for standalone PromQL unless one is already registered.

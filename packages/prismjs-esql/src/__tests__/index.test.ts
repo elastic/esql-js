@@ -96,14 +96,13 @@ test('named operators', () => {
   expect(tokens).toMatchSnapshot();
 });
 
-test('registers an alias for ES|QL without a separate PromQL grammar', () => {
+test('registers a separate PromQL grammar', () => {
   const prism = { languages: {} } as Parameters<typeof esql>[0];
 
   expect(() => esql(prism)).not.toThrow();
   expect(prism.languages).toHaveProperty('esql.command');
-  expect(prism.languages.promql).toBe(prism.languages.esql);
-  esql(prism);
-  expect(prism.languages.promql).toBe(prism.languages.esql);
+  expect(prism.languages).toHaveProperty('promql');
+  expect(prism.languages.promql).not.toBe(prism.languages.esql);
 });
 
 test('highlights the PromQL expression within an ES|QL pipeline', () => {
@@ -160,12 +159,6 @@ test.each(['SORT (score)', '| SORT (score)'])('preserves ES|QL command fragments
   expect(tokenize(query)).toContainEqual(['SORT', 'token+command+keyword']);
 });
 
-test('highlights a PROMQL pipeline the same under the promql alias', () => {
-  const query = 'PROMQL rate(requests_total[5m]) | LIMIT 10';
-
-  expect(refractor.highlight(query, 'promql')).toEqual(refractor.highlight(query, 'esql'));
-});
-
 test('preserves a PromQL grammar registered by the caller', () => {
   const existing = { function: /rate/ };
   const prism = { languages: { promql: existing } };
@@ -175,9 +168,23 @@ test('preserves a PromQL grammar registered by the caller', () => {
   expect(prism.languages.promql).toBe(existing);
 });
 
-describe('standalone PromQL', () => {
+describe('PromQL outside the PROMQL command', () => {
   const languages: Parameters<typeof promql>[0]['languages'] = {};
   promql({ languages });
+  // A Prism instance without hooks, so its grammar highlights plain ES|QL.
+  const plain = { languages: {} } as Parameters<typeof esql>[0];
+  esql(plain);
+
+  test.each([
+    'DATE_TRUNC(1 hour, @timestamp)',
+    'count > 10 AND status == "ok"',
+    'rate(requests_total[5m])',
+    'sort(score)',
+  ])('highlights text under the esql label as ES|QL (%s)', (query) => {
+    expect(refractor.highlight(query, 'esql')).toEqual(
+      refractor.highlight(query, plain.languages.esql)
+    );
+  });
 
   test.each([
     'sum by (service) (rate(requests_total[5m]))',
@@ -188,11 +195,10 @@ describe('standalone PromQL', () => {
     'sum without (instance) (up)',
     'histogram_quantile(0.95, http_request_duration_seconds)',
     'label_replace(up, "environment", "$1", "cluster", "^(prod|staging)-.*$")',
-  ])('highlights text without an ES|QL command as PromQL (%s)', (query) => {
-    const expected = refractor.highlight(query, languages.promql);
-
-    expect(refractor.highlight(query, 'esql')).toEqual(expected);
-    expect(refractor.highlight(query, 'promql')).toEqual(expected);
+  ])('highlights text under the promql label as PromQL (%s)', (query) => {
+    expect(refractor.highlight(query, 'promql')).toEqual(
+      refractor.highlight(query, languages.promql)
+    );
   });
 });
 

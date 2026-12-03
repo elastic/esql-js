@@ -7,12 +7,10 @@
  * not use this file except in compliance with the License.
  */
 
-import { commandNames } from '@elastic/esql-definitions/commandNames';
 import promql from 'refractor/promql';
 import type { PrismGlobal } from './types';
 
 const registered = new WeakSet<PrismGlobal>();
-const esqlCommandStarts = new Set(commandNames.map((name) => name.split(' ')[0]));
 
 // The scan only needs to recognize lexical units that can hide delimiters.
 const lexeme = new RegExp(
@@ -35,19 +33,6 @@ const trivia = /^(?:\s|\/[/*])/;
 const optionName = /^(?:\??\w+$|["\x60])/;
 const delimiter = /^[(),;=|]$/;
 const parameter = /^\?\w*$/;
-
-// ES|QL statements and pipeline fragments start with a command, so any other
-// text is PromQL.
-function isStandalonePromql(tokens: RegExpExecArray[]): boolean {
-  const first = tokens[0]?.[0];
-  if (!first || first === '|') {
-    return false;
-  }
-  // PromQL's sort() function shares its name with an ES|QL command.
-  return (
-    !esqlCommandStarts.has(first.toUpperCase()) || (first === 'sort' && tokens[1]?.[0] === '(')
-  );
-}
 
 function expressionRange(
   tokens: RegExpExecArray[],
@@ -115,15 +100,22 @@ function expressionRange(
   return [start, codeLength];
 }
 
+/**
+ * Registers the `promql` language, unless the caller already has one, and
+ * highlights the expression of the ES|QL `PROMQL` command with it. ES|QL text
+ * is never highlighted as PromQL outside that command.
+ */
 export function registerPromqlHighlighting(prism: PrismGlobal): void {
+  const languages: PrismGlobal['languages'] = {};
+  promql({ languages });
+  const promqlGrammar = languages.promql;
+  prism.languages.promql ??= promqlGrammar;
+
   if (!prism.hooks || !prism.tokenize || registered.has(prism)) {
     return;
   }
   registered.add(prism);
   const tokenize = prism.tokenize.bind(prism);
-  const languages: PrismGlobal['languages'] = {};
-  promql({ languages });
-  const promqlGrammar = languages.promql;
 
   prism.hooks.add('after-tokenize', (env) => {
     if (env.grammar !== prism.languages.esql) {
@@ -131,11 +123,6 @@ export function registerPromqlHighlighting(prism: PrismGlobal): void {
     }
     const { code, grammar } = env;
     const lexemes = [...code.matchAll(lexeme)].filter(([text]) => !trivia.test(text));
-    if (isStandalonePromql(lexemes)) {
-      env.tokens = tokenize(code, promqlGrammar);
-      return;
-    }
-
     const range = expressionRange(lexemes, code.length);
     if (!range) {
       return;
