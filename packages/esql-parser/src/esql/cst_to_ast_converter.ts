@@ -645,6 +645,12 @@ export class CstToAstConverter {
       return this.fromTsCollapseCommand(tsCollapseCommandCtx);
     }
 
+    const intoCommandCtx = ctx.intoCommand();
+
+    if (intoCommandCtx) {
+      return this.fromIntoCommand(intoCommandCtx);
+    }
+
     // agent-marker: append new command dispatcher branches here
     // throw new Error(`Unknown processing command: ${this.getSrc(ctx)}`;
   }
@@ -2416,6 +2422,35 @@ export class CstToAstConverter {
 
   private fromDescribeCommand(ctx: cst.DescribeCommandContext): ast.ESQLCommand<'describe'> {
     return this.createCommand('describe', ctx);
+  }
+
+  // --------------------------------------------------------------------- INTO
+
+  private fromIntoCommand(ctx: cst.IntoCommandContext): ast.ESQLAstIntoCommand {
+    const command = this.createCommand<'into', ast.ESQLAstIntoCommand>('into', ctx);
+    const indexPatternCtx = ctx.indexPattern();
+    const destination = indexPatternCtx ? this.toSource(indexPatternCtx) : undefined;
+
+    if (destination && destination.name) {
+      command.destination = destination;
+      command.args.push(destination);
+      command.incomplete ||= destination.incomplete;
+    } else {
+      command.incomplete = true;
+    }
+
+    const namedParamsCtx = ctx.commandNamedParameters();
+    const withOption = this.fromOptionalNamedParametersWithOption(namedParamsCtx);
+
+    if (withOption) {
+      command.namedParameters = withOption.args[0] as ast.ESQLMap;
+      command.args.push(withOption);
+      command.incomplete ||= withOption.incomplete;
+    } else if (namedParamsCtx?.WITH()) {
+      command.incomplete = true;
+    }
+
+    return command;
   }
 
   // -------------------------------------------------------------- TS_COLLAPSE
