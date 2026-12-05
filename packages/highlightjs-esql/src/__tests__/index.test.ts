@@ -52,3 +52,31 @@ test('highlights the default markup fixture', () => {
 
   expect(highlight(fixture)).toMatchSnapshot();
 });
+
+test('highlights an embedded query without registering another language', () => {
+  const html = highlight(
+    'PROMQL index=metrics-*,logs-* step=1m total=(rate(up{job=~"a|b"}[250ms])) | LIMIT 2'
+  );
+  expect(html).toContain(
+    '<span class="hljs-keyword">PROMQL</span> index=metrics-*,logs-* step=1m total='
+  );
+  expect(html).toContain('<span class="hljs-title function_">rate</span>');
+  expect(html).toContain('<span class="hljs-number">250ms</span>');
+  expect(html).toContain('<span class="hljs-keyword">LIMIT</span>');
+});
+
+test('resumes ES|QL after an embedded subquery and ignores command names in expressions', () => {
+  expect(highlight('EXPLAIN (PROMQL up # | comment\n) | KEEP name')).toContain(
+    '<span class="hljs-keyword">KEEP</span>'
+  );
+  expect(highlight('ROW promql = "rate(up[5m])"')).not.toContain('hljs-title');
+});
+
+test('keeps ES|QL placeholders in range selectors and ignores quoted identifiers', () => {
+  const html = highlight(
+    'SET exemplars = true; /* docs */ PROMQL rate(up[?end - ?start]) | LIMIT 1'
+  );
+  expect(html).toContain('<span class="hljs-variable">?end</span>');
+  expect(html).toContain('<span class="hljs-variable">?start</span>');
+  expect(highlight('ROW field = `text; PROMQL rate(up[5m])`')).not.toContain('hljs-title');
+});

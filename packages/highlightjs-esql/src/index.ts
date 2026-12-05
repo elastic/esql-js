@@ -23,6 +23,7 @@ import {
   optionNames,
   sortModifierNames,
 } from '@elastic/esql-definitions/keywords';
+import promql from '@elastic/highlightjs-promql';
 import type { HLJSApi, Language, Mode } from 'highlight.js';
 
 const source = (re: RegExp | string): string => (typeof re === 'string' ? re : re.source);
@@ -82,6 +83,54 @@ export const esql = (hljs: HLJSApi): Language => {
     match: /[,;{}\[\]\(\)]/,
   };
 
+  const queryTokens = promql(hljs, [
+    PARAM,
+    hljs.C_BLOCK_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE,
+  ]).contains;
+
+  // A closing parenthesis belongs to the enclosing ES|QL subquery unless it
+  // closes a group opened inside the PromQL expression.
+  const queryGroup: Mode = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [...queryTokens, 'self'],
+  };
+
+  const parameterName = /(?:[\w?]+|`(?:``|[^`])*`|"(?:\\.|[^"\\])*")/;
+  const parameterValue = /(?:`(?:``|[^`])*`|"(?:\\.|[^"\\])*"|[^\s,|;()="'`]+)/;
+  const parameter: Mode = {
+    match: concat(
+      parameterName,
+      /\s*=\s*(?!=)/,
+      parameterValue,
+      '(?:\\s*,\\s*',
+      parameterValue,
+      ')*'
+    ),
+  };
+
+  const promqlCommand: Mode = {
+    begin: /\bPROMQL\b/,
+    beginScope: 'keyword',
+    'on:begin': (match, response) => {
+      const prefix = match.input?.slice(0, match.index) ?? '';
+      if (!/(?:^|[|;(])(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\n]*\n)*$/.test(prefix))
+        response.ignoreMatch();
+    },
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      hljs.C_LINE_COMMENT_MODE,
+      parameter,
+      { match: concat(parameterName, /\s*=(?=\s*\()/) },
+    ],
+    end: /(?=\S)/,
+    starts: {
+      end: /(?=[|;)])/,
+      contains: [...queryTokens, queryGroup],
+    },
+  };
+
   return {
     name: 'esql',
     aliases: ['es|ql'],
@@ -93,6 +142,8 @@ export const esql = (hljs: HLJSApi): Language => {
       literal: [...literalNames],
     },
     contains: [
+      { begin: /`/, end: /`/, contains: [{ match: /``/ }], skip: true },
+      promqlCommand,
       DOCTAGS,
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.C_LINE_COMMENT_MODE,

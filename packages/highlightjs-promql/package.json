@@ -1,0 +1,51 @@
+{
+  "name": "@elastic/highlightjs-promql",
+  "version": "4.46.0",
+  "author": "Kibana ES|QL team",
+  "description": "Highlight.js language definition for PromQL",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "NOTICE.txt",
+    "LICENSE.txt",
+    "lib"
+  ],
+  "keywords": [
+    "promql",
+    "prometheus",
+    "highlight.js"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": "https://github.com/elastic/esql-js.git",
+  "scripts": {
+    "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsup && tsc -p tsconfig.build.json",
+    "build:watch": "tsup --watch --onSuccess \"tsc -p tsconfig.build.json\"",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/node": "25.2.3",
+    "highlight.js": "11.12.0",
+    "jest": "30.4.2",
+    "ts-jest": "29.4.11",
+    "tsup": "8.5.1",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "highlight.js": "^11.12.0"
+  }
+}

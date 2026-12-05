@@ -1,0 +1,2 @@
+@elastic/highlightjs-promql (Highlight.js syntax highlighting support for PromQL).
+Copyright 2026 Elasticsearch B.V.
