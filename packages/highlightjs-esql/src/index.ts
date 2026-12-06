@@ -97,33 +97,41 @@ export const esql = (hljs: HLJSApi): Language => {
     contains: [...queryTokens, 'self'],
   };
 
-  const parameterName = /(?:[\w?]+|`(?:``|[^`])*`|"(?:\\.|[^"\\])*")/;
-  const parameterValue = /(?:`(?:``|[^`])*`|"(?:\\.|[^"\\])*"|[^\s,|;()="'`]+)/;
-  const parameter: Mode = {
-    match: concat(
-      parameterName,
-      /\s*=\s*(?!=)/,
-      parameterValue,
-      '(?:\\s*,\\s*',
-      parameterValue,
-      ')*'
-    ),
+  const backtickIdentifier: Mode = {
+    begin: /`/,
+    end: /`/,
+    contains: [{ match: /``/ }],
+    skip: true,
   };
 
-  const promqlCommand: Mode = {
-    begin: /\bPROMQL\b/,
-    beginScope: 'keyword',
-    'on:begin': (match, response) => {
-      const prefix = match.input?.slice(0, match.index) ?? '';
-      if (!/(?:^|[|;(])(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\n]*\n)*$/.test(prefix))
-        response.ignoreMatch();
-    },
+  const parameterName = /(?:[\w?]+|`(?:``|[^`])*`|"(?:\\.|[^"\\])*")/;
+  const parameter: Mode = {
+    begin: concat(parameterName, /\s*=\s*(?!=)/),
+    end: /(?=[\s|;()])/,
     contains: [
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.C_LINE_COMMENT_MODE,
-      parameter,
-      { match: concat(parameterName, /\s*=(?=\s*\()/) },
+      PARAM,
+      hljs.QUOTE_STRING_MODE,
+      backtickIdentifier,
+      { match: /\s*,\s*/ },
     ],
+  };
+
+  const commentOrSpace = '(?:\\s|/\\*(?:[^*]|\\*(?!/))*\\*/|//[^\\n]*\\n)*';
+  const promqlCommandPrefix = new RegExp(
+    `(?:^|[|;]|(?:\\b(?:EXPLAIN|FORK|JOIN)\\b|\\))${commentOrSpace}\\()${commentOrSpace}$`,
+    'i'
+  );
+
+  const promqlCommand: Mode = {
+    begin: /\bPROMQL(?=\s)/,
+    beginScope: 'keyword',
+    'on:begin': (match, response) => {
+      const prefix = match.input?.slice(0, match.index) ?? '';
+      if (!promqlCommandPrefix.test(prefix)) response.ignoreMatch();
+    },
+    contains: [hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE, parameter],
     end: /(?=\S)/,
     starts: {
       end: /(?=[|;)])/,
@@ -142,7 +150,7 @@ export const esql = (hljs: HLJSApi): Language => {
       literal: [...literalNames],
     },
     contains: [
-      { begin: /`/, end: /`/, contains: [{ match: /``/ }], skip: true },
+      backtickIdentifier,
       promqlCommand,
       DOCTAGS,
       hljs.C_BLOCK_COMMENT_MODE,

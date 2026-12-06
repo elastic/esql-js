@@ -19,9 +19,16 @@ export const promql = (hljs: HLJSApi, hostModes: Mode[] = []): Language => {
     ...hostModes,
     ...strings,
     hljs.HASH_COMMENT_MODE,
-    { scope: 'attr', match: /[a-z_]\w*/i },
+    { scope: 'attr', match: /[a-z_][\w.]*/i },
   ];
-  const numbers = [{ scope: 'number', match: /\b(?:\d+(?:ms|[smhdwy]))+\b/ }, hljs.C_NUMBER_MODE];
+  const numbers: Mode[] = [
+    { scope: 'number', match: /\b(?:\d+(?:ms|[smhdwy]))+\b/ },
+    {
+      scope: 'number',
+      match:
+        /(?:\b0x_?[0-9a-f](?:_?[0-9a-f])*|(?:\b\d(?:_?\d)*(?:\.(?:\d(?:_?\d)*)?)?|\.\d(?:_?\d)*)(?:e[+-]?\d(?:_?\d)*)?)(?!\w)/i,
+    },
+  ];
 
   return {
     name: 'PromQL',
@@ -45,16 +52,16 @@ export const promql = (hljs: HLJSApi, hostModes: Mode[] = []): Language => {
       },
       {
         scope: 'keyword',
-        match: /\b(?:and|or|unless|atan2|bool|offset|group_left|group_right)(?![\w:])/,
+        match: /\b(?:and|or|unless|atan2|bool|offset|group_left|group_right)(?![\w:.])/,
       },
-      { scope: 'literal', match: /\b(?:inf|nan)(?![\w:])/ },
+      { scope: 'literal', match: /\b(?:inf|nan)(?![\w:.])/ },
       {
         scope: 'title.function',
         match: /[a-z_]\w*(?=\s*\(|\s+(?:by|without)\s*\()/,
       },
       ...numbers,
-      // Consume the whole metric name, including recording-rule names such as job:by:rate.
-      { match: /[a-z_:][\w:]*/ },
+      // Consume the whole metric name, including recording-rule and dotted names such as job:by:rate.
+      { match: /[a-z_:][\w:.]*/ },
     ],
   };
 };
