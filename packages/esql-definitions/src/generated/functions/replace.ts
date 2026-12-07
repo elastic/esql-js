@@ -15,6 +15,8 @@ import type { FunctionDefinition } from '../../definition_types';
  * The function substitutes in the string `str` any match of the regular expression `regex`
  * with the replacement string `newStr`.
  *
+ * Note: If `regex` matches and the result is longer than 1MB, `REPLACE` returns `null` and emits a warning.
+ *
  * @example
  * ROW str = "Hello World"
  * | EVAL str = REPLACE(str, "World", "Universe")

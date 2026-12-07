@@ -56,7 +56,7 @@ export default class esql_parser extends parser_config {
 	public static readonly TS_COLLAPSE = 25;
 	public static readonly IP_LOCATION = 26;
 	public static readonly DESCRIBE = 27;
-	public static readonly DEV_FILLNULL = 28;
+	public static readonly FILLNULL = 28;
 	public static readonly FROM = 29;
 	public static readonly TS = 30;
 	public static readonly DEV_EXTERNAL = 31;
@@ -484,7 +484,7 @@ export default class esql_parser extends parser_config {
                                                              "TS_COLLAPSE", 
                                                              "IP_LOCATION", 
                                                              "DESCRIBE", 
-                                                             "DEV_FILLNULL", 
+                                                             "FILLNULL", 
                                                              "FROM", "TS", 
                                                              "DEV_EXTERNAL", 
                                                              "DEV_EQL", 
@@ -1141,25 +1141,25 @@ export default class esql_parser extends parser_config {
 				this.describeCommand();
 				}
 				break;
-			case 45:
+			case 28:
 				this.enterOuterAlt(localctx, 32);
 				{
 				this.state = 336;
+				this.fillNullCommand();
+				}
+				break;
+			case 45:
+				this.enterOuterAlt(localctx, 33);
+				{
+				this.state = 337;
 				this.lookupCommand();
 				}
 				break;
 			case 5:
-				this.enterOuterAlt(localctx, 33);
-				{
-				this.state = 337;
-				this.dedupCommand();
-				}
-				break;
-			case 28:
 				this.enterOuterAlt(localctx, 34);
 				{
 				this.state = 338;
-				this.fillNullCommand();
+				this.dedupCommand();
 				}
 				break;
 			case 39:
@@ -4423,7 +4423,7 @@ export default class esql_parser extends parser_config {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 858;
-			this.match(esql_parser.DEV_FILLNULL);
+			this.match(esql_parser.FILLNULL);
 			this.state = 859;
 			this.fillNullValue();
 			this.state = 860;
@@ -7628,8 +7628,8 @@ export default class esql_parser extends parser_config {
 	342,3,136,68,0,323,342,3,140,70,0,324,342,3,142,71,0,325,342,3,170,85,0,
 	326,342,3,148,74,0,327,342,3,172,86,0,328,342,3,150,75,0,329,342,3,174,
 	87,0,330,342,3,152,76,0,331,342,3,176,88,0,332,342,3,186,93,0,333,342,3,
-	162,81,0,334,342,3,190,95,0,335,342,3,154,77,0,336,342,3,156,78,0,337,342,
-	3,158,79,0,338,342,3,166,83,0,339,342,3,160,80,0,340,342,3,108,54,0,341,
+	162,81,0,334,342,3,190,95,0,335,342,3,154,77,0,336,342,3,166,83,0,337,342,
+	3,156,78,0,338,342,3,158,79,0,339,342,3,160,80,0,340,342,3,108,54,0,341,
 	305,1,0,0,0,341,306,1,0,0,0,341,307,1,0,0,0,341,308,1,0,0,0,341,309,1,0,
 	0,0,341,310,1,0,0,0,341,311,1,0,0,0,341,312,1,0,0,0,341,313,1,0,0,0,341,
 	314,1,0,0,0,341,315,1,0,0,0,341,316,1,0,0,0,341,317,1,0,0,0,341,318,1,0,
@@ -8231,14 +8231,14 @@ export class ProcessingCommandContext extends ParserRuleContext {
 	public describeCommand(): DescribeCommandContext {
 		return this.getTypedRuleContext(DescribeCommandContext, 0) as DescribeCommandContext;
 	}
+	public fillNullCommand(): FillNullCommandContext {
+		return this.getTypedRuleContext(FillNullCommandContext, 0) as FillNullCommandContext;
+	}
 	public lookupCommand(): LookupCommandContext {
 		return this.getTypedRuleContext(LookupCommandContext, 0) as LookupCommandContext;
 	}
 	public dedupCommand(): DedupCommandContext {
 		return this.getTypedRuleContext(DedupCommandContext, 0) as DedupCommandContext;
-	}
-	public fillNullCommand(): FillNullCommandContext {
-		return this.getTypedRuleContext(FillNullCommandContext, 0) as FillNullCommandContext;
 	}
 	public intoCommand(): IntoCommandContext {
 		return this.getTypedRuleContext(IntoCommandContext, 0) as IntoCommandContext;
@@ -10868,8 +10868,8 @@ export class FillNullCommandContext extends ParserRuleContext {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
-	public DEV_FILLNULL(): TerminalNode {
-		return this.getToken(esql_parser.DEV_FILLNULL, 0);
+	public FILLNULL(): TerminalNode {
+		return this.getToken(esql_parser.FILLNULL, 0);
 	}
 	public fillNullValue(): FillNullValueContext {
 		return this.getTypedRuleContext(FillNullValueContext, 0) as FillNullValueContext;
