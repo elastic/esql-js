@@ -33,6 +33,9 @@ Prism.languages.esql = esql.languages.esql;
 const html = Prism.highlight('FROM index | WHERE x > 100', Prism.languages.esql, 'esql');
 ```
 
+The query of the `PROMQL` command is highlighted as PromQL. `esql` also registers `promql` for standalone PromQL,
+unless a `promql` grammar is already registered.
+
 ## Licence
 
 MIT

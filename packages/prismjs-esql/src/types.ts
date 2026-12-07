@@ -17,6 +17,16 @@ export interface PrismGlobal {
   languages: {
     [language: string]: PrismLanguageDefinition;
   };
+  tokenize?(code: string, grammar: PrismLanguageDefinition): unknown[];
+  hooks?: {
+    add(name: 'after-tokenize', callback: (env: PrismTokenizeEnvironment) => void): void;
+  };
+}
+
+interface PrismTokenizeEnvironment {
+  code: string;
+  grammar: PrismLanguageDefinition;
+  tokens: unknown[];
 }
 
 export interface PrismLanguageDefinition {
