@@ -14,6 +14,8 @@ import type { FunctionDefinition } from '../../definition_types';
 /**
  * Returns a string constructed by concatenating `string` with itself the specified `number` of times.
  *
+ * Note: If the result is longer than 1MB, `REPEAT` returns `null` and emits a warning.
+ *
  * @example
  * ROW a = "Hello!"
  * | EVAL triple_a = REPEAT(a, 3)

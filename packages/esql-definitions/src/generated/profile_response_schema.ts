@@ -426,6 +426,9 @@ export const esqlProfileResponseSchema = {
     splits_scanned: {
       type: 'integer',
     },
+    bytes_planned: {
+      type: 'integer',
+    },
     bytes_scanned: {
       type: 'integer',
     },

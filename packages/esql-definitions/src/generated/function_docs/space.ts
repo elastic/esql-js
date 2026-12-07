@@ -16,10 +16,11 @@ const docs: DefinitionDocs = {
   examples: [
     'ROW message = CONCAT("Hello", SPACE(1), "World!");',
   ],
+  note: 'If `number` is greater than 1048576, `SPACE` returns `null` and emits a warning. If `number` is a constant above that limit, the query fails instead.',
   params: {
     number: 'Number of spaces in result.',
   },
-  markdown: '\n### SPACE\nReturns a string made of `number` spaces.\n\n```esql\nROW message = CONCAT("Hello", SPACE(1), "World!");\n```\n',
+  markdown: '\n### SPACE\nReturns a string made of `number` spaces.\n\nNote: If `number` is greater than 1048576, `SPACE` returns `null` and emits a warning. If `number` is a constant above that limit, the query fails instead.\n\n```esql\nROW message = CONCAT("Hello", SPACE(1), "World!");\n```\n',
 };
 
 export default docs;
