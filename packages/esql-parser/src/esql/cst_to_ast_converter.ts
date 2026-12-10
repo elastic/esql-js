@@ -444,6 +444,12 @@ export class CstToAstConverter {
       return this.fromPromqlCommand(promqlCommandCtx);
     }
 
+    const eqlCommandCtx = ctx.eqlCommand();
+
+    if (eqlCommandCtx) {
+      return this.fromEqlCommand(eqlCommandCtx);
+    }
+
     // throw new Error(`Unknown source command: ${this.getSrc(ctx)}`);
   }
 
@@ -781,6 +787,7 @@ export class CstToAstConverter {
       const fromCommandCtx = sourceCommandCtx.fromCommand();
       const rowCommandCtx = sourceCommandCtx.rowCommand();
       const timeSeriesCommandCtx = sourceCommandCtx.timeSeriesCommand();
+      const eqlCommandCtx = sourceCommandCtx.eqlCommand();
 
       if (fromCommandCtx) {
         const fromCommand = this.fromFromCommand(fromCommandCtx);
@@ -792,6 +799,8 @@ export class CstToAstConverter {
         commands.push(this.fromRowCommand(rowCommandCtx));
       } else if (timeSeriesCommandCtx) {
         commands.push(this.fromTimeseriesCommand(timeSeriesCommandCtx));
+      } else if (eqlCommandCtx) {
+        commands.push(this.fromEqlCommand(eqlCommandCtx));
       }
     }
 
@@ -840,6 +849,62 @@ export class CstToAstConverter {
 
   private fromTimeseriesCommand(ctx: cst.TimeSeriesCommandContext): ast.ESQLCommand<'ts'> {
     return this.fromFromCompatibleCommand('ts', ctx);
+  }
+
+  // ---------------------------------------------------------------------- EQL
+
+  private fromEqlCommand(ctx: cst.EqlCommandContext): ast.ESQLAstEqlCommand {
+    const command = this.createCommand<'eql', ast.ESQLAstEqlCommand>('eql', ctx, {
+      sources: [],
+    });
+
+    for (const indexPatternCtx of ctx.indexPattern_list()) {
+      const source = this.toSource(indexPatternCtx);
+
+      if (!source.name) {
+        command.incomplete = true;
+        continue;
+      }
+
+      command.sources.push(source);
+      command.args.push(source);
+      command.incomplete ||= source.incomplete;
+    }
+
+    if (!command.sources.length) {
+      command.incomplete = true;
+    }
+
+    const queryCtx = ctx.stringOrParameter();
+    const query = queryCtx ? this.fromStringOrParameter(queryCtx) : undefined;
+
+    if (query) {
+      command.query = query;
+      command.args.push(query);
+      command.incomplete ||= query.incomplete;
+    } else {
+      command.incomplete = true;
+    }
+
+    const metadataOption = this.fromMetadataOption(ctx.metadata());
+
+    if (metadataOption) {
+      command.metadataFields = metadataOption.args as ast.ESQLColumn[];
+      command.args.push(metadataOption);
+    }
+
+    const namedParamsCtx = ctx.commandNamedParameters();
+    const withOption = this.fromOptionalNamedParametersWithOption(namedParamsCtx);
+
+    if (withOption) {
+      command.namedParameters = withOption.args[0] as ast.ESQLMap;
+      command.args.push(withOption);
+      command.incomplete ||= withOption.incomplete;
+    } else if (namedParamsCtx?.WITH()) {
+      command.incomplete = true;
+    }
+
+    return command;
   }
 
   // --------------------------------------------------------------------- SHOW
