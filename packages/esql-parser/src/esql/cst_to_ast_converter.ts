@@ -747,16 +747,29 @@ export class CstToAstConverter {
 
     command.args.push(...sources);
 
-    if (metadataCtx && metadataCtx.METADATA()) {
-      const name = metadataCtx.METADATA().getText().toLowerCase();
-      const option = this.toOption(name, metadataCtx);
-      const optionArgs = this.toColumnsFromCommand(metadataCtx);
+    const metadataOption = this.fromMetadataOption(metadataCtx);
 
-      option.args.push(...optionArgs);
-      command.args.push(option);
+    if (metadataOption) {
+      command.args.push(metadataOption);
     }
 
     return command;
+  }
+
+  private fromMetadataOption(
+    ctx: cst.MetadataContext | undefined
+  ): ast.ESQLCommandOption | undefined {
+    if (!ctx || !ctx.METADATA()) {
+      return undefined;
+    }
+
+    const name = ctx.METADATA().getText().toLowerCase();
+    const option = this.toOption(name, ctx);
+    const optionArgs = this.toColumnsFromCommand(ctx);
+
+    option.args.push(...optionArgs);
+
+    return option;
   }
 
   private fromSubquery(ctx: cst.SubqueryContext): ast.ESQLParens {
