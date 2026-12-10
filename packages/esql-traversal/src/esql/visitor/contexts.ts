@@ -28,6 +28,7 @@ import type {
   ESQLAstDenseVectorCommand,
   ESQLAstFillNullCommand,
   ESQLAstIntoCommand,
+  ESQLAstEqlCommand,
   ESQLAstRerankCommand,
   ESQLAstTsInfoCommand,
   ESQLAstUriPartsCommand,
@@ -670,6 +671,12 @@ export class IntoCommandVisitorContext<
   Methods extends VisitorMethods = VisitorMethods,
   Data extends SharedData = SharedData,
 > extends CommandVisitorContext<Methods, Data, ESQLAstIntoCommand> {}
+
+// EQL <indexPattern>[, <indexPattern>...] <query> [METADATA <fields>] [WITH <map>]
+export class EqlCommandVisitorContext<
+  Methods extends VisitorMethods = VisitorMethods,
+  Data extends SharedData = SharedData,
+> extends CommandVisitorContext<Methods, Data, ESQLAstEqlCommand> {}
 
 // Expressions -----------------------------------------------------------------
 

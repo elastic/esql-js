@@ -11,6 +11,7 @@ import type {
   ESQLAstCompletionCommand,
   ESQLAstDenseVectorCommand,
   ESQLAstFillNullCommand,
+  ESQLAstEqlCommand,
   ESQLAstIntoCommand,
   ESQLAstIpLocationCommand,
   ESQLAstItem,
@@ -397,4 +398,25 @@ export const fromInto = (): ESQLAstQueryExpression => {
   };
 
   return Builder.expression.query([from(), limit(10), into]);
+};
+
+// EQL logs-*, other "any where true" WITH {"size": 10} | LIMIT 10
+export const fromEql = (): ESQLAstQueryExpression => {
+  const sources = [expr.source.index('logs-*'), expr.source.index('other')];
+  const query = expr.literal.string('any where true');
+  const namedParameters = expr.map({
+    entries: [expr.entry('size', expr.literal.integer(10))],
+  });
+
+  const eql: ESQLAstEqlCommand = {
+    ...Builder.command({
+      name: 'eql',
+      args: [...sources, query, Builder.option({ name: 'with', args: [namedParameters] })],
+    }),
+    sources,
+    query,
+    namedParameters,
+  };
+
+  return Builder.expression.query([eql, limit(10)]);
 };
