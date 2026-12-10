@@ -318,7 +318,13 @@ export class WrappingPrettyPrinter {
     const argDocs = args.map((a) => this.docExpression(a));
     const useComma = !commandsWithNoCommaArgSeparator.has(cmd.name);
     const specialRule = commandsWithSpecialCommaRules.get(cmd.name);
-    const argsDoc = this.docArgsList(argDocs, useComma, specialRule, hasLineBreakingDecorations);
+    const needsCommaBefore = specialRule && ((i: number) => specialRule(i, args[i]));
+    const argsDoc = this.docArgsList(
+      argDocs,
+      useComma,
+      needsCommaBefore,
+      hasLineBreakingDecorations
+    );
     const optDocs = opts.map((o) => this.docCommandOption(o));
 
     return this.buildCmdDoc(

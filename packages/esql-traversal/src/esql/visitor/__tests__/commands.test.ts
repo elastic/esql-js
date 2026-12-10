@@ -556,3 +556,37 @@ test('can visit INTO destination and options', () => {
 
   expect(list).toEqual(['dest', 'with']);
 });
+
+test('can visit EQL command via specific visitor', () => {
+  const ast = fixtures.fromEql().commands;
+  const visitor = new Visitor()
+    .on('visitEqlCommand', (ctx) => `EQL[${ctx.node.sources.map(({ name }) => name).join(',')}]`)
+    .on('visitCommand', (ctx) => ctx.name())
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].join(' | '));
+
+  expect(visitor.visitQuery(ast)).toBe('EQL[logs-*,other] | LIMIT');
+});
+
+test('"visitCommand" captures EQL when visitEqlCommand is not registered', () => {
+  const ast = fixtures.fromEql().commands;
+  const visitor = new Visitor()
+    .on('visitCommand', (ctx) => ctx.name())
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].join(' | '));
+
+  expect(visitor.visitQuery(ast)).toBe('EQL | LIMIT');
+});
+
+test('can visit EQL sources, query and options', () => {
+  const ast = fixtures.fromEql().commands;
+  const visitor = new Visitor()
+    .on('visitSourceExpression', (ctx) => ctx.node.name)
+    .on('visitLiteralExpression', (ctx) => ctx.node.value)
+    .on('visitExpression', () => null)
+    .on('visitCommandOption', (ctx) => ctx.node.name)
+    .on('visitEqlCommand', (ctx) => [...ctx.visitArgs(), ...ctx.visitOptions()])
+    .on('visitCommand', () => null)
+    .on('visitQuery', (ctx) => [...ctx.visitCommands()].flat());
+  const list = visitor.visitQuery(ast).filter((x) => x !== null && x !== undefined);
+
+  expect(list).toEqual(['logs-*', 'other', '"any where true"', 'with']);
+});

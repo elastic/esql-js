@@ -593,14 +593,16 @@ export class BasicPrettyPrinter {
       let args = '';
       let options = '';
 
+      const specialRule = commandsWithSpecialCommaRules.get(ctx.node.name);
+      const argNodes = specialRule
+        ? ctx.arguments().filter((arg) => arg && arg.type !== 'option')
+        : [];
+
       let argIndex = 0;
       for (const source of ctx.visitArguments()) {
         const needsSeparator = !!args;
-
-        // Check if this command has special comma rules
-        const specialRule = commandsWithSpecialCommaRules.get(ctx.node.name);
         const needsComma = specialRule
-          ? specialRule(argIndex)
+          ? specialRule(argIndex, argNodes[argIndex])
           : !commandsWithNoCommaArgSeparator.has(ctx.node.name);
 
         const separator = needsSeparator ? (needsComma ? ',' : '') + ' ' : '';

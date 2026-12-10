@@ -180,7 +180,7 @@
     },
     "source-command": {
       "name": "keyword.control.source.esql",
-      "match": "(?i)\\b(?:SHOW\\s+INFO|EXPLAIN|PROMQL|FROM|SHOW|ROW|TS)\\b"
+      "match": "(?i)\\b(?:SHOW\\s+INFO|EXPLAIN|PROMQL|FROM|SHOW|EQL|ROW|TS)\\b"
     },
     "processing-command": {
       "name": "keyword.control.processing.esql",
