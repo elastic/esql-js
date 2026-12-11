@@ -23,6 +23,7 @@ import {
   optionNames,
   sortModifierNames,
 } from '@elastic/esql-definitions/keywords';
+import { promqlModes } from '@elastic/highlightjs-promql';
 import type { HLJSApi, Language, Mode } from 'highlight.js';
 
 const source = (re: RegExp | string): string => (typeof re === 'string' ? re : re.source);
@@ -69,7 +70,7 @@ export const esql = (hljs: HLJSApi): Language => {
 
   const PARAM: Mode = {
     className: 'variable',
-    begin: '\\?(\\w+)?',
+    begin: '\\?{1,9}[a-zA-Z_][a-zA-Z_0-9]*|\\?{1,9}[0-9]+|\\?{1,9}',
   };
 
   const CAST: Mode = {
@@ -80,6 +81,62 @@ export const esql = (hljs: HLJSApi): Language => {
   const PUNCTUATION: Mode = {
     scope: 'punctuation',
     match: /[,;{}\[\]\(\)]/,
+  };
+
+  const queryTokens = promqlModes(hljs, [
+    PARAM,
+    hljs.C_BLOCK_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE,
+  ]);
+
+  // A closing parenthesis belongs to the enclosing ES|QL subquery unless it
+  // closes a group opened inside the PromQL expression.
+  const queryGroup: Mode = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [...queryTokens, 'self'],
+  };
+
+  const backtickIdentifier: Mode = {
+    begin: /`/,
+    end: /`/,
+    contains: [{ match: /``/ }],
+    skip: true,
+  };
+
+  const parameterName = /(?:[\w?]+|`(?:``|[^`])*`|"(?:\\.|[^"\\])*")/;
+  const parameter: Mode = {
+    begin: concat(parameterName, /\s*=\s*(?!=)/),
+    end: /(?=[\s|;()])/,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      hljs.C_LINE_COMMENT_MODE,
+      PARAM,
+      hljs.QUOTE_STRING_MODE,
+      backtickIdentifier,
+      { match: /\s*,\s*/ },
+    ],
+  };
+
+  const commentOrSpace = '(?:\\s|/\\*(?:[^*]|\\*(?!/))*\\*/|//[^\\n]*\\n)*';
+  const promqlCommandPrefix = new RegExp(
+    `(?:^|[|;]|(?:\\b(?:EXPLAIN|FORK|JOIN)\\b|\\))${commentOrSpace}\\()${commentOrSpace}$`,
+    'i'
+  );
+
+  const promqlCommand: Mode = {
+    begin: /\bPROMQL(?=\s)/,
+    beginScope: 'keyword',
+    'on:begin': (match, response) => {
+      const prefix = match.input?.slice(0, match.index) ?? '';
+      if (!promqlCommandPrefix.test(prefix)) response.ignoreMatch();
+    },
+    contains: [hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE, parameter],
+    end: /(?=\S)/,
+    starts: {
+      end: /(?=[|;)])/,
+      contains: [...queryTokens, queryGroup],
+    },
   };
 
   return {
@@ -93,6 +150,8 @@ export const esql = (hljs: HLJSApi): Language => {
       literal: [...literalNames],
     },
     contains: [
+      backtickIdentifier,
+      promqlCommand,
       DOCTAGS,
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.C_LINE_COMMENT_MODE,

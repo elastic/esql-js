@@ -52,3 +52,58 @@ test('highlights the default markup fixture', () => {
 
   expect(highlight(fixture)).toMatchSnapshot();
 });
+
+test('highlights an embedded query without registering another language', () => {
+  const html = highlight(
+    'PROMQL index=metrics-*,logs-* step=1m total=(rate(up{job=~"a|b"}[250ms])) | LIMIT 2'
+  );
+  expect(html).toContain(
+    '<span class="hljs-keyword">PROMQL</span> index=metrics-*,logs-* step=1m total='
+  );
+  expect(html).toContain('<span class="hljs-title function_">rate</span>');
+  expect(html).toContain('<span class="hljs-number">250ms</span>');
+  expect(html).toContain('<span class="hljs-keyword">LIMIT</span>');
+});
+
+test('resumes ES|QL after an embedded subquery and ignores command names in expressions', () => {
+  expect(highlight('EXPLAIN (PROMQL up # | comment\n) | KEEP name')).toContain(
+    '<span class="hljs-keyword">KEEP</span>'
+  );
+  expect(highlight('FORK (PROMQL rate(up[5m])) (PROMQL rate(down[5m]))')).toContain(
+    '<span class="hljs-title function_">rate</span>(down[<span class="hljs-number">5m</span>])'
+  );
+  expect(highlight('ROW promql = "rate(up[5m])"')).not.toContain('hljs-title');
+  expect(highlight('FROM logs | EVAL x = COALESCE(promql, rate(up[5m]))')).not.toContain(
+    'hljs-title'
+  );
+
+  const grouped = highlight('FROM logs | WHERE (promql == TRUE AND LENGTH(name) > 3)');
+  expect(grouped).toContain('<span class="hljs-literal">TRUE</span>');
+  expect(grouped).toContain('<span class="hljs-built_in">AND</span>');
+  expect(grouped).toContain(
+    '<span class="hljs-function"><span class="hljs-keyword">LENGTH</span>('
+  );
+});
+
+test('keeps ES|QL placeholders, strings, and comments in PROMQL options and selectors', () => {
+  const html = highlight(
+    'SET exemplars = true; /* docs */ PROMQL rate(up[?end - ?start]) | LIMIT 1'
+  );
+  expect(html).toContain('<span class="hljs-variable">?end</span>');
+  expect(html).toContain('<span class="hljs-variable">?start</span>');
+  expect(
+    highlight('PROMQL http_rate=(sum by (??label) (rate(http_requests_total[5m])))')
+  ).toContain('<span class="hljs-variable">??label</span>');
+  expect(highlight('ROW field = `text; PROMQL rate(up[5m])`')).not.toContain('hljs-title');
+
+  const paramQuery = highlight('PROMQL index=?idx step="1m" total = ?query | LIMIT 2');
+  expect(paramQuery).toContain('<span class="hljs-variable">?idx</span>');
+  expect(paramQuery).toContain('<span class="hljs-string">&quot;1m&quot;</span>');
+  expect(paramQuery).toContain('<span class="hljs-variable">?query</span>');
+  expect(paramQuery).toContain('<span class="hljs-keyword">LIMIT</span>');
+
+  const commented = highlight('PROMQL total = /* note */ (rate(up[5m])) | LIMIT 2');
+  expect(commented).toContain('<span class="hljs-comment">/* note */</span>');
+  expect(commented).toContain('<span class="hljs-title function_">rate</span>');
+  expect(commented).toContain('<span class="hljs-keyword">LIMIT</span>');
+});

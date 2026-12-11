@@ -554,6 +554,33 @@ importers:
       '@elastic/esql-definitions':
         specifier: workspace:^
         version: link:../esql-definitions
+      '@elastic/highlightjs-promql':
+        specifier: workspace:^
+        version: link:../highlightjs-promql
+    devDependencies:
+      '@types/jest':
+        specifier: 30.0.0
+        version: 30.0.0
+      '@types/node':
+        specifier: 25.2.3
+        version: 25.2.3
+      highlight.js:
+        specifier: 11.12.0
+        version: 11.12.0
+      jest:
+        specifier: 30.4.2
+        version: 30.4.2(@types/node@25.2.3)(supports-color@8.1.1)
+      ts-jest:
+        specifier: 29.4.11
+        version: 29.4.11(@babel/core@7.29.0(supports-color@8.1.1))(@jest/transform@30.4.1(supports-color@8.1.1))(@jest/types@30.4.1)(babel-jest@30.4.1(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.1)(jest-util@30.4.1)(jest@30.4.2(@types/node@25.2.3)(supports-color@8.1.1))(typescript@6.0.3)
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(postcss@8.5.15)(supports-color@8.1.1)(typescript@6.0.3)(yaml@2.9.0)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
+  packages/highlightjs-promql:
     devDependencies:
       '@types/jest':
         specifier: 30.0.0
