@@ -91,6 +91,9 @@ test('keeps ES|QL placeholders, strings, and comments in PROMQL options and sele
   );
   expect(html).toContain('<span class="hljs-variable">?end</span>');
   expect(html).toContain('<span class="hljs-variable">?start</span>');
+  expect(
+    highlight('PROMQL http_rate=(sum by (??label) (rate(http_requests_total[5m])))')
+  ).toContain('<span class="hljs-variable">??label</span>');
   expect(highlight('ROW field = `text; PROMQL rate(up[5m])`')).not.toContain('hljs-title');
 
   const paramQuery = highlight('PROMQL index=?idx step="1m" total = ?query | LIMIT 2');

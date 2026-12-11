@@ -23,7 +23,7 @@ import {
   optionNames,
   sortModifierNames,
 } from '@elastic/esql-definitions/keywords';
-import promql from '@elastic/highlightjs-promql';
+import { promqlModes } from '@elastic/highlightjs-promql';
 import type { HLJSApi, Language, Mode } from 'highlight.js';
 
 const source = (re: RegExp | string): string => (typeof re === 'string' ? re : re.source);
@@ -70,7 +70,7 @@ export const esql = (hljs: HLJSApi): Language => {
 
   const PARAM: Mode = {
     className: 'variable',
-    begin: '\\?(\\w+)?',
+    begin: '\\?{1,9}[a-zA-Z_][a-zA-Z_0-9]*|\\?{1,9}[0-9]+|\\?{1,9}',
   };
 
   const CAST: Mode = {
@@ -83,11 +83,11 @@ export const esql = (hljs: HLJSApi): Language => {
     match: /[,;{}\[\]\(\)]/,
   };
 
-  const queryTokens = promql(hljs, [
+  const queryTokens = promqlModes(hljs, [
     PARAM,
     hljs.C_BLOCK_COMMENT_MODE,
     hljs.C_LINE_COMMENT_MODE,
-  ]).contains;
+  ]);
 
   // A closing parenthesis belongs to the enclosing ES|QL subquery unless it
   // closes a group opened inside the PromQL expression.
