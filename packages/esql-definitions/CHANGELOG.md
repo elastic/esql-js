@@ -1,5 +1,11 @@
 # @elastic/esql-definitions
 
+## 4.49.0
+
+### Minor Changes
+
+- [#319](https://github.com/elastic/esql-js/pull/319) [`3632fd8`](https://github.com/elastic/esql-js/commit/3632fd87e051b8fd83950d320e30d12ab2c39335) Thanks [@stratoula](https://github.com/stratoula)! - Export implicit union casts from `@elastic/esql-definitions/implicit-union-casts`, so consumers can type-check a function call over a field that is `aggregate_metric_double` in some indices and numeric in others.
+
 ## 4.48.0
 
 ### Minor Changes
