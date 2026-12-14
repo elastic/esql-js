@@ -84,10 +84,10 @@ processingCommand
     | highlightCommand
     | denseVectorCommand
     | describeCommand
+    | fillNullCommand
     // in development
     | lookupCommand
     | dedupCommand
-    | fillNullCommand
     | intoCommand
     | nestedExpandCommand
     ;
@@ -436,7 +436,7 @@ qualifiedNames
     ;
 
 fillNullCommand
-    : DEV_FILLNULL fillNullValue ON qualifiedNamePatterns
+    : FILLNULL fillNullValue ON qualifiedNamePatterns
     ;
 
 fillNullValue

@@ -426,6 +426,9 @@ export const esqlProfileResponseSchema = {
     splits_scanned: {
       type: 'integer',
     },
+    bytes_planned: {
+      type: 'integer',
+    },
     bytes_scanned: {
       type: 'integer',
     },
@@ -1696,6 +1699,12 @@ export const esqlProfileResponseSchema = {
                             rows_emitted: {
                               type: 'integer',
                             },
+                            process_nanos_per_evaluator: {
+                              type: 'array',
+                              items: {
+                                type: 'integer',
+                              },
+                            },
                           },
                           required: [
                             'process_nanos',
@@ -2193,6 +2202,8 @@ export const esqlProfileResponseSchema = {
     'planning_cpu_nanos',
     'field_caps_calls',
     'unmapped_fields',
+    'split_discovery_nanos',
+    'split_discovery_cpu_nanos',
     'drivers',
     'plans',
     'minimumTransportVersion',

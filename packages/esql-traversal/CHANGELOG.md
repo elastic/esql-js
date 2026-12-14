@@ -1,5 +1,13 @@
 # @elastic/esql-traversal
 
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.47.0
+  - @elastic/esql-ast@4.47.0
+
 ## 4.46.0
 
 ### Minor Changes

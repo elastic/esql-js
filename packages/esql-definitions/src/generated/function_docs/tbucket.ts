@@ -12,7 +12,7 @@
 import type { DefinitionDocs } from '../../definition_types';
 
 const docs: DefinitionDocs = {
-  description: 'Creates groups of values - buckets - out of a `@timestamp` attribute.\nThe size of the buckets can be provided directly as a duration or period.\nAlternatively, the bucket size can be chosen based on a recommended count\nand a range.\n\nWhen using ES|QL in Kibana, the range can be derived automatically from the\n`@timestamp` filter\nthat Kibana adds to the query.',
+  description: 'Creates groups of values - buckets - out of a `@timestamp` attribute.\n`TBUCKET` always uses `@timestamp`, so unlike\n`BUCKET`\nit doesn\'t take a field argument. Write `TBUCKET(1 hour)`, not `TBUCKET(@timestamp, 1 hour)`.\nThe size of the buckets can be provided directly as a duration or period.\nAlternatively, the bucket size can be chosen based on a recommended count\nand a range.\n\nWhen using ES|QL in Kibana, the range can be derived automatically from the\n`@timestamp` filter\nthat Kibana adds to the query.',
   examples: [
     'FROM sample_data\n| STATS count = COUNT(*) BY bucket = TBUCKET(3, "2023-10-23T12:00:00Z", "2023-10-23T14:00:00Z")\n| SORT bucket',
     'FROM sample_data\n| STATS count = COUNT(*) BY bucket = TBUCKET(20, "2023-10-23T12:00:00Z", "2023-10-23T14:00:00Z")\n| SORT bucket',
@@ -26,7 +26,7 @@ const docs: DefinitionDocs = {
     to: 'End of the range. Required with a numeric `buckets` when no `@timestamp` range is in the query filter.',
     options: '(Optional) Additional options as <<esql-function-named-params,function named parameters>>.',
   },
-  markdown: '\n### TBUCKET\nCreates groups of values - buckets - out of a `@timestamp` attribute.\nThe size of the buckets can be provided directly as a duration or period.\nAlternatively, the bucket size can be chosen based on a recommended count\nand a range.\n\nWhen using ES|QL in Kibana, the range can be derived automatically from the\n[`@timestamp` filter](docs-content://explore-analyze/query-filter/languages/esql-kibana.md#_standard_time_filter)\nthat Kibana adds to the query.\n\n```esql\nFROM sample_data\n| STATS count = COUNT(*) BY bucket = TBUCKET(3, "2023-10-23T12:00:00Z", "2023-10-23T14:00:00Z")\n| SORT bucket\n```\n',
+  markdown: '\n### TBUCKET\nCreates groups of values - buckets - out of a `@timestamp` attribute.\n`TBUCKET` always uses `@timestamp`, so unlike\n[`BUCKET`](https://www.elastic.co/docs/reference/query-languages/esql/functions-operators/grouping-functions/bucket)\nit doesn\'t take a field argument. Write `TBUCKET(1 hour)`, not `TBUCKET(@timestamp, 1 hour)`.\nThe size of the buckets can be provided directly as a duration or period.\nAlternatively, the bucket size can be chosen based on a recommended count\nand a range.\n\nWhen using ES|QL in Kibana, the range can be derived automatically from the\n[`@timestamp` filter](docs-content://explore-analyze/query-filter/languages/esql-kibana.md#_standard_time_filter)\nthat Kibana adds to the query.\n\n```esql\nFROM sample_data\n| STATS count = COUNT(*) BY bucket = TBUCKET(3, "2023-10-23T12:00:00Z", "2023-10-23T14:00:00Z")\n| SORT bucket\n```\n',
 };
 
 export default docs;

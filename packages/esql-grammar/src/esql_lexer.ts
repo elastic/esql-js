@@ -51,7 +51,7 @@ export default class esql_lexer extends lexer_config {
 	public static readonly TS_COLLAPSE = 25;
 	public static readonly IP_LOCATION = 26;
 	public static readonly DESCRIBE = 27;
-	public static readonly DEV_FILLNULL = 28;
+	public static readonly FILLNULL = 28;
 	public static readonly FROM = 29;
 	public static readonly TS = 30;
 	public static readonly DEV_EXTERNAL = 31;
@@ -372,7 +372,7 @@ export default class esql_lexer extends lexer_config {
                                                              "TS_COLLAPSE", 
                                                              "IP_LOCATION", 
                                                              "DESCRIBE", 
-                                                             "DEV_FILLNULL", 
+                                                             "FILLNULL", 
                                                              "FROM", "TS", 
                                                              "DEV_EXTERNAL", 
                                                              "DEV_EQL", 
@@ -523,7 +523,7 @@ export default class esql_lexer extends lexer_config {
 		"ENRICH", "DEV_EXPLAIN", "COMPLETION", "DISSECT", "EVAL", "GROK", "LIMIT", 
 		"RERANK", "ROW", "SAMPLE", "SORT", "STATS", "WHERE", "URI_PARTS", "METRICS_INFO", 
 		"REGISTERED_DOMAIN", "TS_INFO", "USER_AGENT", "TS_COLLAPSE", "IP_LOCATION", 
-		"DESCRIBE", "DEV_FILLNULL", "FROM", "TS", "DEV_EXTERNAL", "DEV_EQL", "FORK", 
+		"DESCRIBE", "FILLNULL", "FROM", "TS", "DEV_EXTERNAL", "DEV_EQL", "FORK", 
 		"LET", "FUSE", "HIGHLIGHT", "INLINE", "INLINESTATS", "IN_EXPRESSION_INIT", 
 		"DEV_INTO", "JOIN_LOOKUP", "DEV_JOIN_FULL", "DEV_JOIN_LEFT", "DEV_JOIN_INNER", 
 		"DEV_JOIN_RIGHT", "DEV_LOOKUP", "MMR", "MV_EXPAND", "DEV_NESTED_EXPAND", 

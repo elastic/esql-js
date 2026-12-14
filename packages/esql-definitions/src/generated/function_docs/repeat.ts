@@ -16,11 +16,12 @@ const docs: DefinitionDocs = {
   examples: [
     'ROW a = "Hello!"\n| EVAL triple_a = REPEAT(a, 3)',
   ],
+  note: 'If the result is longer than 1MB, `REPEAT` returns `null` and emits a warning.',
   params: {
     string: 'String expression.',
     number: 'Number times to repeat.',
   },
-  markdown: '\n### REPEAT\nReturns a string constructed by concatenating `string` with itself the specified `number` of times.\n\n```esql\nROW a = "Hello!"\n| EVAL triple_a = REPEAT(a, 3)\n```\n',
+  markdown: '\n### REPEAT\nReturns a string constructed by concatenating `string` with itself the specified `number` of times.\n\nNote: If the result is longer than 1MB, `REPEAT` returns `null` and emits a warning.\n\n```esql\nROW a = "Hello!"\n| EVAL triple_a = REPEAT(a, 3)\n```\n',
 };
 
 export default docs;

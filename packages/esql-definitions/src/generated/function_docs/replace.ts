@@ -17,12 +17,13 @@ const docs: DefinitionDocs = {
     'ROW str = "Hello World"\n| EVAL str = REPLACE(str, "World", "Universe")',
     'ROW str = "Hello World"\n| EVAL str = REPLACE(str, "\\\\\\\\s+", "")',
   ],
+  note: 'If `regex` matches and the result is longer than 1MB, `REPLACE` returns `null` and emits a warning.',
   params: {
     string: 'String expression.',
     regex: 'Regular expression.',
     newString: 'Replacement string.',
   },
-  markdown: '\n### REPLACE\nThe function substitutes in the string `str` any match of the regular expression `regex`\nwith the replacement string `newStr`.\n\n```esql\nROW str = "Hello World"\n| EVAL str = REPLACE(str, "World", "Universe")\n```\n',
+  markdown: '\n### REPLACE\nThe function substitutes in the string `str` any match of the regular expression `regex`\nwith the replacement string `newStr`.\n\nNote: If `regex` matches and the result is longer than 1MB, `REPLACE` returns `null` and emits a warning.\n\n```esql\nROW str = "Hello World"\n| EVAL str = REPLACE(str, "World", "Universe")\n```\n',
 };
 
 export default docs;
