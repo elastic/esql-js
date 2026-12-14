@@ -40,8 +40,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@elastic/esql-definitions": "workspace:^",
-    "@elastic/highlightjs-promql": "workspace:^"
+    "@elastic/esql-definitions": "workspace:^"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",

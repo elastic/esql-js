@@ -14,7 +14,6 @@
       "@elastic/prismjs-esql",
       "@elastic/textmate-esql",
       "@elastic/highlightjs-esql",
-      "@elastic/highlightjs-promql",
       "@elastic/elasticsearch-query-builder",
       "@elastic/elasticsearch-esql-dsl",
       "@elastic/esql-traversal",
