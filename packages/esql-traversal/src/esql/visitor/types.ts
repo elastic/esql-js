@@ -127,7 +127,8 @@ export type CommandVisitorInput<Methods extends VisitorMethods> = AnyToVoid<
     VisitorInput<Methods, 'visitDenseVectorCommand'> &
     VisitorInput<Methods, 'visitFillNullCommand'> &
     VisitorInput<Methods, 'visitTsCollapseCommand'> &
-    VisitorInput<Methods, 'visitIntoCommand'> // agent-marker: append new VisitorInput entries here
+    VisitorInput<Methods, 'visitIntoCommand'> &
+    VisitorInput<Methods, 'visitEqlCommand'> // agent-marker: append new VisitorInput entries here
 >;
 
 /**
@@ -171,7 +172,8 @@ export type CommandVisitorOutput<Methods extends VisitorMethods> =
   | VisitorOutput<Methods, 'visitDenseVectorCommand'>
   | VisitorOutput<Methods, 'visitFillNullCommand'>
   | VisitorOutput<Methods, 'visitTsCollapseCommand'>
-  | VisitorOutput<Methods, 'visitIntoCommand'>; // agent-marker: append new VisitorOutput entries here
+  | VisitorOutput<Methods, 'visitIntoCommand'>
+  | VisitorOutput<Methods, 'visitEqlCommand'>; // agent-marker: append new VisitorOutput entries here
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface VisitorMethods<
@@ -270,6 +272,7 @@ export interface VisitorMethods<
     any
   >;
   visitIntoCommand?: Visitor<contexts.IntoCommandVisitorContext<Visitors, Data>, any, any>;
+  visitEqlCommand?: Visitor<contexts.EqlCommandVisitorContext<Visitors, Data>, any, any>;
   visitExpression?: Visitor<contexts.ExpressionVisitorContext<Visitors, Data>, any, any>;
   visitSourceExpression?: Visitor<
     contexts.SourceExpressionVisitorContext<Visitors, Data>,

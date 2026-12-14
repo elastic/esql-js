@@ -282,7 +282,7 @@
 			<key>name</key>
 			<string>keyword.control.source.esql</string>
 			<key>match</key>
-			<string>(?i)\b(?:SHOW\s+INFO|EXPLAIN|PROMQL|FROM|SHOW|ROW|TS)\b</string>
+			<string>(?i)\b(?:SHOW\s+INFO|EXPLAIN|PROMQL|FROM|SHOW|EQL|ROW|TS)\b</string>
 		</dict>
 		<key>processing-command</key>
 		<dict>
