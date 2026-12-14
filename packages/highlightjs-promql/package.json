@@ -1,6 +1,6 @@
 {
   "name": "@elastic/highlightjs-promql",
-  "version": "4.46.0",
+  "version": "4.48.0",
   "author": "Kibana ES|QL team",
   "description": "Highlight.js language definition for PromQL",
   "license": "MIT",
