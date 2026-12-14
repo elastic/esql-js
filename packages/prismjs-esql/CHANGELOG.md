@@ -1,5 +1,12 @@
 # @elastic/prismjs-esql
 
+## 4.48.0
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050)]:
+  - @elastic/esql-definitions@4.48.0
+
 ## 4.47.0
 
 ### Patch Changes

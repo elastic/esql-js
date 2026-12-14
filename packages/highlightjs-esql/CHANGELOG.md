@@ -1,5 +1,17 @@
 # @elastic/highlightjs-esql
 
+## 4.48.0
+
+### Minor Changes
+
+- [#312](https://github.com/elastic/esql-js/pull/312) [`61de9d2`](https://github.com/elastic/esql-js/commit/61de9d25ab28596f3eb83f9463ce577b61b16558) Thanks [@sidosera](https://github.com/sidosera)! - Highlight standalone PromQL and PromQL expressions inside ES|QL commands.
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050), [`61de9d2`](https://github.com/elastic/esql-js/commit/61de9d25ab28596f3eb83f9463ce577b61b16558)]:
+  - @elastic/esql-definitions@4.48.0
+  - @elastic/highlightjs-promql@4.48.0
+
 ## 4.47.0
 
 ### Patch Changes
