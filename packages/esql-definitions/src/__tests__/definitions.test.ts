@@ -115,6 +115,23 @@ describe('definition sync', () => {
     expect(map).not.toHaveProperty('comment');
   });
 
+  test('implicit union casts keep conversions and drop the comment', () => {
+    const casts = result.data.implicitUnionCasts;
+
+    expect(casts).toContainEqual({
+      function: 'avg',
+      inputType: 'aggregate_metric_double',
+      unionType: 'double',
+    });
+    expect(casts).toContainEqual({
+      function: 'count',
+      inputType: 'aggregate_metric_double',
+      unionType: 'integer',
+    });
+    expect(Array.isArray(casts)).toBe(true);
+    expect(casts.length).toBeGreaterThan(0);
+  });
+
   test('PromQL definitions are synced', () => {
     expect(result.data.promqlFunctions.length).toBeGreaterThan(0);
     expect(result.data.promqlOperators.length).toBeGreaterThan(0);

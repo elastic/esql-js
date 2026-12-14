@@ -14,6 +14,8 @@ import type {
   CommandDefinition,
   DefinitionDocs,
   FunctionDefinition,
+  ImplicitUnionCast,
+  ImplicitUnionCastList,
   InlineCastMap,
   OperatorDefinition,
   PromqlFunctionDefinition,
@@ -59,6 +61,7 @@ export interface GenerateResult {
     settings: SettingDefinition[];
     inlineCasts: InlineCastMap;
     timeSeriesAggregates: TimeSeriesAggregateMap;
+    implicitUnionCasts: ImplicitUnionCastList;
     profileSchema: Json;
     promqlFunctions: PromqlFunctionDefinition[];
     promqlFunctionDocs: Record<string, DefinitionDocs>;
@@ -368,6 +371,15 @@ function readInlineCastMap(languageDir: string): InlineCastMap {
   return merged;
 }
 
+const IMPLICIT_UNION_CAST_SPEC: ObjectSpec = {
+  keys: [
+    { src: 'function', required: true },
+    { src: 'inputType', required: true },
+    { src: 'unionType', required: true },
+  ],
+  drop: [],
+};
+
 const TIME_SERIES_AGGREGATE_SPEC: ObjectSpec = {
   keys: [
     { src: 'function', required: true },
@@ -477,6 +489,73 @@ function readTimeSeriesAggregateMap(
       merged[fieldType] = conversion;
       sources.set(fieldType, label);
     }
+  }
+
+  return merged;
+}
+
+/**
+ * Reads `implicit_union_casts.json` from every project and returns the
+ * `conversions` list. The top-level `comment` is generator metadata and is dropped.
+ */
+function readImplicitUnionCastList(languageDir: string, warnings: string[]): ImplicitUnionCastList {
+  const merged: ImplicitUnionCastList = [];
+  const seen = new Set<string>();
+
+  for (const project of listProjectDirs(languageDir)) {
+    const path = join(languageDir, project, 'definition', 'implicit_union_casts.json');
+
+    if (!existsSync(path)) {
+      continue;
+    }
+
+    const label = `${project}/definition/implicit_union_casts.json`;
+    const raw = JSON.parse(readFileSync(path, 'utf8')) as Json;
+    const knownKeys = new Set(['comment', 'conversions']);
+
+    for (const key of Object.keys(raw)) {
+      if (!knownKeys.has(key)) {
+        warnings.push(
+          `${label}: unknown key "${key}" ignored — update definition_types.ts and generate_lib.ts if it should be emitted`
+        );
+      }
+    }
+
+    if (!Array.isArray(raw.conversions)) {
+      throw new Error(`${label}: missing "conversions" array`);
+    }
+
+    raw.conversions.forEach((value, index) => {
+      const entryLabel = `${label}.conversions[${index}]`;
+
+      if (!isRecord(value)) {
+        throw new Error(`${entryLabel}: expected an object`);
+      }
+
+      const entry = sanitize(value, IMPLICIT_UNION_CAST_SPEC, entryLabel, warnings);
+
+      if (
+        typeof entry.function !== 'string' ||
+        typeof entry.inputType !== 'string' ||
+        typeof entry.unionType !== 'string'
+      ) {
+        throw new Error(`${entryLabel}: "function", "inputType" and "unionType" must be strings`);
+      }
+
+      const cast: ImplicitUnionCast = {
+        function: entry.function,
+        inputType: entry.inputType,
+        unionType: entry.unionType,
+      };
+      const key = `${cast.function}\u0000${cast.inputType}\u0000${cast.unionType}`;
+
+      if (seen.has(key)) {
+        return;
+      }
+
+      seen.add(key);
+      merged.push(cast);
+    });
   }
 
   return merged;
@@ -761,6 +840,7 @@ export async function generateAll(elasticsearchDir: string): Promise<GenerateRes
   const settingItems = readDefinitions(esqlDir, 'settings', SETTING_SPEC, warnings);
   const inlineCasts = readInlineCastMap(esqlDir);
   const timeSeriesAggregates = readTimeSeriesAggregateMap(esqlDir, warnings);
+  const implicitUnionCasts = readImplicitUnionCastList(esqlDir, warnings);
   const profileSchema = await readProfileSchema(esqlDir);
   const promqlFunctionsSplit = splitDocs(
     readDefinitions(promqlDir, 'functions', PROMQL_FUNCTION_SPEC, warnings),
@@ -824,6 +904,14 @@ export async function generateAll(elasticsearchDir: string): Promise<GenerateRes
         'TimeSeriesAggregateMap',
         'timeSeriesAggregates: TimeSeriesAggregateMap',
         timeSeriesAggregates
+      ),
+    },
+    {
+      relativePath: 'implicit_union_casts.ts',
+      content: renderSingleModule(
+        'ImplicitUnionCastList',
+        'implicitUnionCasts: ImplicitUnionCastList',
+        implicitUnionCasts
       ),
     },
     ...renderPerItemDirectory({
@@ -892,6 +980,7 @@ export async function generateAll(elasticsearchDir: string): Promise<GenerateRes
       settings,
       inlineCasts,
       timeSeriesAggregates,
+      implicitUnionCasts,
       profileSchema,
       promqlFunctions,
       promqlFunctionDocs: promqlFunctionsSplit.docs,

@@ -29,6 +29,7 @@ import { operatorDefinitions } from '@elastic/esql-definitions/operators';
 import { settingDefinitions } from '@elastic/esql-definitions/settings';
 import { inlineCasts } from '@elastic/esql-definitions/inline-cast';
 import { timeSeriesAggregates } from '@elastic/esql-definitions/time-series-aggregates';
+import { implicitUnionCasts } from '@elastic/esql-definitions/implicit-union-casts';
 import { promqlFunctionDefinitions } from '@elastic/esql-definitions/promql-functions';
 import { promqlOperatorDefinitions } from '@elastic/esql-definitions/promql-operators';
 ```
@@ -55,6 +56,19 @@ becomes `integer`, `counter_long` becomes `long`, and `text` becomes
 ```ts
 timeSeriesAggregates.counter_double;
 // { function: 'last_over_time', returnType: 'double' }
+```
+
+`implicitUnionCasts` lists the conversions ES|QL applies implicitly when a
+function is called on a field mapped as `aggregate_metric_double` in some
+indices and as a plain numeric type in others. Without the conversion such a
+field is reported as `unsupported` with several original types. An entry
+applies when its `function` is called on a field whose original types are
+`inputType` plus one or more numeric types and nothing else. The field is then
+read as `unionType`.
+
+```ts
+implicitUnionCasts.find((cast) => cast.function === 'avg');
+// { function: 'avg', inputType: 'aggregate_metric_double', unionType: 'double' }
 ```
 
 Documentation (descriptions, examples, notes, parameter docs) is split

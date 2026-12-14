@@ -50,6 +50,12 @@
       "require": "./lib/generated/time_series_aggregates.js",
       "default": "./lib/generated/time_series_aggregates.js"
     },
+    "./implicit-union-casts": {
+      "types": "./lib/generated/implicit_union_casts.d.ts",
+      "import": "./lib/generated/implicit_union_casts.mjs",
+      "require": "./lib/generated/implicit_union_casts.js",
+      "default": "./lib/generated/implicit_union_casts.js"
+    },
     "./promql-functions": {
       "types": "./lib/generated/promql_functions/index.d.ts",
       "import": "./lib/generated/promql_functions/index.mjs",
