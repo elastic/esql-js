@@ -136,6 +136,23 @@ export interface TimeSeriesAggregateConversion {
  */
 export type TimeSeriesAggregateMap = Record<string, TimeSeriesAggregateConversion>;
 
+/**
+ * Conversion ES|QL applies implicitly when `function` is called on a field
+ * whose original types are `inputType` plus one or more numeric types and
+ * nothing else. The field is then read as `unionType`.
+ */
+export interface ImplicitUnionCast {
+  function: string;
+  inputType: string;
+  unionType: string;
+}
+
+/**
+ * From `elasticsearch/esql/<project>/definition/implicit_union_casts.json`.
+ * The file's top-level `comment` is generator metadata and is not included.
+ */
+export type ImplicitUnionCastList = ImplicitUnionCast[];
+
 /** A single item from `elasticsearch/promql/<project>/definition/functions/`. */
 export interface PromqlFunctionDefinition {
   /** Function kind: 'value_transformation' | 'within_series' | ... */
