@@ -30,7 +30,8 @@ export type ESQLAstCommand =
   | ESQLAstDenseVectorCommand
   | ESQLAstFillNullCommand
   | ESQLAstIntoCommand
-  | ESQLAstEqlCommand;
+  | ESQLAstEqlCommand
+  | ESQLAstExternalCommand;
 
 export type ESQLAstAllCommands = ESQLAstCommand | ESQLAstHeaderCommand;
 
@@ -249,6 +250,18 @@ export interface ESQLAstDenseVectorCommand extends ESQLCommand<'dense_vector'> {
   fields: ESQLColumn[];
   targetField?: ESQLColumn;
   suffix?: ESQLStringLiteral;
+  namedParameters?: ESQLMap;
+}
+
+/**
+ * Represents an EXTERNAL source command.
+ *
+ * ```
+ * EXTERNAL "s3://bucket/file.parquet" WITH { "key": "value" }
+ * ```
+ */
+export interface ESQLAstExternalCommand extends ESQLCommand<'external'> {
+  source?: ESQLStringLiteral | ESQLParam;
   namedParameters?: ESQLMap;
 }
 
