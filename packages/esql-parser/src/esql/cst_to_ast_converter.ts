@@ -450,6 +450,12 @@ export class CstToAstConverter {
       return this.fromEqlCommand(eqlCommandCtx);
     }
 
+    const externalCommandCtx = ctx.externalCommand();
+
+    if (externalCommandCtx) {
+      return this.fromExternalCommand(externalCommandCtx);
+    }
+
     // throw new Error(`Unknown source command: ${this.getSrc(ctx)}`);
   }
 
@@ -919,6 +925,39 @@ export class CstToAstConverter {
       arg.name = arg.name.toUpperCase();
 
       command.args.push(arg);
+    }
+
+    return command;
+  }
+
+  // ----------------------------------------------------------------- EXTERNAL
+
+  private fromExternalCommand(ctx: cst.ExternalCommandContext): ast.ESQLAstExternalCommand {
+    const command = this.createCommand<'external', ast.ESQLAstExternalCommand>('external', ctx);
+    const sourceCtx = ctx.stringOrParameter();
+    const source = sourceCtx ? this.fromStringOrParameter(sourceCtx) : undefined;
+
+    if (source) {
+      command.source = source;
+      command.args.push(source);
+    } else {
+      command.incomplete = true;
+    }
+
+    const namedParamsCtx = ctx.commandNamedParameters();
+    const withOption = this.fromOptionalNamedParametersWithOption(namedParamsCtx);
+
+    if (withOption) {
+      const map = withOption.args[0] as ast.ESQLMap | undefined;
+
+      command.args.push(withOption);
+      command.incomplete ||= withOption.incomplete;
+
+      if (map) {
+        command.namedParameters = map;
+      }
+    } else if (namedParamsCtx?.WITH()) {
+      command.incomplete = true;
     }
 
     return command;
