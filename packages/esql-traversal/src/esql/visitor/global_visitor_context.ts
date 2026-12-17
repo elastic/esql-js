@@ -22,6 +22,7 @@ import type {
   ESQLAstFillNullCommand,
   ESQLAstIntoCommand,
   ESQLAstEqlCommand,
+  ESQLAstExternalCommand,
   ESQLAstRerankCommand,
   ESQLAstTsInfoCommand,
   ESQLAstUriPartsCommand,
@@ -447,6 +448,14 @@ export class GlobalVisitorContext<
           input as types.VisitorInput<Methods, 'visitDenseVectorCommand'>
         );
       }
+      case 'external': {
+        if (!this.methods.visitExternalCommand) break;
+        return this.visitExternalCommand(
+          parent,
+          commandNode as ESQLAstExternalCommand,
+          input as types.VisitorInput<Methods, 'visitExternalCommand'>
+        );
+      }
     }
     return this.visitCommandGeneric(
       parent,
@@ -844,6 +853,15 @@ export class GlobalVisitorContext<
   ): types.VisitorOutput<Methods, 'visitEqlCommand'> {
     const context = new contexts.EqlCommandVisitorContext(this, node, parent);
     return this.visitWithSpecificContext('visitEqlCommand', context, input);
+  }
+
+  public visitExternalCommand(
+    parent: contexts.VisitorContext | null,
+    node: ESQLAstExternalCommand,
+    input: types.VisitorInput<Methods, 'visitExternalCommand'>
+  ): types.VisitorOutput<Methods, 'visitExternalCommand'> {
+    const context = new contexts.ExternalCommandVisitorContext(this, node, parent);
+    return this.visitWithSpecificContext('visitExternalCommand', context, input);
   }
 
   // #endregion

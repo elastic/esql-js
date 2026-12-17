@@ -29,6 +29,7 @@ import type {
   ESQLAstFillNullCommand,
   ESQLAstIntoCommand,
   ESQLAstEqlCommand,
+  ESQLAstExternalCommand,
   ESQLAstRerankCommand,
   ESQLAstTsInfoCommand,
   ESQLAstUriPartsCommand,
@@ -677,6 +678,12 @@ export class EqlCommandVisitorContext<
   Methods extends VisitorMethods = VisitorMethods,
   Data extends SharedData = SharedData,
 > extends CommandVisitorContext<Methods, Data, ESQLAstEqlCommand> {}
+
+// EXTERNAL <stringOrParameter> [WITH <map>]
+export class ExternalCommandVisitorContext<
+  Methods extends VisitorMethods = VisitorMethods,
+  Data extends SharedData = SharedData,
+> extends CommandVisitorContext<Methods, Data, ESQLAstExternalCommand> {}
 
 // Expressions -----------------------------------------------------------------
 
