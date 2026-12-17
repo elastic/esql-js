@@ -7,7 +7,16 @@
 
 export const headerCommandNames = ['SET', 'LET'];
 
-export const sourceCommandNames = ['EQL', 'EXPLAIN', 'FROM', 'PROMQL', 'ROW', 'SHOW', 'TS'];
+export const sourceCommandNames = [
+  'EQL',
+  'EXPLAIN',
+  'EXTERNAL',
+  'FROM',
+  'PROMQL',
+  'ROW',
+  'SHOW',
+  'TS',
+];
 
 export const processingCommandNames = [
   'CHANGE_POINT',
@@ -19,7 +28,6 @@ export const processingCommandNames = [
   'DROP',
   'ENRICH',
   'EVAL',
-  'EXTERNAL',
   'FILLNULL',
   'FORK',
   'FULL JOIN',
