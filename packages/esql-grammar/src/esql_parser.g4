@@ -89,7 +89,7 @@ processingCommand
     | lookupCommand
     | dedupCommand
     | intoCommand
-    | nestedExpandCommand
+    | {EsqlCapabilities.Cap.NESTED_EXPAND.isEnabled()}? nestedExpandCommand
     ;
 
 whereCommand

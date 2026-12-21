@@ -15,11 +15,12 @@ const docs: DefinitionDocs = {
   description: 'Calculates a relevance score that decays based on the distance of a numeric, spatial or date type value from a target origin, using configurable decay functions.',
   examples: [
     'FROM employees\n| EVAL decay_result = decay(salary, 0, 100000, {"offset": 5, "decay": 0.5, "type": "linear"})\n| SORT decay_result DESC',
+    'FROM books METADATA _score\n| WHERE MATCH(author, "Faulkner")\n| EVAL boosted = _score * DECAY(year, 2005, 1, {"type": "exp", "decay": 0.25})\n| SORT boosted DESC\n| KEEP book_no, author, year\n| LIMIT 2',
   ],
   params: {
-    value: 'The input value to apply decay scoring to.',
-    origin: 'Central point from which the distances are calculated.',
-    scale: 'Distance from the origin where the function returns the decay value.',
+    value: 'The value to score. A `null` value scores `null`, and a multivalued value scores `null` with a warning. An untyped `null` literal causes an error.',
+    origin: 'Central point from which the distances are calculated. Must be a constant.',
+    scale: 'Distance beyond `offset` at which the score equals `decay`. Must be a constant greater than 0.',
     options: '(Optional) Additional options such as `decay`, `offset` and `type`.',
   },
   markdown: '\n### DECAY\nCalculates a relevance score that decays based on the distance of a numeric, spatial or date type value from a target origin, using configurable decay functions.\n\n```esql\nFROM employees\n| EVAL decay_result = decay(salary, 0, 100000, {"offset": 5, "decay": 0.5, "type": "linear"})\n| SORT decay_result DESC\n```\n',

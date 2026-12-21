@@ -18,6 +18,14 @@ import type { FunctionDefinition } from '../../definition_types';
  * FROM employees
  * | EVAL decay_result = decay(salary, 0, 100000, {"offset": 5, "decay": 0.5, "type": "linear"})
  * | SORT decay_result DESC
+ *
+ * @example
+ * FROM books METADATA _score
+ * | WHERE MATCH(author, "Faulkner")
+ * | EVAL boosted = _score * DECAY(year, 2005, 1, {"type": "exp", "decay": 0.25})
+ * | SORT boosted DESC
+ * | KEEP book_no, author, year
+ * | LIMIT 2
  */
 const definition: FunctionDefinition = {
   type: 'scalar',
@@ -46,11 +54,245 @@ const definition: FunctionDefinition = {
             kind: 'constant',
           },
         },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
         {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'cartesian_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'cartesian_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -83,7 +325,34 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -116,7 +385,274 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'date_period',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -149,7 +685,34 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'date_nanos',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'date_nanos',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'time_duration',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -182,7 +745,34 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -215,7 +805,934 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'double',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'geo_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'geo_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'keyword',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -248,7 +1765,34 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'geo_point',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'geo_point',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'text',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -281,7 +1825,334 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -314,7 +2185,1234 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'integer',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -347,7 +3445,1234 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'double',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'integer',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'options',
+          type: 'function_named_parameters',
+          optional: true,
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+        },
+      ],
+      variadic: false,
+      returnType: 'double',
+    },
+    {
+      params: [
+        {
+          name: 'value',
+          type: 'unsigned_long',
+          optional: false,
+        },
+        {
+          name: 'origin',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
+        },
+        {
+          name: 'scale',
+          type: 'unsigned_long',
+          optional: false,
+          hint: {
+            kind: 'constant',
+          },
         },
       ],
       variadic: false,
@@ -380,14 +4705,14 @@ const definition: FunctionDefinition = {
           name: 'options',
           type: 'function_named_parameters',
           optional: true,
-          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin where no decay occurs.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Multiplier value returned at the scale distance from the origin.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
+          mapParams: '{name=\'offset\', values=[], description=\'Distance from the origin within which the score is 1. Must not be negative. Defaults to 0.\', type=[double, integer, long, unsigned_long, time_duration, date_period, keyword, text]}, {name=\'decay\', values=[], description=\'Score at a distance of `scale` beyond `offset`. Must be greater than 0 and less than 1. Defaults to 0.5.\', type=[double]}, {name=\'type\', values=[], description=\'Decay function to use: `linear`, `exp`, or `gauss`. Defaults to `linear`.\', type=[keyword]}',
         },
       ],
       variadic: false,
       returnType: 'double',
     },
   ],
-  preview: true,
+  preview: false,
   snapshotOnly: false,
 };
 
