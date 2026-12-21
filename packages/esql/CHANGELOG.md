@@ -1,5 +1,23 @@
 # @elastic/esql
 
+## 4.50.0
+
+### Minor Changes
+
+- [#325](https://github.com/elastic/esql-js/pull/325) [`6e41bb3`](https://github.com/elastic/esql-js/commit/6e41bb375104b096e2765e94e9cc5ac72808ebac) Thanks [@elastic-vault-github-plugin-prod](https://github.com/apps/elastic-vault-github-plugin-prod)! - Update ES|QL grammars and definitions to match the latest version in Elasticsearch.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.50.0
+  - @elastic/esql-definitions@4.50.0
+  - @elastic/esql-grammar@4.50.0
+  - @elastic/esql-promql-grammar@4.50.0
+  - @elastic/pretty-printer@4.50.0
+  - @elastic/esql-traversal@4.50.0
+  - @elastic/esql-parser@4.50.0
+  - @elastic/esql-ast@4.50.0
+
 ## 4.49.0
 
 ### Patch Changes
