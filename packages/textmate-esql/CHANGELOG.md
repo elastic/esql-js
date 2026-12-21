@@ -1,5 +1,16 @@
 # @elastic/textmate-esql
 
+## 4.51.0
+
+### Minor Changes
+
+- [#327](https://github.com/elastic/esql-js/pull/327) [`d4ff462`](https://github.com/elastic/esql-js/commit/d4ff4626b433626a1129a5e38e7e87dd8b7b37e2) Thanks [@momovdg](https://github.com/momovdg)! - Add syntax highlighting for `LEFT OUTER JOIN` and `INNER JOIN` in ES|QL.
+
+### Patch Changes
+
+- Updated dependencies [[`d4ff462`](https://github.com/elastic/esql-js/commit/d4ff4626b433626a1129a5e38e7e87dd8b7b37e2)]:
+  - @elastic/esql-definitions@4.51.0
+
 ## 4.50.0
 
 ### Patch Changes
