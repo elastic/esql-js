@@ -20,7 +20,7 @@ sedi () {
 strip_dev_version_predicates () {
   local file
   for file in "$@"; do
-    [ -f "$file" ] && sedi 's/{this\.isDevVersion()}? //g' "$file"
+    [ -f "$file" ] && sedi 's/{this\.isDevVersion()}? \{0,1\}//g' "$file"
   done
 }
 

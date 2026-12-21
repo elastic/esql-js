@@ -27,6 +27,7 @@ import type { FunctionDefinition } from '../../definition_types';
  * FROM books
  * | WHERE MATCH(title, "return")
  * | RERANK "Tolkien" ON TOP_SNIPPETS(description, "Tolkien", { "num_snippets": 3, "num_words": 25 }) WITH { "inference_id" : "test_reranker" }
+ * | SORT _score DESC
  *
  * @example
  * FROM books
