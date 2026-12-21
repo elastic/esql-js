@@ -1,9 +1,6 @@
 ---
-'@elastic/esql': minor
-'@elastic/esql-parser': minor
-'@elastic/esql-grammar': minor
-'@elastic/esql-types': minor
 '@elastic/esql-definitions': minor
+'@elastic/textmate-esql': minor
 ---
 
-Support LEFT OUTER JOIN and INNER JOIN, including the LEFT JOIN and JOIN short forms, with bare sources and parenthesized subqueries.
+Add syntax highlighting for `LEFT OUTER JOIN` and `INNER JOIN` in ES|QL.
