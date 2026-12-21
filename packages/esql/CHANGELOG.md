@@ -1,5 +1,19 @@
 # @elastic/esql
 
+## 4.51.0
+
+### Patch Changes
+
+- Updated dependencies [[`d4ff462`](https://github.com/elastic/esql-js/commit/d4ff4626b433626a1129a5e38e7e87dd8b7b37e2)]:
+  - @elastic/esql-definitions@4.51.0
+  - @elastic/esql-types@4.51.0
+  - @elastic/esql-grammar@4.51.0
+  - @elastic/esql-promql-grammar@4.51.0
+  - @elastic/pretty-printer@4.51.0
+  - @elastic/esql-traversal@4.51.0
+  - @elastic/esql-parser@4.51.0
+  - @elastic/esql-ast@4.51.0
+
 ## 4.50.0
 
 ### Minor Changes
