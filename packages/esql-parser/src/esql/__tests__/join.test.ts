@@ -39,6 +39,37 @@ describe('<TYPE> JOIN command', () => {
       expect(() => assertJoinType('HASH')).toThrow();
     });
 
+    it.each([
+      ['LEFT OUTER JOIN', 'left outer'],
+      ['LEFT JOIN', 'left'],
+      ['INNER JOIN', 'inner'],
+      ['JOIN', ''],
+    ])('parses both target forms of %s', (mnemonic, commandType) => {
+      const bare = EsqlQuery.fromSrc(`FROM a | ${mnemonic} remote:b ON id, dept`);
+      expect(bare.errors).toHaveLength(0);
+      expect(bare.ast.commands[1]).toMatchObject({
+        commandType,
+        args: [
+          { type: 'source', name: 'remote:b' },
+          { name: 'on', args: [{ name: 'id' }, { name: 'dept' }] },
+        ],
+      });
+
+      const nested = EsqlQuery.fromSrc(`FROM a | ${mnemonic} (FROM b | KEEP id) ON id`);
+      expect(nested.errors).toHaveLength(0);
+      expect(Walker.match(nested.ast, { type: 'command', name: 'keep' })).toBeDefined();
+      expect(nested.ast.commands[1]).toMatchObject({
+        commandType,
+        args: [
+          {
+            type: 'parens',
+            child: { type: 'query', commands: [{ name: 'from' }, { name: 'keep' }] },
+          },
+          { name: 'on', args: [{ name: 'id' }] },
+        ],
+      });
+    });
+
     it('can parse out target identifier', () => {
       const text = `FROM employees | LOOKUP JOIN languages_lookup ON language_code`;
       const query = EsqlQuery.fromSrc(text);
@@ -494,6 +525,34 @@ describe('<TYPE> JOIN command', () => {
   });
 
   describe('malformed', () => {
+    it.each([
+      'LEFT OUTER',
+      'LEFT OUTER b ON k',
+      'JOIN remote: ON k',
+      'JOIN (FROM b | KEEP) ON k',
+      'INNER JOIN',
+      'JOIN (',
+      'LEFT JOIN (FROM b',
+      'JOIN b',
+      'JOIN (FROM b) ON',
+      'INNER JOIN b ON k,',
+    ])('recovers an incomplete command from %s', (suffix) => {
+      const query = EsqlQuery.fromSrc(`FROM a | ${suffix}`);
+      expect(query.errors.length).toBeGreaterThan(0);
+      expect(query.ast.commands[1]).toMatchObject({ name: 'join', incomplete: true });
+    });
+
+    it('retains the ON clause after a missing subquery join target', () => {
+      const query = EsqlQuery.fromSrc('FROM a | INNER JOIN ON k');
+      expect(query.ast.commands[1]).toMatchObject({
+        incomplete: true,
+        args: [
+          { type: 'unknown', incomplete: true },
+          { name: 'on', args: [{ name: 'k' }] },
+        ],
+      });
+    });
+
     it('can parse JOIN without target', () => {
       const text = `FROM employees | LOOKUP JOIN `;
       const query = EsqlQuery.fromSrc(text);

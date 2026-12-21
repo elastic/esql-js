@@ -11,10 +11,6 @@
 import type { TimeSeriesAggregateMap } from '../definition_types';
 
 export const timeSeriesAggregates: TimeSeriesAggregateMap = {
-  _tsid: {
-    function: 'last_over_time',
-    returnType: '_tsid',
-  },
   counter_double: {
     function: 'last_over_time',
     returnType: 'double',

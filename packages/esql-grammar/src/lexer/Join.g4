@@ -14,11 +14,13 @@ DEV_JOIN_FULL :   'full'          -> pushMode(JOIN_MODE);
 DEV_JOIN_LEFT :   'left'          -> pushMode(JOIN_MODE);
 DEV_JOIN_INNER :  'inner'         -> pushMode(JOIN_MODE);
 DEV_JOIN_RIGHT :  'right'         -> pushMode(JOIN_MODE);
+// A bare `join` is short for `inner join`. It enters JOIN_MODE itself, so its target follows it directly.
+DEV_JOIN_BARE :   'join'          -> pushMode(JOIN_MODE);
 
 mode JOIN_MODE;
 JOIN_PIPE : PIPE -> type(PIPE), popMode;
 JOIN : 'join';
-DEV_JOIN_OUTER : 'outer' {this.isDevVersion()}?;
+DEV_JOIN_OUTER : 'outer' ;
 JOIN_AS : AS -> type(AS);
 JOIN_ON : ON -> type(ON), popMode, pushMode(EXPRESSION_MODE);
 USING : 'USING' -> popMode, pushMode(EXPRESSION_MODE);

@@ -1,5 +1,45 @@
 # @elastic/esql-ast
 
+## 4.50.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.50.0
+  - @elastic/esql-definitions@4.50.0
+  - @elastic/esql-grammar@4.50.0
+  - @elastic/esql-promql-grammar@4.50.0
+
+## 4.49.0
+
+### Patch Changes
+
+- Updated dependencies [[`3632fd8`](https://github.com/elastic/esql-js/commit/3632fd87e051b8fd83950d320e30d12ab2c39335)]:
+  - @elastic/esql-definitions@4.49.0
+  - @elastic/esql-types@4.49.0
+  - @elastic/esql-grammar@4.49.0
+  - @elastic/esql-promql-grammar@4.49.0
+
+## 4.48.0
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050)]:
+  - @elastic/esql-types@4.48.0
+  - @elastic/esql-definitions@4.48.0
+  - @elastic/esql-grammar@4.48.0
+  - @elastic/esql-promql-grammar@4.48.0
+
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.47.0
+  - @elastic/esql-definitions@4.47.0
+  - @elastic/esql-grammar@4.47.0
+  - @elastic/esql-promql-grammar@4.47.0
+
 ## 4.46.0
 
 ### Patch Changes

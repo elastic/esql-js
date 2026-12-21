@@ -426,6 +426,9 @@ export const esqlProfileResponseSchema = {
     splits_scanned: {
       type: 'integer',
     },
+    bytes_planned: {
+      type: 'integer',
+    },
     bytes_scanned: {
       type: 'integer',
     },
@@ -460,6 +463,34 @@ export const esqlProfileResponseSchema = {
     },
     split_discovery_probes: {
       type: 'integer',
+    },
+    cost: {
+      type: 'object',
+      properties: {
+        fqs: {
+          type: 'number',
+        },
+        cpu_nanos: {
+          type: 'integer',
+        },
+        read_cpu_nanos: {
+          type: 'integer',
+        },
+        planning_cpu_nanos: {
+          type: 'integer',
+        },
+        split_discovery_cpu_nanos: {
+          type: 'integer',
+        },
+      },
+      required: [
+        'fqs',
+        'cpu_nanos',
+        'read_cpu_nanos',
+        'planning_cpu_nanos',
+        'split_discovery_cpu_nanos',
+      ],
+      additionalProperties: false,
     },
     drivers: {
       type: 'array',
@@ -854,6 +885,9 @@ export const esqlProfileResponseSchema = {
                                     row_groups_dictionary_filter_skipped: {
                                       type: 'integer',
                                     },
+                                    row_groups_bloom_filter_skipped: {
+                                      type: 'integer',
+                                    },
                                     page_index_used: {
                                       type: 'boolean',
                                     },
@@ -904,6 +938,7 @@ export const esqlProfileResponseSchema = {
                                     'row_groups_total',
                                     'row_groups_kept',
                                     'row_groups_dictionary_filter_skipped',
+                                    'row_groups_bloom_filter_skipped',
                                     'page_index_used',
                                     'rows_in_kept_row_groups',
                                     'rows_after_page_index',
@@ -1696,6 +1731,12 @@ export const esqlProfileResponseSchema = {
                             rows_emitted: {
                               type: 'integer',
                             },
+                            process_nanos_per_evaluator: {
+                              type: 'array',
+                              items: {
+                                type: 'integer',
+                              },
+                            },
                           },
                           required: [
                             'process_nanos',
@@ -2193,6 +2234,8 @@ export const esqlProfileResponseSchema = {
     'planning_cpu_nanos',
     'field_caps_calls',
     'unmapped_fields',
+    'split_discovery_nanos',
+    'split_discovery_cpu_nanos',
     'drivers',
     'plans',
     'minimumTransportVersion',

@@ -1,5 +1,41 @@
 # @elastic/esql-traversal
 
+## 4.50.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.50.0
+  - @elastic/esql-ast@4.50.0
+
+## 4.49.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.49.0
+  - @elastic/esql-ast@4.49.0
+
+## 4.48.0
+
+### Minor Changes
+
+- [#316](https://github.com/elastic/esql-js/pull/316) [`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050) Thanks [@momovdg](https://github.com/momovdg)! - Support the `EQL` source command (`EQL <index>[, ...] "<query>" [METADATA ...] [WITH { ... }]`) in ES|QL parsing, traversal, formatting, and syntax highlighting.
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050)]:
+  - @elastic/esql-types@4.48.0
+  - @elastic/esql-ast@4.48.0
+
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-types@4.47.0
+  - @elastic/esql-ast@4.47.0
+
 ## 4.46.0
 
 ### Minor Changes

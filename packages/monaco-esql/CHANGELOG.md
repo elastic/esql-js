@@ -1,5 +1,37 @@
 # @elastic/monaco-esql
 
+## 4.50.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.50.0
+
+## 4.49.0
+
+### Patch Changes
+
+- Updated dependencies [[`3632fd8`](https://github.com/elastic/esql-js/commit/3632fd87e051b8fd83950d320e30d12ab2c39335)]:
+  - @elastic/esql-definitions@4.49.0
+
+## 4.48.0
+
+### Minor Changes
+
+- [#316](https://github.com/elastic/esql-js/pull/316) [`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050) Thanks [@momovdg](https://github.com/momovdg)! - Support the `EQL` source command (`EQL <index>[, ...] "<query>" [METADATA ...] [WITH { ... }]`) in ES|QL parsing, traversal, formatting, and syntax highlighting.
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050)]:
+  - @elastic/esql-definitions@4.48.0
+
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.47.0
+
 ## 4.46.0
 
 ### Patch Changes
