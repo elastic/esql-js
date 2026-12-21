@@ -20,7 +20,7 @@ DEV_JOIN_BARE :   'join'          -> pushMode(JOIN_MODE);
 mode JOIN_MODE;
 JOIN_PIPE : PIPE -> type(PIPE), popMode;
 JOIN : 'join';
-DEV_JOIN_OUTER : 'outer' {this.isDevVersion()}?;
+DEV_JOIN_OUTER : 'outer' ;
 JOIN_AS : AS -> type(AS);
 JOIN_ON : ON -> type(ON), popMode, pushMode(EXPRESSION_MODE);
 USING : 'USING' -> popMode, pushMode(EXPRESSION_MODE);
