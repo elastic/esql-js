@@ -1,5 +1,7 @@
 # @elastic/elasticsearch-query-builder
 
+## 4.52.0
+
 ## 4.51.0
 
 ## 4.50.0
