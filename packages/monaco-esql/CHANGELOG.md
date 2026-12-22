@@ -1,5 +1,12 @@
 # @elastic/monaco-esql
 
+## 4.52.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.52.0
+
 ## 4.51.0
 
 ### Patch Changes
