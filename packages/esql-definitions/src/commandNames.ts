@@ -7,7 +7,7 @@
 
 export const headerCommandNames = ['SET', 'LET'];
 
-export const sourceCommandNames = ['EXPLAIN', 'FROM', 'PROMQL', 'ROW', 'SHOW', 'TS'];
+export const sourceCommandNames = ['EQL', 'EXPLAIN', 'FROM', 'PROMQL', 'ROW', 'SHOW', 'TS'];
 
 export const processingCommandNames = [
   'CHANGE_POINT',
@@ -28,12 +28,14 @@ export const processingCommandNames = [
   'HIGHLIGHT',
   'INLINE',
   'INLINESTATS',
+  'INNER JOIN',
   'INSIST',
   'INTO',
   'IP_LOCATION',
   'JOIN',
   'KEEP',
   'LEFT JOIN',
+  'LEFT OUTER JOIN',
   'LIMIT',
   'LOOKUP',
   'LOOKUP JOIN',

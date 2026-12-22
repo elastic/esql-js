@@ -96,9 +96,10 @@ export default defineConfig([
     },
   },
   {
-    // @elastic/highlightjs-esql is MIT-licensed (unlike the rest of this
-    // Elastic-2.0 monorepo), so its published source uses the MIT header.
-    files: ['packages/highlightjs-esql/src/**/*.{ts,tsx}'],
+    // @elastic/highlightjs-esql and @elastic/highlightjs-promql are
+    // MIT-licensed (unlike the rest of this Elastic-2.0 monorepo), so their
+    // published source uses the MIT header.
+    files: ['packages/highlightjs-{esql,promql}/src/**/*.{ts,tsx}'],
     rules: {
       'local-rules/require-license-header': ['error', { license: mitLicenseHeader }],
     },

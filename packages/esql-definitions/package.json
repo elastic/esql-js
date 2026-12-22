@@ -1,6 +1,6 @@
 {
   "name": "@elastic/esql-definitions",
-  "version": "4.46.0",
+  "version": "4.52.0",
   "author": "Kibana ES|QL team",
   "description": "Shared definitions for the ES|QL language (commands, functions, operators).",
   "license": "Elastic-2.0",
@@ -49,6 +49,12 @@
       "import": "./lib/generated/time_series_aggregates.mjs",
       "require": "./lib/generated/time_series_aggregates.js",
       "default": "./lib/generated/time_series_aggregates.js"
+    },
+    "./implicit-union-casts": {
+      "types": "./lib/generated/implicit_union_casts.d.ts",
+      "import": "./lib/generated/implicit_union_casts.mjs",
+      "require": "./lib/generated/implicit_union_casts.js",
+      "default": "./lib/generated/implicit_union_casts.js"
     },
     "./promql-functions": {
       "types": "./lib/generated/promql_functions/index.d.ts",

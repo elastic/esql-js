@@ -29,7 +29,8 @@ export type ESQLAstCommand =
   | ESQLAstHighlightCommand
   | ESQLAstDenseVectorCommand
   | ESQLAstFillNullCommand
-  | ESQLAstIntoCommand;
+  | ESQLAstIntoCommand
+  | ESQLAstEqlCommand;
 
 export type ESQLAstAllCommands = ESQLAstCommand | ESQLAstHeaderCommand;
 
@@ -126,8 +127,7 @@ export interface ESQLCommand<Name = string> extends ESQLAstBaseItem<Name> {
   type: 'command';
 
   /**
-   * The subtype of the command. For example, the `JOIN` command can be: (1)
-   * LOOKUP JOIN, (2) LEFT JOIN, (3) RIGHT JOIN.
+   * The command modifier, for example `lookup` in LOOKUP JOIN.
    */
   commandType?: string;
 
@@ -135,7 +135,8 @@ export interface ESQLCommand<Name = string> extends ESQLAstBaseItem<Name> {
 }
 
 export interface ESQLAstJoinCommand extends ESQLCommand<'join'> {
-  commandType: 'lookup' | 'left' | 'right';
+  /** Written JOIN modifier. A bare JOIN has an empty modifier and inner semantics. */
+  commandType: 'lookup' | 'left' | 'left outer' | 'right' | 'inner' | '';
 }
 
 export interface ESQLAstChangePointCommand extends ESQLCommand<'change_point'> {
@@ -226,6 +227,21 @@ export interface ESQLAstFillNullCommand extends ESQLCommand<'fillnull'> {
  */
 export interface ESQLAstIntoCommand extends ESQLCommand<'into'> {
   destination?: ESQLSource;
+  namedParameters?: ESQLMap;
+}
+
+/**
+ * Represents an EQL source command, which runs an EQL query against the given
+ * index patterns.
+ *
+ * ```
+ * EQL <index>[, <index>...] "<eql query>" [METADATA <field>, ...] [WITH { "<option>": <value>, ... }]
+ * ```
+ */
+export interface ESQLAstEqlCommand extends ESQLCommand<'eql'> {
+  sources: ESQLSource[];
+  query?: ESQLStringLiteral | ESQLParam;
+  metadataFields?: ESQLColumn[];
   namedParameters?: ESQLMap;
 }
 

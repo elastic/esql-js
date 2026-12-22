@@ -12,7 +12,7 @@
 import type { DefinitionDocs } from '../../definition_types';
 
 const docs: DefinitionDocs = {
-  description: 'Rounds a number to the specified number of decimal places.\nDefaults to 0, which returns the nearest integer. If the\nprecision is a negative number, rounds to the number of digits left\nof the decimal point.',
+  description: 'Rounds a number to the specified number of decimal places.\nDefaults to 0, which returns the nearest integer. If the\nprecision is a negative number, rounds to the number of digits left\nof the decimal point. A value halfway between two results is\nrounded away from zero, so `2.5` rounds to `3` and `-2.5` to `-3`.',
   examples: [
     'FROM employees\n| KEEP first_name, last_name, height\n| EVAL height_ft = ROUND(height * 3.281, 1)',
   ],
@@ -20,7 +20,7 @@ const docs: DefinitionDocs = {
     number: 'The numeric value to round. If `null`, the function returns `null`.',
     decimals: 'The number of decimal places to round to. Defaults to 0. If `null`, the function returns `null`.',
   },
-  markdown: '\n### ROUND\nRounds a number to the specified number of decimal places.\nDefaults to 0, which returns the nearest integer. If the\nprecision is a negative number, rounds to the number of digits left\nof the decimal point.\n\n```esql\nFROM employees\n| KEEP first_name, last_name, height\n| EVAL height_ft = ROUND(height * 3.281, 1)\n```\n',
+  markdown: '\n### ROUND\nRounds a number to the specified number of decimal places.\nDefaults to 0, which returns the nearest integer. If the\nprecision is a negative number, rounds to the number of digits left\nof the decimal point. A value halfway between two results is\nrounded away from zero, so `2.5` rounds to `3` and `-2.5` to `-3`.\n\n```esql\nFROM employees\n| KEEP first_name, last_name, height\n| EVAL height_ft = ROUND(height * 3.281, 1)\n```\n',
 };
 
 export default docs;

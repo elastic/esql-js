@@ -6,6 +6,7 @@
  */
 
 import type * as antlr from 'antlr4';
+import { ParserRuleContext, TerminalNode } from 'antlr4';
 import * as cst from '@elastic/esql-grammar';
 import type * as ast from '@elastic/esql-types';
 import {
@@ -444,6 +445,12 @@ export class CstToAstConverter {
       return this.fromPromqlCommand(promqlCommandCtx);
     }
 
+    const eqlCommandCtx = ctx.eqlCommand();
+
+    if (eqlCommandCtx) {
+      return this.fromEqlCommand(eqlCommandCtx);
+    }
+
     // throw new Error(`Unknown source command: ${this.getSrc(ctx)}`);
   }
 
@@ -747,16 +754,29 @@ export class CstToAstConverter {
 
     command.args.push(...sources);
 
-    if (metadataCtx && metadataCtx.METADATA()) {
-      const name = metadataCtx.METADATA().getText().toLowerCase();
-      const option = this.toOption(name, metadataCtx);
-      const optionArgs = this.toColumnsFromCommand(metadataCtx);
+    const metadataOption = this.fromMetadataOption(metadataCtx);
 
-      option.args.push(...optionArgs);
-      command.args.push(option);
+    if (metadataOption) {
+      command.args.push(metadataOption);
     }
 
     return command;
+  }
+
+  private fromMetadataOption(
+    ctx: cst.MetadataContext | undefined
+  ): ast.ESQLCommandOption | undefined {
+    if (!ctx || !ctx.METADATA()) {
+      return undefined;
+    }
+
+    const name = ctx.METADATA().getText().toLowerCase();
+    const option = this.toOption(name, ctx);
+    const optionArgs = this.toColumnsFromCommand(ctx);
+
+    option.args.push(...optionArgs);
+
+    return option;
   }
 
   private fromSubquery(ctx: cst.SubqueryContext): ast.ESQLParens {
@@ -768,6 +788,7 @@ export class CstToAstConverter {
       const fromCommandCtx = sourceCommandCtx.fromCommand();
       const rowCommandCtx = sourceCommandCtx.rowCommand();
       const timeSeriesCommandCtx = sourceCommandCtx.timeSeriesCommand();
+      const eqlCommandCtx = sourceCommandCtx.eqlCommand();
 
       if (fromCommandCtx) {
         const fromCommand = this.fromFromCommand(fromCommandCtx);
@@ -779,6 +800,8 @@ export class CstToAstConverter {
         commands.push(this.fromRowCommand(rowCommandCtx));
       } else if (timeSeriesCommandCtx) {
         commands.push(this.fromTimeseriesCommand(timeSeriesCommandCtx));
+      } else if (eqlCommandCtx) {
+        commands.push(this.fromEqlCommand(eqlCommandCtx));
       }
     }
 
@@ -827,6 +850,62 @@ export class CstToAstConverter {
 
   private fromTimeseriesCommand(ctx: cst.TimeSeriesCommandContext): ast.ESQLCommand<'ts'> {
     return this.fromFromCompatibleCommand('ts', ctx);
+  }
+
+  // ---------------------------------------------------------------------- EQL
+
+  private fromEqlCommand(ctx: cst.EqlCommandContext): ast.ESQLAstEqlCommand {
+    const command = this.createCommand<'eql', ast.ESQLAstEqlCommand>('eql', ctx, {
+      sources: [],
+    });
+
+    for (const indexPatternCtx of ctx.indexPattern_list()) {
+      const source = this.toSource(indexPatternCtx);
+
+      if (!source.name) {
+        command.incomplete = true;
+        continue;
+      }
+
+      command.sources.push(source);
+      command.args.push(source);
+      command.incomplete ||= source.incomplete;
+    }
+
+    if (!command.sources.length) {
+      command.incomplete = true;
+    }
+
+    const queryCtx = ctx.stringOrParameter();
+    const query = queryCtx ? this.fromStringOrParameter(queryCtx) : undefined;
+
+    if (query) {
+      command.query = query;
+      command.args.push(query);
+      command.incomplete ||= query.incomplete;
+    } else {
+      command.incomplete = true;
+    }
+
+    const metadataOption = this.fromMetadataOption(ctx.metadata());
+
+    if (metadataOption) {
+      command.metadataFields = metadataOption.args as ast.ESQLColumn[];
+      command.args.push(metadataOption);
+    }
+
+    const namedParamsCtx = ctx.commandNamedParameters();
+    const withOption = this.fromOptionalNamedParametersWithOption(namedParamsCtx);
+
+    if (withOption) {
+      command.namedParameters = withOption.args[0] as ast.ESQLMap;
+      command.args.push(withOption);
+      command.incomplete ||= withOption.incomplete;
+    } else if (namedParamsCtx?.WITH()) {
+      command.incomplete = true;
+    }
+
+    return command;
   }
 
   // --------------------------------------------------------------------- SHOW
@@ -1394,13 +1473,45 @@ export class CstToAstConverter {
   private fromJoinCommand(ctx: cst.JoinCommandContext): ast.ESQLAstJoinCommand {
     const command = this.createCommand<'join', ast.ESQLAstJoinCommand>('join', ctx);
 
-    // Pick-up the <TYPE> of the command.
-    command.commandType = (
-      ctx._type_?.text ?? 'lookup'
-    ).toLocaleLowerCase() as ast.ESQLAstJoinCommand['commandType'];
+    if (ctx.DEV_JOIN_LEFT()) {
+      command.commandType = ctx.DEV_JOIN_OUTER() ? 'left outer' : 'left';
+    } else if (ctx.DEV_JOIN_INNER()) {
+      command.commandType = 'inner';
+    } else if (ctx.DEV_JOIN_BARE()) {
+      command.commandType = '';
+    } else {
+      command.commandType = ctx.DEV_JOIN_RIGHT() ? 'right' : 'lookup';
+    }
 
-    const joinTarget = this.fromJoinTarget(ctx.lookupJoinTarget());
+    if (this.parser.errors.getErrors().length && this.hasRecoveredInput(ctx)) {
+      command.incomplete = true;
+    }
+
+    const lookupTarget = ctx.lookupJoinTarget();
+    const subqueryTarget = ctx.subqueryJoinTarget();
+    const subquery = subqueryTarget?.subquery();
+    const index = subqueryTarget?.indexPattern();
+    if (lookupTarget) {
+      command.args.push(this.fromLookupJoinTarget(lookupTarget));
+    } else if (subquery) {
+      const target = this.fromSubquery(subquery);
+      command.args.push(target);
+      command.incomplete ||= target.incomplete;
+    } else if (index) {
+      command.args.push(this.toSource(index));
+    } else {
+      if (subqueryTarget) {
+        command.args.push(this.fromParserRuleToUnknown(subqueryTarget));
+      }
+      command.incomplete = true;
+    }
+
     const joinCondition = ctx.joinCondition();
+    if (!joinCondition) {
+      command.incomplete = true;
+      return command;
+    }
+
     const onOption = this.toOption('on', joinCondition);
     const joinPredicates: ast.ESQLAstItem[] = onOption.args;
 
@@ -1416,20 +1527,26 @@ export class CstToAstConverter {
       }
     }
 
-    command.args.push(joinTarget);
-
+    if (!onOption.args.length || onOption.incomplete) {
+      command.incomplete = true;
+    }
     if (onOption.args.length) {
       command.args.push(onOption);
-
-      if (onOption.incomplete) {
-        command.incomplete = true;
-      }
     }
 
     return command;
   }
 
-  private fromJoinTarget(
+  private hasRecoveredInput(node: antlr.ParseTree): boolean {
+    if (node instanceof ParserRuleContext) {
+      return Boolean(
+        node.exception || node.children?.some((child) => this.hasRecoveredInput(child))
+      );
+    }
+    return node instanceof TerminalNode && node.symbol.tokenIndex < 0;
+  }
+
+  private fromLookupJoinTarget(
     ctx: cst.LookupJoinTargetContext
   ): ast.ESQLSource | ast.ESQLBinaryExpression<'as'> {
     if (ctx._index) {

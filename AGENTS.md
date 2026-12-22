@@ -34,7 +34,7 @@ This is a pnpm workspaces monorepo (`pnpm-workspace.yaml`). Packages live under 
 
 `packages/esql-ast/` (`@elastic/esql-ast`) provides the ES|QL AST builder.
 
-Unlike the rest of the repo, `@elastic/monaco-esql`, `@elastic/prismjs-esql`, `@elastic/textmate-esql`, and `@elastic/highlightjs-esql` are MIT-licensed (not Elastic-2.0): their `src/` files carry an MIT header instead of the Elastic one, scoped via overrides in `eslint.config.mjs`. Similarly, `@elastic/elasticsearch-query-builder` and `@elastic/elasticsearch-esql-dsl` (migrated from the `elasticsearch-dsl-js` repo) are Apache-2.0-licensed: their `src/` files carry an Apache SPDX header, scoped the same way.
+Unlike the rest of the repo, `@elastic/monaco-esql`, `@elastic/prismjs-esql`, `@elastic/textmate-esql`, `@elastic/highlightjs-esql`, and `@elastic/highlightjs-promql` are MIT-licensed (not Elastic-2.0): their `src/` files carry an MIT header instead of the Elastic one, scoped via overrides in `eslint.config.mjs`. Similarly, `@elastic/elasticsearch-query-builder` and `@elastic/elasticsearch-esql-dsl` (migrated from the `elasticsearch-dsl-js` repo) are Apache-2.0-licensed: their `src/` files carry an Apache SPDX header, scoped the same way.
 
 ### Key source areas
 Paths are relative to `packages/esql/`.

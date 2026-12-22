@@ -1,5 +1,29 @@
 # @elastic/esql-definitions
 
+## 4.52.0
+
+## 4.51.0
+
+### Minor Changes
+
+- [#327](https://github.com/elastic/esql-js/pull/327) [`d4ff462`](https://github.com/elastic/esql-js/commit/d4ff4626b433626a1129a5e38e7e87dd8b7b37e2) Thanks [@momovdg](https://github.com/momovdg)! - Add syntax highlighting for `LEFT OUTER JOIN` and `INNER JOIN` in ES|QL.
+
+## 4.50.0
+
+## 4.49.0
+
+### Minor Changes
+
+- [#319](https://github.com/elastic/esql-js/pull/319) [`3632fd8`](https://github.com/elastic/esql-js/commit/3632fd87e051b8fd83950d320e30d12ab2c39335) Thanks [@stratoula](https://github.com/stratoula)! - Export implicit union casts from `@elastic/esql-definitions/implicit-union-casts`, so consumers can type-check a function call over a field that is `aggregate_metric_double` in some indices and numeric in others.
+
+## 4.48.0
+
+### Minor Changes
+
+- [#316](https://github.com/elastic/esql-js/pull/316) [`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050) Thanks [@momovdg](https://github.com/momovdg)! - Support the `EQL` source command (`EQL <index>[, ...] "<query>" [METADATA ...] [WITH { ... }]`) in ES|QL parsing, traversal, formatting, and syntax highlighting.
+
+## 4.47.0
+
 ## 4.46.0
 
 ## 4.45.0

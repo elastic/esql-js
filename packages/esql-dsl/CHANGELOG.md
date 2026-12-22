@@ -1,5 +1,47 @@
 # @elastic/elasticsearch-esql-dsl
 
+## 4.52.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.52.0
+
+## 4.51.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.51.0
+
+## 4.50.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.50.0
+
+## 4.49.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.49.0
+
+## 4.48.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.48.0
+
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/elasticsearch-query-builder@4.47.0
+
 ## 4.46.0
 
 ### Patch Changes

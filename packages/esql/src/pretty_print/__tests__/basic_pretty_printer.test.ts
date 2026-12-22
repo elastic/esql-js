@@ -5,6 +5,7 @@
  * 2.0.
  */
 
+import { WrappingPrettyPrinter } from '../wrapping_pretty_printer';
 import { Parser } from '../../parser';
 import { Walker } from '@elastic/esql-traversal';
 import type { ESQLFunction, ESQLMap } from '../../types';
@@ -28,6 +29,18 @@ const assertReprint = (src: string, expected: string = src) => {
 
   expect(text).toBe(expected);
 };
+
+describe.each([BasicPrettyPrinter, WrappingPrettyPrinter])('%p JOIN round trip', (Printer) => {
+  it.each([
+    'FROM a | LEFT OUTER JOIN (FROM b | KEEP k, x) ON k | INNER JOIN c ON x',
+    'FROM a | JOIN (FROM b | LEFT JOIN c ON k) ON k',
+    'FROM a | INNER JOIN /* target */ remote:b ON a == b',
+  ])('preserves %s', (source) => {
+    const { root, errors } = Parser.parse(source, { withFormatting: true });
+    expect(errors).toHaveLength(0);
+    expect(Printer.print(root)).toBe(source);
+  });
+});
 
 describe('single line query', () => {
   describe('header commands', () => {

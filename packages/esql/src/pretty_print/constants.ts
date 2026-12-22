@@ -5,6 +5,8 @@
  * 2.0.
  */
 
+import type { ESQLAstExpression } from '@elastic/esql-types';
+
 /**
  * This set tracks commands that don't use commas to separate their
  * arguments.
@@ -31,8 +33,12 @@ export const commandsWithNoCommaArgSeparator = new Set([
   'highlight',
 ]);
 
-export const commandsWithSpecialCommaRules = new Map<string, (argIndex: number) => boolean>([
-  ['grok', (argIndex: number) => argIndex > 1], // Comma before patterns starting from index 2
+export const commandsWithSpecialCommaRules = new Map<
+  string,
+  (argIndex: number, arg: ESQLAstExpression) => boolean
+>([
+  ['grok', (argIndex) => argIndex > 1], // Comma before patterns starting from index 2
+  ['eql', (_argIndex, arg) => arg.type === 'source'], // EQL a, b "query": no comma before the query
 ]);
 
 /**

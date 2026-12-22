@@ -1,5 +1,51 @@
 # @elastic/prismjs-esql
 
+## 4.52.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.52.0
+
+## 4.51.0
+
+### Minor Changes
+
+- [#310](https://github.com/elastic/esql-js/pull/310) [`5092b32`](https://github.com/elastic/esql-js/commit/5092b3221af171e6c40f674b1217ad853f379b64) Thanks [@sidosera](https://github.com/sidosera)! - Highlight the expression of the `PROMQL` command as PromQL, and register a `promql` language for standalone PromQL unless one is already registered.
+
+### Patch Changes
+
+- Updated dependencies [[`d4ff462`](https://github.com/elastic/esql-js/commit/d4ff4626b433626a1129a5e38e7e87dd8b7b37e2)]:
+  - @elastic/esql-definitions@4.51.0
+
+## 4.50.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.50.0
+
+## 4.49.0
+
+### Patch Changes
+
+- Updated dependencies [[`3632fd8`](https://github.com/elastic/esql-js/commit/3632fd87e051b8fd83950d320e30d12ab2c39335)]:
+  - @elastic/esql-definitions@4.49.0
+
+## 4.48.0
+
+### Patch Changes
+
+- Updated dependencies [[`0ac2e21`](https://github.com/elastic/esql-js/commit/0ac2e2139749ade8317a4acaa38d77f18376e050)]:
+  - @elastic/esql-definitions@4.48.0
+
+## 4.47.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @elastic/esql-definitions@4.47.0
+
 ## 4.46.0
 
 ### Patch Changes
