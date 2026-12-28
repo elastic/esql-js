@@ -359,7 +359,7 @@ const definition: FunctionDefinition = {
       returnType: 'version',
     },
   ],
-  preview: true,
+  preview: false,
   snapshotOnly: false,
 };
 

@@ -85,6 +85,7 @@ import { SingleForkSubQueryCommandContext } from "./esql_parser.js";
 import { CompositeForkSubQueryContext } from "./esql_parser.js";
 import { ForkSubQueryProcessingCommandContext } from "./esql_parser.js";
 import { RerankCommandContext } from "./esql_parser.js";
+import { DecisionCommandContext } from "./esql_parser.js";
 import { CompletionCommandContext } from "./esql_parser.js";
 import { InlineStatsCommandContext } from "./esql_parser.js";
 import { FuseCommandContext } from "./esql_parser.js";
@@ -935,6 +936,16 @@ export default class esql_parserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	exitRerankCommand?: (ctx: RerankCommandContext) => void;
+	/**
+	 * Enter a parse tree produced by `esql_parser.decisionCommand`.
+	 * @param ctx the parse tree
+	 */
+	enterDecisionCommand?: (ctx: DecisionCommandContext) => void;
+	/**
+	 * Exit a parse tree produced by `esql_parser.decisionCommand`.
+	 * @param ctx the parse tree
+	 */
+	exitDecisionCommand?: (ctx: DecisionCommandContext) => void;
 	/**
 	 * Enter a parse tree produced by `esql_parser.completionCommand`.
 	 * @param ctx the parse tree

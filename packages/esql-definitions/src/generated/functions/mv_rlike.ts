@@ -107,7 +107,7 @@ const definition: FunctionDefinition = {
       returnType: 'boolean',
     },
   ],
-  preview: true,
+  preview: false,
   snapshotOnly: false,
 };
 

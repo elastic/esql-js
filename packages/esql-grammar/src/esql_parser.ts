@@ -33,199 +33,200 @@ export default class esql_parser extends parser_config {
 	public static readonly MULTILINE_COMMENT = 2;
 	public static readonly WS = 3;
 	public static readonly CHANGE_POINT = 4;
-	public static readonly DEDUP = 5;
-	public static readonly DENSE_VECTOR = 6;
-	public static readonly ENRICH = 7;
-	public static readonly DEV_EXPLAIN = 8;
-	public static readonly COMPLETION = 9;
-	public static readonly DISSECT = 10;
-	public static readonly EVAL = 11;
-	public static readonly GROK = 12;
-	public static readonly LIMIT = 13;
-	public static readonly RERANK = 14;
-	public static readonly ROW = 15;
-	public static readonly SAMPLE = 16;
-	public static readonly SORT = 17;
-	public static readonly STATS = 18;
-	public static readonly WHERE = 19;
-	public static readonly URI_PARTS = 20;
-	public static readonly METRICS_INFO = 21;
-	public static readonly REGISTERED_DOMAIN = 22;
-	public static readonly TS_INFO = 23;
-	public static readonly USER_AGENT = 24;
-	public static readonly TS_COLLAPSE = 25;
-	public static readonly IP_LOCATION = 26;
-	public static readonly DESCRIBE = 27;
-	public static readonly FILLNULL = 28;
-	public static readonly FROM = 29;
-	public static readonly TS = 30;
-	public static readonly DEV_EXTERNAL = 31;
-	public static readonly DEV_EQL = 32;
-	public static readonly FORK = 33;
-	public static readonly LET = 34;
-	public static readonly FUSE = 35;
-	public static readonly HIGHLIGHT = 36;
-	public static readonly INLINE = 37;
-	public static readonly INLINESTATS = 38;
-	public static readonly DEV_INTO = 39;
-	public static readonly JOIN_LOOKUP = 40;
-	public static readonly DEV_JOIN_FULL = 41;
-	public static readonly DEV_JOIN_LEFT = 42;
-	public static readonly DEV_JOIN_INNER = 43;
-	public static readonly DEV_JOIN_RIGHT = 44;
-	public static readonly DEV_JOIN_BARE = 45;
-	public static readonly DEV_LOOKUP = 46;
-	public static readonly MMR = 47;
-	public static readonly MV_EXPAND = 48;
-	public static readonly DEV_NESTED_EXPAND = 49;
-	public static readonly DROP = 50;
-	public static readonly KEEP = 51;
-	public static readonly PROMQL = 52;
-	public static readonly RENAME = 53;
-	public static readonly SET = 54;
-	public static readonly SHOW = 55;
-	public static readonly UNKNOWN_CMD = 56;
-	public static readonly CHANGE_POINT_LINE_COMMENT = 57;
-	public static readonly CHANGE_POINT_MULTILINE_COMMENT = 58;
-	public static readonly CHANGE_POINT_WS = 59;
-	public static readonly ENRICH_POLICY_NAME = 60;
-	public static readonly ENRICH_LINE_COMMENT = 61;
-	public static readonly ENRICH_MULTILINE_COMMENT = 62;
-	public static readonly ENRICH_WS = 63;
-	public static readonly ENRICH_FIELD_LINE_COMMENT = 64;
-	public static readonly ENRICH_FIELD_MULTILINE_COMMENT = 65;
-	public static readonly ENRICH_FIELD_WS = 66;
-	public static readonly EXPLAIN_WS = 67;
-	public static readonly EXPLAIN_LINE_COMMENT = 68;
-	public static readonly EXPLAIN_MULTILINE_COMMENT = 69;
-	public static readonly PIPE = 70;
-	public static readonly QUOTED_STRING = 71;
-	public static readonly INTEGER_LITERAL = 72;
-	public static readonly DECIMAL_LITERAL = 73;
-	public static readonly AND = 74;
-	public static readonly ASC = 75;
-	public static readonly ASSIGN = 76;
-	public static readonly BY = 77;
-	public static readonly CAST_OP = 78;
-	public static readonly COLON = 79;
-	public static readonly SEMICOLON = 80;
-	public static readonly COMMA = 81;
-	public static readonly DESC = 82;
-	public static readonly DOT = 83;
-	public static readonly FALSE = 84;
-	public static readonly FIRST = 85;
-	public static readonly IN = 86;
-	public static readonly IS = 87;
-	public static readonly LAST = 88;
-	public static readonly LIKE = 89;
-	public static readonly NOT = 90;
-	public static readonly NULL = 91;
-	public static readonly NULLS = 92;
-	public static readonly ON = 93;
-	public static readonly OR = 94;
-	public static readonly PARAM = 95;
-	public static readonly RLIKE = 96;
-	public static readonly TRUE = 97;
-	public static readonly WITH = 98;
-	public static readonly EQ = 99;
-	public static readonly CIEQ = 100;
-	public static readonly NEQ = 101;
-	public static readonly LT = 102;
-	public static readonly LTE = 103;
-	public static readonly GT = 104;
-	public static readonly GTE = 105;
-	public static readonly PLUS = 106;
-	public static readonly MINUS = 107;
-	public static readonly ASTERISK = 108;
-	public static readonly SLASH = 109;
-	public static readonly PERCENT = 110;
-	public static readonly LEFT_BRACES = 111;
-	public static readonly RIGHT_BRACES = 112;
-	public static readonly ARROW = 113;
-	public static readonly DOUBLE_PARAMS = 114;
-	public static readonly NAMED_OR_POSITIONAL_PARAM = 115;
-	public static readonly NAMED_OR_POSITIONAL_DOUBLE_PARAMS = 116;
-	public static readonly OPENING_BRACKET = 117;
-	public static readonly CLOSING_BRACKET = 118;
-	public static readonly LP = 119;
-	public static readonly RP = 120;
-	public static readonly UNQUOTED_IDENTIFIER = 121;
-	public static readonly QUOTED_IDENTIFIER = 122;
-	public static readonly EXPR_LINE_COMMENT = 123;
-	public static readonly EXPR_MULTILINE_COMMENT = 124;
-	public static readonly EXPR_WS = 125;
-	public static readonly DEFAULT = 126;
-	public static readonly FILLNULL_LINE_COMMENT = 127;
-	public static readonly FILLNULL_MULTILINE_COMMENT = 128;
-	public static readonly FILLNULL_WS = 129;
-	public static readonly METADATA = 130;
-	public static readonly UNQUOTED_SOURCE = 131;
-	public static readonly FROM_LINE_COMMENT = 132;
-	public static readonly FROM_MULTILINE_COMMENT = 133;
-	public static readonly FROM_WS = 134;
-	public static readonly FORK_WS = 135;
-	public static readonly FORK_LINE_COMMENT = 136;
-	public static readonly FORK_MULTILINE_COMMENT = 137;
-	public static readonly LET_LINE_COMMENT = 138;
-	public static readonly LET_MULTILINE_COMMENT = 139;
-	public static readonly LET_WS = 140;
-	public static readonly GROUP = 141;
-	public static readonly SCORE = 142;
-	public static readonly KEY = 143;
-	public static readonly FUSE_LINE_COMMENT = 144;
-	public static readonly FUSE_MULTILINE_COMMENT = 145;
-	public static readonly FUSE_WS = 146;
-	public static readonly INLINE_STATS = 147;
-	public static readonly INLINE_LINE_COMMENT = 148;
-	public static readonly INLINE_MULTILINE_COMMENT = 149;
-	public static readonly INLINE_WS = 150;
-	public static readonly AFTER_IN_LINE_COMMENT = 151;
-	public static readonly AFTER_IN_MULTILINE_COMMENT = 152;
-	public static readonly AFTER_IN_WS = 153;
-	public static readonly IN_EXPR_FALLBACK = 154;
-	public static readonly INTO_LINE_COMMENT = 155;
-	public static readonly INTO_MULTILINE_COMMENT = 156;
-	public static readonly INTO_WS = 157;
-	public static readonly JOIN = 158;
-	public static readonly DEV_JOIN_OUTER = 159;
-	public static readonly USING = 160;
-	public static readonly JOIN_LINE_COMMENT = 161;
-	public static readonly JOIN_MULTILINE_COMMENT = 162;
-	public static readonly JOIN_WS = 163;
-	public static readonly LOOKUP_LINE_COMMENT = 164;
-	public static readonly LOOKUP_MULTILINE_COMMENT = 165;
-	public static readonly LOOKUP_WS = 166;
-	public static readonly LOOKUP_FIELD_LINE_COMMENT = 167;
-	public static readonly LOOKUP_FIELD_MULTILINE_COMMENT = 168;
-	public static readonly LOOKUP_FIELD_WS = 169;
-	public static readonly MMR_LIMIT = 170;
-	public static readonly MMR_LINE_COMMENT = 171;
-	public static readonly MMR_MULTILINE_COMMENT = 172;
-	public static readonly MMR_WS = 173;
-	public static readonly MVEXPAND_LINE_COMMENT = 174;
-	public static readonly MVEXPAND_MULTILINE_COMMENT = 175;
-	public static readonly MVEXPAND_WS = 176;
-	public static readonly ID_PATTERN = 177;
-	public static readonly PROJECT_LINE_COMMENT = 178;
-	public static readonly PROJECT_MULTILINE_COMMENT = 179;
-	public static readonly PROJECT_WS = 180;
-	public static readonly PROMQL_PARAMS_LINE_COMMENT = 181;
-	public static readonly PROMQL_PARAMS_MULTILINE_COMMENT = 182;
-	public static readonly PROMQL_PARAMS_WS = 183;
-	public static readonly PROMQL_QUERY_COMMENT = 184;
-	public static readonly PROMQL_SINGLE_QUOTED_STRING = 185;
-	public static readonly PROMQL_OTHER_QUERY_CONTENT = 186;
-	public static readonly AS = 187;
-	public static readonly RENAME_LINE_COMMENT = 188;
-	public static readonly RENAME_MULTILINE_COMMENT = 189;
-	public static readonly RENAME_WS = 190;
-	public static readonly SET_LINE_COMMENT = 191;
-	public static readonly SET_MULTILINE_COMMENT = 192;
-	public static readonly SET_WS = 193;
-	public static readonly INFO = 194;
-	public static readonly SHOW_LINE_COMMENT = 195;
-	public static readonly SHOW_MULTILINE_COMMENT = 196;
-	public static readonly SHOW_WS = 197;
+	public static readonly DECISION = 5;
+	public static readonly DEDUP = 6;
+	public static readonly DENSE_VECTOR = 7;
+	public static readonly ENRICH = 8;
+	public static readonly DEV_EXPLAIN = 9;
+	public static readonly COMPLETION = 10;
+	public static readonly DISSECT = 11;
+	public static readonly EVAL = 12;
+	public static readonly GROK = 13;
+	public static readonly LIMIT = 14;
+	public static readonly RERANK = 15;
+	public static readonly ROW = 16;
+	public static readonly SAMPLE = 17;
+	public static readonly SORT = 18;
+	public static readonly STATS = 19;
+	public static readonly WHERE = 20;
+	public static readonly URI_PARTS = 21;
+	public static readonly METRICS_INFO = 22;
+	public static readonly REGISTERED_DOMAIN = 23;
+	public static readonly TS_INFO = 24;
+	public static readonly USER_AGENT = 25;
+	public static readonly TS_COLLAPSE = 26;
+	public static readonly IP_LOCATION = 27;
+	public static readonly DESCRIBE = 28;
+	public static readonly FILLNULL = 29;
+	public static readonly FROM = 30;
+	public static readonly TS = 31;
+	public static readonly DEV_EXTERNAL = 32;
+	public static readonly DEV_EQL = 33;
+	public static readonly FORK = 34;
+	public static readonly LET = 35;
+	public static readonly FUSE = 36;
+	public static readonly HIGHLIGHT = 37;
+	public static readonly INLINE = 38;
+	public static readonly INLINESTATS = 39;
+	public static readonly DEV_INTO = 40;
+	public static readonly JOIN_LOOKUP = 41;
+	public static readonly DEV_JOIN_FULL = 42;
+	public static readonly DEV_JOIN_LEFT = 43;
+	public static readonly DEV_JOIN_INNER = 44;
+	public static readonly DEV_JOIN_RIGHT = 45;
+	public static readonly DEV_JOIN_BARE = 46;
+	public static readonly DEV_LOOKUP = 47;
+	public static readonly MMR = 48;
+	public static readonly MV_EXPAND = 49;
+	public static readonly DEV_NESTED_EXPAND = 50;
+	public static readonly DROP = 51;
+	public static readonly KEEP = 52;
+	public static readonly PROMQL = 53;
+	public static readonly RENAME = 54;
+	public static readonly SET = 55;
+	public static readonly SHOW = 56;
+	public static readonly UNKNOWN_CMD = 57;
+	public static readonly CHANGE_POINT_LINE_COMMENT = 58;
+	public static readonly CHANGE_POINT_MULTILINE_COMMENT = 59;
+	public static readonly CHANGE_POINT_WS = 60;
+	public static readonly ENRICH_POLICY_NAME = 61;
+	public static readonly ENRICH_LINE_COMMENT = 62;
+	public static readonly ENRICH_MULTILINE_COMMENT = 63;
+	public static readonly ENRICH_WS = 64;
+	public static readonly ENRICH_FIELD_LINE_COMMENT = 65;
+	public static readonly ENRICH_FIELD_MULTILINE_COMMENT = 66;
+	public static readonly ENRICH_FIELD_WS = 67;
+	public static readonly EXPLAIN_WS = 68;
+	public static readonly EXPLAIN_LINE_COMMENT = 69;
+	public static readonly EXPLAIN_MULTILINE_COMMENT = 70;
+	public static readonly PIPE = 71;
+	public static readonly QUOTED_STRING = 72;
+	public static readonly INTEGER_LITERAL = 73;
+	public static readonly DECIMAL_LITERAL = 74;
+	public static readonly AND = 75;
+	public static readonly ASC = 76;
+	public static readonly ASSIGN = 77;
+	public static readonly BY = 78;
+	public static readonly CAST_OP = 79;
+	public static readonly COLON = 80;
+	public static readonly SEMICOLON = 81;
+	public static readonly COMMA = 82;
+	public static readonly DESC = 83;
+	public static readonly DOT = 84;
+	public static readonly FALSE = 85;
+	public static readonly FIRST = 86;
+	public static readonly IN = 87;
+	public static readonly IS = 88;
+	public static readonly LAST = 89;
+	public static readonly LIKE = 90;
+	public static readonly NOT = 91;
+	public static readonly NULL = 92;
+	public static readonly NULLS = 93;
+	public static readonly ON = 94;
+	public static readonly OR = 95;
+	public static readonly PARAM = 96;
+	public static readonly RLIKE = 97;
+	public static readonly TRUE = 98;
+	public static readonly WITH = 99;
+	public static readonly EQ = 100;
+	public static readonly CIEQ = 101;
+	public static readonly NEQ = 102;
+	public static readonly LT = 103;
+	public static readonly LTE = 104;
+	public static readonly GT = 105;
+	public static readonly GTE = 106;
+	public static readonly PLUS = 107;
+	public static readonly MINUS = 108;
+	public static readonly ASTERISK = 109;
+	public static readonly SLASH = 110;
+	public static readonly PERCENT = 111;
+	public static readonly LEFT_BRACES = 112;
+	public static readonly RIGHT_BRACES = 113;
+	public static readonly ARROW = 114;
+	public static readonly DOUBLE_PARAMS = 115;
+	public static readonly NAMED_OR_POSITIONAL_PARAM = 116;
+	public static readonly NAMED_OR_POSITIONAL_DOUBLE_PARAMS = 117;
+	public static readonly OPENING_BRACKET = 118;
+	public static readonly CLOSING_BRACKET = 119;
+	public static readonly LP = 120;
+	public static readonly RP = 121;
+	public static readonly UNQUOTED_IDENTIFIER = 122;
+	public static readonly QUOTED_IDENTIFIER = 123;
+	public static readonly EXPR_LINE_COMMENT = 124;
+	public static readonly EXPR_MULTILINE_COMMENT = 125;
+	public static readonly EXPR_WS = 126;
+	public static readonly DEFAULT = 127;
+	public static readonly FILLNULL_LINE_COMMENT = 128;
+	public static readonly FILLNULL_MULTILINE_COMMENT = 129;
+	public static readonly FILLNULL_WS = 130;
+	public static readonly METADATA = 131;
+	public static readonly UNQUOTED_SOURCE = 132;
+	public static readonly FROM_LINE_COMMENT = 133;
+	public static readonly FROM_MULTILINE_COMMENT = 134;
+	public static readonly FROM_WS = 135;
+	public static readonly FORK_WS = 136;
+	public static readonly FORK_LINE_COMMENT = 137;
+	public static readonly FORK_MULTILINE_COMMENT = 138;
+	public static readonly LET_LINE_COMMENT = 139;
+	public static readonly LET_MULTILINE_COMMENT = 140;
+	public static readonly LET_WS = 141;
+	public static readonly GROUP = 142;
+	public static readonly SCORE = 143;
+	public static readonly KEY = 144;
+	public static readonly FUSE_LINE_COMMENT = 145;
+	public static readonly FUSE_MULTILINE_COMMENT = 146;
+	public static readonly FUSE_WS = 147;
+	public static readonly INLINE_STATS = 148;
+	public static readonly INLINE_LINE_COMMENT = 149;
+	public static readonly INLINE_MULTILINE_COMMENT = 150;
+	public static readonly INLINE_WS = 151;
+	public static readonly AFTER_IN_LINE_COMMENT = 152;
+	public static readonly AFTER_IN_MULTILINE_COMMENT = 153;
+	public static readonly AFTER_IN_WS = 154;
+	public static readonly IN_EXPR_FALLBACK = 155;
+	public static readonly INTO_LINE_COMMENT = 156;
+	public static readonly INTO_MULTILINE_COMMENT = 157;
+	public static readonly INTO_WS = 158;
+	public static readonly JOIN = 159;
+	public static readonly DEV_JOIN_OUTER = 160;
+	public static readonly USING = 161;
+	public static readonly JOIN_LINE_COMMENT = 162;
+	public static readonly JOIN_MULTILINE_COMMENT = 163;
+	public static readonly JOIN_WS = 164;
+	public static readonly LOOKUP_LINE_COMMENT = 165;
+	public static readonly LOOKUP_MULTILINE_COMMENT = 166;
+	public static readonly LOOKUP_WS = 167;
+	public static readonly LOOKUP_FIELD_LINE_COMMENT = 168;
+	public static readonly LOOKUP_FIELD_MULTILINE_COMMENT = 169;
+	public static readonly LOOKUP_FIELD_WS = 170;
+	public static readonly MMR_LIMIT = 171;
+	public static readonly MMR_LINE_COMMENT = 172;
+	public static readonly MMR_MULTILINE_COMMENT = 173;
+	public static readonly MMR_WS = 174;
+	public static readonly MVEXPAND_LINE_COMMENT = 175;
+	public static readonly MVEXPAND_MULTILINE_COMMENT = 176;
+	public static readonly MVEXPAND_WS = 177;
+	public static readonly ID_PATTERN = 178;
+	public static readonly PROJECT_LINE_COMMENT = 179;
+	public static readonly PROJECT_MULTILINE_COMMENT = 180;
+	public static readonly PROJECT_WS = 181;
+	public static readonly PROMQL_PARAMS_LINE_COMMENT = 182;
+	public static readonly PROMQL_PARAMS_MULTILINE_COMMENT = 183;
+	public static readonly PROMQL_PARAMS_WS = 184;
+	public static readonly PROMQL_QUERY_COMMENT = 185;
+	public static readonly PROMQL_SINGLE_QUOTED_STRING = 186;
+	public static readonly PROMQL_OTHER_QUERY_CONTENT = 187;
+	public static readonly AS = 188;
+	public static readonly RENAME_LINE_COMMENT = 189;
+	public static readonly RENAME_MULTILINE_COMMENT = 190;
+	public static readonly RENAME_WS = 191;
+	public static readonly SET_LINE_COMMENT = 192;
+	public static readonly SET_MULTILINE_COMMENT = 193;
+	public static readonly SET_WS = 194;
+	public static readonly INFO = 195;
+	public static readonly SHOW_LINE_COMMENT = 196;
+	public static readonly SHOW_MULTILINE_COMMENT = 197;
+	public static readonly SHOW_WS = 198;
 	public static override readonly EOF = Token.EOF;
 	public static readonly RULE_statements = 0;
 	public static readonly RULE_singleStatement = 1;
@@ -296,72 +297,74 @@ export default class esql_parser extends parser_config {
 	public static readonly RULE_forkSubQueryCommand = 66;
 	public static readonly RULE_forkSubQueryProcessingCommand = 67;
 	public static readonly RULE_rerankCommand = 68;
-	public static readonly RULE_completionCommand = 69;
-	public static readonly RULE_inlineStatsCommand = 70;
-	public static readonly RULE_fuseCommand = 71;
-	public static readonly RULE_fuseConfiguration = 72;
-	public static readonly RULE_fuseKeyByFields = 73;
-	public static readonly RULE_metricsInfoCommand = 74;
-	public static readonly RULE_tsInfoCommand = 75;
-	public static readonly RULE_tsCollapseCommand = 76;
-	public static readonly RULE_describeCommand = 77;
-	public static readonly RULE_lookupCommand = 78;
-	public static readonly RULE_dedupCommand = 79;
-	public static readonly RULE_intoCommand = 80;
-	public static readonly RULE_highlightCommand = 81;
-	public static readonly RULE_qualifiedNames = 82;
-	public static readonly RULE_fillNullCommand = 83;
-	public static readonly RULE_fillNullValue = 84;
-	public static readonly RULE_uriPartsCommand = 85;
-	public static readonly RULE_registeredDomainCommand = 86;
-	public static readonly RULE_userAgentCommand = 87;
-	public static readonly RULE_ipLocationCommand = 88;
-	public static readonly RULE_setCommand = 89;
-	public static readonly RULE_setField = 90;
-	public static readonly RULE_letCommand = 91;
-	public static readonly RULE_letBinding = 92;
-	public static readonly RULE_mmrCommand = 93;
-	public static readonly RULE_mmrQueryVectorParams = 94;
-	public static readonly RULE_denseVectorCommand = 95;
-	public static readonly RULE_denseVectorNaming = 96;
-	public static readonly RULE_booleanExpression = 97;
-	public static readonly RULE_regexBooleanExpression = 98;
-	public static readonly RULE_matchBooleanExpression = 99;
-	public static readonly RULE_valueExpression = 100;
-	public static readonly RULE_operatorExpression = 101;
-	public static readonly RULE_primaryExpression = 102;
-	public static readonly RULE_functionExpression = 103;
-	public static readonly RULE_functionName = 104;
-	public static readonly RULE_lambda = 105;
-	public static readonly RULE_mapExpression = 106;
-	public static readonly RULE_entryExpression = 107;
-	public static readonly RULE_mapValue = 108;
-	public static readonly RULE_constant = 109;
-	public static readonly RULE_booleanValue = 110;
-	public static readonly RULE_numericValue = 111;
-	public static readonly RULE_decimalValue = 112;
-	public static readonly RULE_integerValue = 113;
-	public static readonly RULE_string = 114;
-	public static readonly RULE_comparisonOperator = 115;
-	public static readonly RULE_joinCommand = 116;
-	public static readonly RULE_subqueryJoinTarget = 117;
-	public static readonly RULE_lookupJoinTarget = 118;
-	public static readonly RULE_joinCondition = 119;
-	public static readonly RULE_promqlCommand = 120;
-	public static readonly RULE_valueName = 121;
-	public static readonly RULE_promqlParam = 122;
-	public static readonly RULE_promqlParamName = 123;
-	public static readonly RULE_promqlParamValue = 124;
-	public static readonly RULE_promqlQueryContent = 125;
-	public static readonly RULE_promqlQueryPart = 126;
-	public static readonly RULE_promqlIndexPattern = 127;
-	public static readonly RULE_promqlClusterString = 128;
-	public static readonly RULE_promqlSelectorString = 129;
-	public static readonly RULE_promqlUnquotedIndexString = 130;
-	public static readonly RULE_promqlIndexString = 131;
+	public static readonly RULE_decisionCommand = 69;
+	public static readonly RULE_completionCommand = 70;
+	public static readonly RULE_inlineStatsCommand = 71;
+	public static readonly RULE_fuseCommand = 72;
+	public static readonly RULE_fuseConfiguration = 73;
+	public static readonly RULE_fuseKeyByFields = 74;
+	public static readonly RULE_metricsInfoCommand = 75;
+	public static readonly RULE_tsInfoCommand = 76;
+	public static readonly RULE_tsCollapseCommand = 77;
+	public static readonly RULE_describeCommand = 78;
+	public static readonly RULE_lookupCommand = 79;
+	public static readonly RULE_dedupCommand = 80;
+	public static readonly RULE_intoCommand = 81;
+	public static readonly RULE_highlightCommand = 82;
+	public static readonly RULE_qualifiedNames = 83;
+	public static readonly RULE_fillNullCommand = 84;
+	public static readonly RULE_fillNullValue = 85;
+	public static readonly RULE_uriPartsCommand = 86;
+	public static readonly RULE_registeredDomainCommand = 87;
+	public static readonly RULE_userAgentCommand = 88;
+	public static readonly RULE_ipLocationCommand = 89;
+	public static readonly RULE_setCommand = 90;
+	public static readonly RULE_setField = 91;
+	public static readonly RULE_letCommand = 92;
+	public static readonly RULE_letBinding = 93;
+	public static readonly RULE_mmrCommand = 94;
+	public static readonly RULE_mmrQueryVectorParams = 95;
+	public static readonly RULE_denseVectorCommand = 96;
+	public static readonly RULE_denseVectorNaming = 97;
+	public static readonly RULE_booleanExpression = 98;
+	public static readonly RULE_regexBooleanExpression = 99;
+	public static readonly RULE_matchBooleanExpression = 100;
+	public static readonly RULE_valueExpression = 101;
+	public static readonly RULE_operatorExpression = 102;
+	public static readonly RULE_primaryExpression = 103;
+	public static readonly RULE_functionExpression = 104;
+	public static readonly RULE_functionName = 105;
+	public static readonly RULE_lambda = 106;
+	public static readonly RULE_mapExpression = 107;
+	public static readonly RULE_entryExpression = 108;
+	public static readonly RULE_mapValue = 109;
+	public static readonly RULE_constant = 110;
+	public static readonly RULE_booleanValue = 111;
+	public static readonly RULE_numericValue = 112;
+	public static readonly RULE_decimalValue = 113;
+	public static readonly RULE_integerValue = 114;
+	public static readonly RULE_string = 115;
+	public static readonly RULE_comparisonOperator = 116;
+	public static readonly RULE_joinCommand = 117;
+	public static readonly RULE_subqueryJoinTarget = 118;
+	public static readonly RULE_lookupJoinTarget = 119;
+	public static readonly RULE_joinCondition = 120;
+	public static readonly RULE_promqlCommand = 121;
+	public static readonly RULE_valueName = 122;
+	public static readonly RULE_promqlParam = 123;
+	public static readonly RULE_promqlParamName = 124;
+	public static readonly RULE_promqlParamValue = 125;
+	public static readonly RULE_promqlQueryContent = 126;
+	public static readonly RULE_promqlQueryPart = 127;
+	public static readonly RULE_promqlIndexPattern = 128;
+	public static readonly RULE_promqlClusterString = 129;
+	public static readonly RULE_promqlSelectorString = 130;
+	public static readonly RULE_promqlUnquotedIndexString = 131;
+	public static readonly RULE_promqlIndexString = 132;
 	public static readonly literalNames: (string | null)[] = [ null, null, 
                                                             null, null, 
                                                             "'change_point'", 
+                                                            "'decision'", 
                                                             "'dedup'", "'dense_vector'", 
                                                             "'enrich'", 
                                                             "'explain'", 
@@ -468,6 +471,7 @@ export default class esql_parser extends parser_config {
 	public static readonly symbolicNames: (string | null)[] = [ null, "LINE_COMMENT", 
                                                              "MULTILINE_COMMENT", 
                                                              "WS", "CHANGE_POINT", 
+                                                             "DECISION", 
                                                              "DEDUP", "DENSE_VECTOR", 
                                                              "ENRICH", "DEV_EXPLAIN", 
                                                              "COMPLETION", 
@@ -636,20 +640,21 @@ export default class esql_parser extends parser_config {
 		"enrichCommand", "enrichPolicyName", "enrichWithClause", "sampleCommand", 
 		"changePointCommand", "forkCommand", "forkSubQueries", "forkSubQuery", 
 		"forkSubQueryCommand", "forkSubQueryProcessingCommand", "rerankCommand", 
-		"completionCommand", "inlineStatsCommand", "fuseCommand", "fuseConfiguration", 
-		"fuseKeyByFields", "metricsInfoCommand", "tsInfoCommand", "tsCollapseCommand", 
-		"describeCommand", "lookupCommand", "dedupCommand", "intoCommand", "highlightCommand", 
-		"qualifiedNames", "fillNullCommand", "fillNullValue", "uriPartsCommand", 
-		"registeredDomainCommand", "userAgentCommand", "ipLocationCommand", "setCommand", 
-		"setField", "letCommand", "letBinding", "mmrCommand", "mmrQueryVectorParams", 
-		"denseVectorCommand", "denseVectorNaming", "booleanExpression", "regexBooleanExpression", 
-		"matchBooleanExpression", "valueExpression", "operatorExpression", "primaryExpression", 
-		"functionExpression", "functionName", "lambda", "mapExpression", "entryExpression", 
-		"mapValue", "constant", "booleanValue", "numericValue", "decimalValue", 
-		"integerValue", "string", "comparisonOperator", "joinCommand", "subqueryJoinTarget", 
-		"lookupJoinTarget", "joinCondition", "promqlCommand", "valueName", "promqlParam", 
-		"promqlParamName", "promqlParamValue", "promqlQueryContent", "promqlQueryPart", 
-		"promqlIndexPattern", "promqlClusterString", "promqlSelectorString", "promqlUnquotedIndexString", 
+		"decisionCommand", "completionCommand", "inlineStatsCommand", "fuseCommand", 
+		"fuseConfiguration", "fuseKeyByFields", "metricsInfoCommand", "tsInfoCommand", 
+		"tsCollapseCommand", "describeCommand", "lookupCommand", "dedupCommand", 
+		"intoCommand", "highlightCommand", "qualifiedNames", "fillNullCommand", 
+		"fillNullValue", "uriPartsCommand", "registeredDomainCommand", "userAgentCommand", 
+		"ipLocationCommand", "setCommand", "setField", "letCommand", "letBinding", 
+		"mmrCommand", "mmrQueryVectorParams", "denseVectorCommand", "denseVectorNaming", 
+		"booleanExpression", "regexBooleanExpression", "matchBooleanExpression", 
+		"valueExpression", "operatorExpression", "primaryExpression", "functionExpression", 
+		"functionName", "lambda", "mapExpression", "entryExpression", "mapValue", 
+		"constant", "booleanValue", "numericValue", "decimalValue", "integerValue", 
+		"string", "comparisonOperator", "joinCommand", "subqueryJoinTarget", "lookupJoinTarget", 
+		"joinCondition", "promqlCommand", "valueName", "promqlParam", "promqlParamName", 
+		"promqlParamValue", "promqlQueryContent", "promqlQueryPart", "promqlIndexPattern", 
+		"promqlClusterString", "promqlSelectorString", "promqlUnquotedIndexString", 
 		"promqlIndexString",
 	];
 	public get grammarFileName(): string { return "esql_parser.g4"; }
@@ -674,41 +679,41 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 267;
+			this.state = 269;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 0, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 264;
+					this.state = 266;
 					this.setCommand();
 					}
 					}
 				}
-				this.state = 269;
+				this.state = 271;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 0, this._ctx);
 			}
-			this.state = 273;
+			this.state = 275;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 1, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 270;
+					this.state = 272;
 					this.letCommand();
 					}
 					}
 				}
-				this.state = 275;
+				this.state = 277;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 1, this._ctx);
 			}
-			this.state = 276;
+			this.state = 278;
 			this.singleStatement();
-			this.state = 277;
+			this.state = 279;
 			this.match(esql_parser.EOF);
 			}
 		}
@@ -733,9 +738,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 279;
+			this.state = 281;
 			this.query(0);
-			this.state = 280;
+			this.state = 282;
 			this.match(esql_parser.EOF);
 			}
 		}
@@ -777,11 +782,11 @@ export default class esql_parser extends parser_config {
 			this._ctx = localctx;
 			_prevctx = localctx;
 
-			this.state = 283;
+			this.state = 285;
 			this.sourceCommand();
 			}
 			this._ctx.stop = this._input.LT(-1);
-			this.state = 290;
+			this.state = 292;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 2, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
@@ -794,18 +799,18 @@ export default class esql_parser extends parser_config {
 					{
 					localctx = new CompositeQueryContext(this, new QueryContext(this, _parentctx, _parentState));
 					this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_query);
-					this.state = 285;
+					this.state = 287;
 					if (!(this.precpred(this._ctx, 1))) {
 						throw this.createFailedPredicateException("this.precpred(this._ctx, 1)");
 					}
-					this.state = 286;
+					this.state = 288;
 					this.match(esql_parser.PIPE);
-					this.state = 287;
+					this.state = 289;
 					this.processingCommand();
 					}
 					}
 				}
-				this.state = 292;
+				this.state = 294;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 2, this._ctx);
 			}
@@ -830,70 +835,70 @@ export default class esql_parser extends parser_config {
 		let localctx: SourceCommandContext = new SourceCommandContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 6, esql_parser.RULE_sourceCommand);
 		try {
-			this.state = 303;
+			this.state = 305;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 3, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 293;
+				this.state = 295;
 				this.fromCommand();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 294;
+				this.state = 296;
 				this.rowCommand();
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 295;
+				this.state = 297;
 				this.showCommand();
 				}
 				break;
 			case 4:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 296;
+				this.state = 298;
 				this.timeSeriesCommand();
 				}
 				break;
 			case 5:
 				this.enterOuterAlt(localctx, 5);
 				{
-				this.state = 297;
+				this.state = 299;
 				this.promqlCommand();
 				}
 				break;
 			case 6:
 				this.enterOuterAlt(localctx, 6);
 				{
-				this.state = 298;
+				this.state = 300;
 				this.explainCommand();
 				}
 				break;
 			case 7:
 				this.enterOuterAlt(localctx, 7);
 				{
-				this.state = 299;
+				this.state = 301;
 				if (!(EsqlCapabilities.Cap.EXTERNAL_COMMAND.isEnabled())) {
 					throw this.createFailedPredicateException("EsqlCapabilities.Cap.EXTERNAL_COMMAND.isEnabled()");
 				}
-				this.state = 300;
+				this.state = 302;
 				this.externalCommand();
 				}
 				break;
 			case 8:
 				this.enterOuterAlt(localctx, 8);
 				{
-				this.state = 301;
+				this.state = 303;
 				if (!(EsqlCapabilities.Cap.EQL_COMMAND.isEnabled())) {
 					throw this.createFailedPredicateException("EsqlCapabilities.Cap.EQL_COMMAND.isEnabled()");
 				}
-				this.state = 302;
+				this.state = 304;
 				this.eqlCommand();
 				}
 				break;
@@ -918,262 +923,269 @@ export default class esql_parser extends parser_config {
 		let localctx: ProcessingCommandContext = new ProcessingCommandContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 8, esql_parser.RULE_processingCommand);
 		try {
-			this.state = 342;
+			this.state = 345;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 4, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 305;
+				this.state = 307;
 				this.evalCommand();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 306;
+				this.state = 308;
 				this.whereCommand();
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 307;
+				this.state = 309;
 				this.keepCommand();
 				}
 				break;
 			case 4:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 308;
+				this.state = 310;
 				this.limitCommand();
 				}
 				break;
 			case 5:
 				this.enterOuterAlt(localctx, 5);
 				{
-				this.state = 309;
+				this.state = 311;
 				this.statsCommand();
 				}
 				break;
 			case 6:
 				this.enterOuterAlt(localctx, 6);
 				{
-				this.state = 310;
+				this.state = 312;
 				this.sortCommand();
 				}
 				break;
 			case 7:
 				this.enterOuterAlt(localctx, 7);
 				{
-				this.state = 311;
+				this.state = 313;
 				this.dropCommand();
 				}
 				break;
 			case 8:
 				this.enterOuterAlt(localctx, 8);
 				{
-				this.state = 312;
+				this.state = 314;
 				this.renameCommand();
 				}
 				break;
 			case 9:
 				this.enterOuterAlt(localctx, 9);
 				{
-				this.state = 313;
+				this.state = 315;
 				this.dissectCommand();
 				}
 				break;
 			case 10:
 				this.enterOuterAlt(localctx, 10);
 				{
-				this.state = 314;
+				this.state = 316;
 				this.grokCommand();
 				}
 				break;
 			case 11:
 				this.enterOuterAlt(localctx, 11);
 				{
-				this.state = 315;
+				this.state = 317;
 				this.enrichCommand();
 				}
 				break;
 			case 12:
 				this.enterOuterAlt(localctx, 12);
 				{
-				this.state = 316;
+				this.state = 318;
 				this.mvExpandCommand();
 				}
 				break;
 			case 13:
 				this.enterOuterAlt(localctx, 13);
 				{
-				this.state = 317;
+				this.state = 319;
 				this.joinCommand();
 				}
 				break;
 			case 14:
 				this.enterOuterAlt(localctx, 14);
 				{
-				this.state = 318;
+				this.state = 320;
 				this.changePointCommand();
 				}
 				break;
 			case 15:
 				this.enterOuterAlt(localctx, 15);
 				{
-				this.state = 319;
+				this.state = 321;
 				this.completionCommand();
 				}
 				break;
 			case 16:
 				this.enterOuterAlt(localctx, 16);
 				{
-				this.state = 320;
+				this.state = 322;
 				this.sampleCommand();
 				}
 				break;
 			case 17:
 				this.enterOuterAlt(localctx, 17);
 				{
-				this.state = 321;
+				this.state = 323;
 				this.forkCommand();
 				}
 				break;
 			case 18:
 				this.enterOuterAlt(localctx, 18);
 				{
-				this.state = 322;
+				this.state = 324;
 				this.rerankCommand();
 				}
 				break;
 			case 19:
 				this.enterOuterAlt(localctx, 19);
 				{
-				this.state = 323;
+				this.state = 325;
 				this.inlineStatsCommand();
 				}
 				break;
 			case 20:
 				this.enterOuterAlt(localctx, 20);
 				{
-				this.state = 324;
+				this.state = 326;
 				this.fuseCommand();
 				}
 				break;
 			case 21:
 				this.enterOuterAlt(localctx, 21);
 				{
-				this.state = 325;
+				this.state = 327;
 				this.uriPartsCommand();
 				}
 				break;
 			case 22:
 				this.enterOuterAlt(localctx, 22);
 				{
-				this.state = 326;
+				this.state = 328;
 				this.metricsInfoCommand();
 				}
 				break;
 			case 23:
 				this.enterOuterAlt(localctx, 23);
 				{
-				this.state = 327;
+				this.state = 329;
 				this.registeredDomainCommand();
 				}
 				break;
 			case 24:
 				this.enterOuterAlt(localctx, 24);
 				{
-				this.state = 328;
+				this.state = 330;
 				this.tsInfoCommand();
 				}
 				break;
 			case 25:
 				this.enterOuterAlt(localctx, 25);
 				{
-				this.state = 329;
+				this.state = 331;
 				this.userAgentCommand();
 				}
 				break;
 			case 26:
 				this.enterOuterAlt(localctx, 26);
 				{
-				this.state = 330;
+				this.state = 332;
 				this.tsCollapseCommand();
 				}
 				break;
 			case 27:
 				this.enterOuterAlt(localctx, 27);
 				{
-				this.state = 331;
+				this.state = 333;
 				this.ipLocationCommand();
 				}
 				break;
 			case 28:
 				this.enterOuterAlt(localctx, 28);
 				{
-				this.state = 332;
+				this.state = 334;
 				this.mmrCommand();
 				}
 				break;
 			case 29:
 				this.enterOuterAlt(localctx, 29);
 				{
-				this.state = 333;
+				this.state = 335;
 				this.highlightCommand();
 				}
 				break;
 			case 30:
 				this.enterOuterAlt(localctx, 30);
 				{
-				this.state = 334;
+				this.state = 336;
 				this.denseVectorCommand();
 				}
 				break;
 			case 31:
 				this.enterOuterAlt(localctx, 31);
 				{
-				this.state = 335;
-				this.describeCommand();
+				this.state = 337;
+				this.decisionCommand();
 				}
 				break;
 			case 32:
 				this.enterOuterAlt(localctx, 32);
 				{
-				this.state = 336;
-				this.fillNullCommand();
+				this.state = 338;
+				this.describeCommand();
 				}
 				break;
 			case 33:
 				this.enterOuterAlt(localctx, 33);
 				{
-				this.state = 337;
-				this.lookupCommand();
+				this.state = 339;
+				this.fillNullCommand();
 				}
 				break;
 			case 34:
 				this.enterOuterAlt(localctx, 34);
 				{
-				this.state = 338;
-				this.dedupCommand();
+				this.state = 340;
+				this.lookupCommand();
 				}
 				break;
 			case 35:
 				this.enterOuterAlt(localctx, 35);
 				{
-				this.state = 339;
-				this.intoCommand();
+				this.state = 341;
+				this.dedupCommand();
 				}
 				break;
 			case 36:
 				this.enterOuterAlt(localctx, 36);
 				{
-				this.state = 340;
+				this.state = 342;
+				this.intoCommand();
+				}
+				break;
+			case 37:
+				this.enterOuterAlt(localctx, 37);
+				{
+				this.state = 343;
 				if (!(EsqlCapabilities.Cap.NESTED_EXPAND.isEnabled())) {
 					throw this.createFailedPredicateException("EsqlCapabilities.Cap.NESTED_EXPAND.isEnabled()");
 				}
-				this.state = 341;
+				this.state = 344;
 				this.nestedExpandCommand();
 				}
 				break;
@@ -1200,9 +1212,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 344;
+			this.state = 347;
 			this.match(esql_parser.WHERE);
-			this.state = 345;
+			this.state = 348;
 			this.booleanExpression(0);
 			}
 		}
@@ -1228,7 +1240,7 @@ export default class esql_parser extends parser_config {
 			localctx = new ToDataTypeContext(this, localctx);
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 347;
+			this.state = 350;
 			this.identifier();
 			}
 		}
@@ -1253,9 +1265,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 349;
+			this.state = 352;
 			this.match(esql_parser.ROW);
-			this.state = 350;
+			this.state = 353;
 			this.fields();
 			}
 		}
@@ -1281,23 +1293,23 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 352;
+			this.state = 355;
 			this.field();
-			this.state = 357;
+			this.state = 360;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 5, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 353;
+					this.state = 356;
 					this.match(esql_parser.COMMA);
-					this.state = 354;
+					this.state = 357;
 					this.field();
 					}
 					}
 				}
-				this.state = 359;
+				this.state = 362;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 5, this._ctx);
 			}
@@ -1324,19 +1336,19 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 363;
+			this.state = 366;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 6, this._ctx) ) {
 			case 1:
 				{
-				this.state = 360;
+				this.state = 363;
 				this.qualifiedName();
-				this.state = 361;
+				this.state = 364;
 				this.match(esql_parser.ASSIGN);
 				}
 				break;
 			}
-			this.state = 365;
+			this.state = 368;
 			this.booleanExpression(0);
 			}
 		}
@@ -1361,9 +1373,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 367;
+			this.state = 370;
 			this.match(esql_parser.FROM);
-			this.state = 368;
+			this.state = 371;
 			this.indexPatternAndMetadataFields();
 			}
 		}
@@ -1388,9 +1400,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 370;
+			this.state = 373;
 			this.match(esql_parser.TS);
-			this.state = 371;
+			this.state = 374;
 			this.indexPatternAndMetadataFields();
 			}
 		}
@@ -1415,11 +1427,11 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 373;
+			this.state = 376;
 			this.match(esql_parser.DEV_EXTERNAL);
-			this.state = 374;
+			this.state = 377;
 			this.stringOrParameter();
-			this.state = 375;
+			this.state = 378;
 			this.commandNamedParameters();
 			}
 		}
@@ -1445,39 +1457,39 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 377;
+			this.state = 380;
 			this.match(esql_parser.DEV_EQL);
-			this.state = 378;
+			this.state = 381;
 			this.indexPattern();
-			this.state = 383;
+			this.state = 386;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			while (_la===81) {
+			while (_la===82) {
 				{
 				{
-				this.state = 379;
+				this.state = 382;
 				this.match(esql_parser.COMMA);
-				this.state = 380;
+				this.state = 383;
 				this.indexPattern();
 				}
 				}
-				this.state = 385;
+				this.state = 388;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 			}
-			this.state = 386;
+			this.state = 389;
 			this.stringOrParameter();
-			this.state = 388;
+			this.state = 391;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 8, this._ctx) ) {
 			case 1:
 				{
-				this.state = 387;
+				this.state = 390;
 				this.metadata();
 				}
 				break;
 			}
-			this.state = 390;
+			this.state = 393;
 			this.commandNamedParameters();
 			}
 		}
@@ -1503,32 +1515,32 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 392;
+			this.state = 395;
 			this.indexPatternOrSubquery();
-			this.state = 397;
+			this.state = 400;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 9, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 393;
+					this.state = 396;
 					this.match(esql_parser.COMMA);
-					this.state = 394;
+					this.state = 397;
 					this.indexPatternOrSubquery();
 					}
 					}
 				}
-				this.state = 399;
+				this.state = 402;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 9, this._ctx);
 			}
-			this.state = 401;
+			this.state = 404;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 10, this._ctx) ) {
 			case 1:
 				{
-				this.state = 400;
+				this.state = 403;
 				this.metadata();
 				}
 				break;
@@ -1554,21 +1566,21 @@ export default class esql_parser extends parser_config {
 		let localctx: IndexPatternOrSubqueryContext = new IndexPatternOrSubqueryContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 30, esql_parser.RULE_indexPatternOrSubquery);
 		try {
-			this.state = 405;
+			this.state = 408;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
-			case 131:
+			case 72:
+			case 132:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 403;
+				this.state = 406;
 				this.indexPattern();
 				}
 				break;
-			case 119:
+			case 120:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 404;
+				this.state = 407;
 				this.subquery();
 				}
 				break;
@@ -1598,27 +1610,27 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 407;
+			this.state = 410;
 			this.match(esql_parser.LP);
-			this.state = 408;
+			this.state = 411;
 			this.subquerySourceCommand();
-			this.state = 413;
+			this.state = 416;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			while (_la===70) {
+			while (_la===71) {
 				{
 				{
-				this.state = 409;
+				this.state = 412;
 				this.match(esql_parser.PIPE);
-				this.state = 410;
+				this.state = 413;
 				this.processingCommand();
 				}
 				}
-				this.state = 415;
+				this.state = 418;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 			}
-			this.state = 416;
+			this.state = 419;
 			this.match(esql_parser.RP);
 			}
 		}
@@ -1641,38 +1653,38 @@ export default class esql_parser extends parser_config {
 		let localctx: SubquerySourceCommandContext = new SubquerySourceCommandContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 34, esql_parser.RULE_subquerySourceCommand);
 		try {
-			this.state = 423;
+			this.state = 426;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 13, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 418;
+				this.state = 421;
 				this.fromCommand();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 419;
+				this.state = 422;
 				this.rowCommand();
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 420;
+				this.state = 423;
 				this.timeSeriesCommand();
 				}
 				break;
 			case 4:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 421;
+				this.state = 424;
 				if (!(EsqlCapabilities.Cap.EQL_COMMAND.isEnabled())) {
 					throw this.createFailedPredicateException("EsqlCapabilities.Cap.EQL_COMMAND.isEnabled()");
 				}
-				this.state = 422;
+				this.state = 425;
 				this.eqlCommand();
 				}
 				break;
@@ -1697,34 +1709,34 @@ export default class esql_parser extends parser_config {
 		let localctx: IndexPatternContext = new IndexPatternContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 36, esql_parser.RULE_indexPattern);
 		try {
-			this.state = 436;
+			this.state = 439;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 16, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 428;
+				this.state = 431;
 				this._errHandler.sync(this);
 				switch ( this._interp.adaptivePredict(this._input, 14, this._ctx) ) {
 				case 1:
 					{
-					this.state = 425;
+					this.state = 428;
 					this.clusterString();
-					this.state = 426;
+					this.state = 429;
 					this.match(esql_parser.COLON);
 					}
 					break;
 				}
-				this.state = 430;
-				this.unquotedIndexString();
 				this.state = 433;
+				this.unquotedIndexString();
+				this.state = 436;
 				this._errHandler.sync(this);
 				switch ( this._interp.adaptivePredict(this._input, 15, this._ctx) ) {
 				case 1:
 					{
-					this.state = 431;
+					this.state = 434;
 					this.match(esql_parser.CAST_OP);
-					this.state = 432;
+					this.state = 435;
 					this.selectorString();
 					}
 					break;
@@ -1734,7 +1746,7 @@ export default class esql_parser extends parser_config {
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 435;
+				this.state = 438;
 				this.indexString();
 				}
 				break;
@@ -1761,7 +1773,7 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 438;
+			this.state = 441;
 			this.match(esql_parser.UNQUOTED_SOURCE);
 			}
 		}
@@ -1786,7 +1798,7 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 440;
+			this.state = 443;
 			this.match(esql_parser.UNQUOTED_SOURCE);
 			}
 		}
@@ -1811,7 +1823,7 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 442;
+			this.state = 445;
 			this.match(esql_parser.UNQUOTED_SOURCE);
 			}
 		}
@@ -1837,9 +1849,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 444;
+			this.state = 447;
 			_la = this._input.LA(1);
-			if(!(_la===71 || _la===131)) {
+			if(!(_la===72 || _la===132)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -1870,25 +1882,25 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 446;
+			this.state = 449;
 			this.match(esql_parser.METADATA);
-			this.state = 447;
+			this.state = 450;
 			this.match(esql_parser.UNQUOTED_SOURCE);
-			this.state = 452;
+			this.state = 455;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 17, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 448;
+					this.state = 451;
 					this.match(esql_parser.COMMA);
-					this.state = 449;
+					this.state = 452;
 					this.match(esql_parser.UNQUOTED_SOURCE);
 					}
 					}
 				}
-				this.state = 454;
+				this.state = 457;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 17, this._ctx);
 			}
@@ -1915,9 +1927,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 455;
+			this.state = 458;
 			this.match(esql_parser.EVAL);
-			this.state = 456;
+			this.state = 459;
 			this.fields();
 			}
 		}
@@ -1942,26 +1954,26 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 458;
+			this.state = 461;
 			this.match(esql_parser.STATS);
-			this.state = 460;
+			this.state = 463;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 18, this._ctx) ) {
 			case 1:
 				{
-				this.state = 459;
+				this.state = 462;
 				localctx._stats = this.aggFields();
 				}
 				break;
 			}
-			this.state = 464;
+			this.state = 467;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 19, this._ctx) ) {
 			case 1:
 				{
-				this.state = 462;
+				this.state = 465;
 				this.match(esql_parser.BY);
-				this.state = 463;
+				this.state = 466;
 				localctx._grouping = this.fields();
 				}
 				break;
@@ -1990,23 +2002,23 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 466;
+			this.state = 469;
 			this.aggField();
-			this.state = 471;
+			this.state = 474;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 20, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 467;
+					this.state = 470;
 					this.match(esql_parser.COMMA);
-					this.state = 468;
+					this.state = 471;
 					this.aggField();
 					}
 					}
 				}
-				this.state = 473;
+				this.state = 476;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 20, this._ctx);
 			}
@@ -2033,16 +2045,16 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 474;
-			this.field();
 			this.state = 477;
+			this.field();
+			this.state = 480;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 21, this._ctx) ) {
 			case 1:
 				{
-				this.state = 475;
+				this.state = 478;
 				this.match(esql_parser.WHERE);
-				this.state = 476;
+				this.state = 479;
 				this.booleanExpression(0);
 				}
 				break;
@@ -2069,45 +2081,45 @@ export default class esql_parser extends parser_config {
 		this.enterRule(localctx, 56, esql_parser.RULE_qualifiedName);
 		let _la: number;
 		try {
-			this.state = 490;
+			this.state = 493;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 117:
+			case 118:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 479;
+				this.state = 482;
 				this.match(esql_parser.OPENING_BRACKET);
-				this.state = 481;
+				this.state = 484;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121) {
+				if (_la===122) {
 					{
-					this.state = 480;
+					this.state = 483;
 					localctx._qualifier = this.match(esql_parser.UNQUOTED_IDENTIFIER);
 					}
 				}
 
-				this.state = 483;
-				this.match(esql_parser.CLOSING_BRACKET);
-				this.state = 484;
-				this.match(esql_parser.DOT);
-				this.state = 485;
-				this.match(esql_parser.OPENING_BRACKET);
 				this.state = 486;
-				localctx._name = this.fieldName();
+				this.match(esql_parser.CLOSING_BRACKET);
 				this.state = 487;
+				this.match(esql_parser.DOT);
+				this.state = 488;
+				this.match(esql_parser.OPENING_BRACKET);
+				this.state = 489;
+				localctx._name = this.fieldName();
+				this.state = 490;
 				this.match(esql_parser.CLOSING_BRACKET);
 				}
 				break;
-			case 95:
-			case 114:
+			case 96:
 			case 115:
 			case 116:
-			case 121:
+			case 117:
 			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 489;
+				this.state = 492;
 				localctx._name = this.fieldName();
 				}
 				break;
@@ -2137,23 +2149,23 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 492;
+			this.state = 495;
 			this.identifierOrParameter();
-			this.state = 497;
+			this.state = 500;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 24, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 493;
+					this.state = 496;
 					this.match(esql_parser.DOT);
-					this.state = 494;
+					this.state = 497;
 					this.identifierOrParameter();
 					}
 					}
 				}
-				this.state = 499;
+				this.state = 502;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 24, this._ctx);
 			}
@@ -2179,47 +2191,47 @@ export default class esql_parser extends parser_config {
 		this.enterRule(localctx, 60, esql_parser.RULE_qualifiedNamePattern);
 		let _la: number;
 		try {
-			this.state = 511;
+			this.state = 514;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 117:
+			case 118:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 500;
+				this.state = 503;
 				this.match(esql_parser.OPENING_BRACKET);
-				this.state = 502;
+				this.state = 505;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===177) {
+				if (_la===178) {
 					{
-					this.state = 501;
+					this.state = 504;
 					localctx._qualifier = this.match(esql_parser.ID_PATTERN);
 					}
 				}
 
-				this.state = 504;
-				this.match(esql_parser.CLOSING_BRACKET);
-				this.state = 505;
-				this.match(esql_parser.DOT);
-				this.state = 506;
-				this.match(esql_parser.OPENING_BRACKET);
 				this.state = 507;
-				localctx._name = this.fieldNamePattern();
+				this.match(esql_parser.CLOSING_BRACKET);
 				this.state = 508;
+				this.match(esql_parser.DOT);
+				this.state = 509;
+				this.match(esql_parser.OPENING_BRACKET);
+				this.state = 510;
+				localctx._name = this.fieldNamePattern();
+				this.state = 511;
 				this.match(esql_parser.CLOSING_BRACKET);
 				}
 				break;
-			case 95:
-			case 108:
-			case 114:
+			case 96:
+			case 109:
 			case 115:
 			case 116:
-			case 121:
+			case 117:
 			case 122:
-			case 177:
+			case 123:
+			case 178:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 510;
+				this.state = 513;
 				localctx._name = this.fieldNamePattern();
 				}
 				break;
@@ -2250,23 +2262,23 @@ export default class esql_parser extends parser_config {
 			this.enterOuterAlt(localctx, 1);
 			{
 			{
-			this.state = 513;
+			this.state = 516;
 			this.identifierPattern();
-			this.state = 518;
+			this.state = 521;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 27, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 514;
+					this.state = 517;
 					this.match(esql_parser.DOT);
-					this.state = 515;
+					this.state = 518;
 					this.identifierPattern();
 					}
 					}
 				}
-				this.state = 520;
+				this.state = 523;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 27, this._ctx);
 			}
@@ -2295,23 +2307,23 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 521;
+			this.state = 524;
 			this.qualifiedNamePattern();
-			this.state = 526;
+			this.state = 529;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 28, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 522;
+					this.state = 525;
 					this.match(esql_parser.COMMA);
-					this.state = 523;
+					this.state = 526;
 					this.qualifiedNamePattern();
 					}
 					}
 				}
-				this.state = 528;
+				this.state = 531;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 28, this._ctx);
 			}
@@ -2339,9 +2351,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 529;
+			this.state = 532;
 			_la = this._input.LA(1);
-			if(!(_la===121 || _la===122)) {
+			if(!(_la===122 || _la===123)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -2369,38 +2381,38 @@ export default class esql_parser extends parser_config {
 		let localctx: IdentifierPatternContext = new IdentifierPatternContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 68, esql_parser.RULE_identifierPattern);
 		try {
-			this.state = 535;
+			this.state = 538;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 177:
+			case 178:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 531;
+				this.state = 534;
 				this.match(esql_parser.ID_PATTERN);
 				}
 				break;
-			case 108:
-			case 121:
+			case 109:
 			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 532;
+				this.state = 535;
 				this.expressionModeIdentifierPattern();
 				}
 				break;
-			case 95:
-			case 115:
+			case 96:
+			case 116:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 533;
+				this.state = 536;
 				this.parameter();
 				}
 				break;
-			case 114:
-			case 116:
+			case 115:
+			case 117:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 534;
+				this.state = 537;
 				this.doubleParameter();
 				}
 				break;
@@ -2429,43 +2441,43 @@ export default class esql_parser extends parser_config {
 		let _la: number;
 		try {
 			let _alt: number;
-			this.state = 549;
+			this.state = 552;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 33, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 538;
+				this.state = 541;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121 || _la===122) {
+				if (_la===122 || _la===123) {
 					{
-					this.state = 537;
+					this.state = 540;
 					this.identifier();
 					}
 				}
 
-				this.state = 540;
+				this.state = 543;
 				this.match(esql_parser.ASTERISK);
-				this.state = 545;
+				this.state = 548;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 32, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
-						this.state = 543;
+						this.state = 546;
 						this._errHandler.sync(this);
 						switch (this._input.LA(1)) {
-						case 121:
 						case 122:
+						case 123:
 							{
-							this.state = 541;
+							this.state = 544;
 							this.identifier();
 							}
 							break;
-						case 108:
+						case 109:
 							{
-							this.state = 542;
+							this.state = 545;
 							this.match(esql_parser.ASTERISK);
 							}
 							break;
@@ -2474,7 +2486,7 @@ export default class esql_parser extends parser_config {
 						}
 						}
 					}
-					this.state = 547;
+					this.state = 550;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 32, this._ctx);
 				}
@@ -2483,7 +2495,7 @@ export default class esql_parser extends parser_config {
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 548;
+				this.state = 551;
 				this.identifier();
 				}
 				break;
@@ -2508,22 +2520,22 @@ export default class esql_parser extends parser_config {
 		let localctx: ParameterContext = new ParameterContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 72, esql_parser.RULE_parameter);
 		try {
-			this.state = 553;
+			this.state = 556;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 95:
+			case 96:
 				localctx = new InputParamContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 551;
+				this.state = 554;
 				this.match(esql_parser.PARAM);
 				}
 				break;
-			case 115:
+			case 116:
 				localctx = new InputNamedOrPositionalParamContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 552;
+				this.state = 555;
 				this.match(esql_parser.NAMED_OR_POSITIONAL_PARAM);
 				}
 				break;
@@ -2550,22 +2562,22 @@ export default class esql_parser extends parser_config {
 		let localctx: DoubleParameterContext = new DoubleParameterContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 74, esql_parser.RULE_doubleParameter);
 		try {
-			this.state = 557;
+			this.state = 560;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 114:
+			case 115:
 				localctx = new InputDoubleParamsContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 555;
+				this.state = 558;
 				this.match(esql_parser.DOUBLE_PARAMS);
 				}
 				break;
-			case 116:
+			case 117:
 				localctx = new InputNamedOrPositionalDoubleParamsContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 556;
+				this.state = 559;
 				this.match(esql_parser.NAMED_OR_POSITIONAL_DOUBLE_PARAMS);
 				}
 				break;
@@ -2592,30 +2604,30 @@ export default class esql_parser extends parser_config {
 		let localctx: IdentifierOrParameterContext = new IdentifierOrParameterContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 76, esql_parser.RULE_identifierOrParameter);
 		try {
-			this.state = 562;
+			this.state = 565;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 121:
 			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 559;
+				this.state = 562;
 				this.identifier();
 				}
 				break;
-			case 95:
-			case 115:
+			case 96:
+			case 116:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 560;
+				this.state = 563;
 				this.parameter();
 				}
 				break;
-			case 114:
-			case 116:
+			case 115:
+			case 117:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 561;
+				this.state = 564;
 				this.doubleParameter();
 				}
 				break;
@@ -2642,21 +2654,21 @@ export default class esql_parser extends parser_config {
 		let localctx: StringOrParameterContext = new StringOrParameterContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 78, esql_parser.RULE_stringOrParameter);
 		try {
-			this.state = 566;
+			this.state = 569;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
+			case 72:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 564;
+				this.state = 567;
 				this.string_();
 				}
 				break;
-			case 95:
-			case 115:
+			case 96:
+			case 116:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 565;
+				this.state = 568;
 				this.parameter();
 				}
 				break;
@@ -2685,16 +2697,16 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 568;
-			this.match(esql_parser.LIMIT);
-			this.state = 569;
-			this.constant();
 			this.state = 571;
+			this.match(esql_parser.LIMIT);
+			this.state = 572;
+			this.constant();
+			this.state = 574;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 38, this._ctx) ) {
 			case 1:
 				{
-				this.state = 570;
+				this.state = 573;
 				this.limitByGroupKey();
 				}
 				break;
@@ -2723,25 +2735,25 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 573;
+			this.state = 576;
 			this.match(esql_parser.BY);
-			this.state = 574;
+			this.state = 577;
 			this.booleanExpression(0);
-			this.state = 579;
+			this.state = 582;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 39, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 575;
+					this.state = 578;
 					this.match(esql_parser.COMMA);
-					this.state = 576;
+					this.state = 579;
 					this.booleanExpression(0);
 					}
 					}
 				}
-				this.state = 581;
+				this.state = 584;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 39, this._ctx);
 			}
@@ -2769,25 +2781,25 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 582;
+			this.state = 585;
 			this.match(esql_parser.SORT);
-			this.state = 583;
+			this.state = 586;
 			this.orderExpression();
-			this.state = 588;
+			this.state = 591;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 40, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 584;
+					this.state = 587;
 					this.match(esql_parser.COMMA);
-					this.state = 585;
+					this.state = 588;
 					this.orderExpression();
 					}
 					}
 				}
-				this.state = 590;
+				this.state = 593;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 40, this._ctx);
 			}
@@ -2815,17 +2827,17 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 591;
+			this.state = 594;
 			this.booleanExpression(0);
-			this.state = 593;
+			this.state = 596;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 41, this._ctx) ) {
 			case 1:
 				{
-				this.state = 592;
+				this.state = 595;
 				localctx._ordering = this._input.LT(1);
 				_la = this._input.LA(1);
-				if(!(_la===75 || _la===82)) {
+				if(!(_la===76 || _la===83)) {
 				    localctx._ordering = this._errHandler.recoverInline(this);
 				}
 				else {
@@ -2835,17 +2847,17 @@ export default class esql_parser extends parser_config {
 				}
 				break;
 			}
-			this.state = 597;
+			this.state = 600;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 42, this._ctx) ) {
 			case 1:
 				{
-				this.state = 595;
+				this.state = 598;
 				this.match(esql_parser.NULLS);
-				this.state = 596;
+				this.state = 599;
 				localctx._nullOrdering = this._input.LT(1);
 				_la = this._input.LA(1);
-				if(!(_la===85 || _la===88)) {
+				if(!(_la===86 || _la===89)) {
 				    localctx._nullOrdering = this._errHandler.recoverInline(this);
 				}
 				else {
@@ -2878,9 +2890,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 599;
+			this.state = 602;
 			this.match(esql_parser.KEEP);
-			this.state = 600;
+			this.state = 603;
 			this.qualifiedNamePatterns();
 			}
 		}
@@ -2905,9 +2917,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 602;
+			this.state = 605;
 			this.match(esql_parser.DROP);
-			this.state = 603;
+			this.state = 606;
 			this.qualifiedNamePatterns();
 			}
 		}
@@ -2933,25 +2945,25 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 605;
+			this.state = 608;
 			this.match(esql_parser.RENAME);
-			this.state = 606;
+			this.state = 609;
 			this.renameClause();
-			this.state = 611;
+			this.state = 614;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 43, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 607;
+					this.state = 610;
 					this.match(esql_parser.COMMA);
-					this.state = 608;
+					this.state = 611;
 					this.renameClause();
 					}
 					}
 				}
-				this.state = 613;
+				this.state = 616;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 43, this._ctx);
 			}
@@ -2976,28 +2988,28 @@ export default class esql_parser extends parser_config {
 		let localctx: RenameClauseContext = new RenameClauseContext(this, this._ctx, this.state);
 		this.enterRule(localctx, 94, esql_parser.RULE_renameClause);
 		try {
-			this.state = 622;
+			this.state = 625;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 44, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 614;
+				this.state = 617;
 				localctx._oldName = this.qualifiedNamePattern();
-				this.state = 615;
+				this.state = 618;
 				this.match(esql_parser.AS);
-				this.state = 616;
+				this.state = 619;
 				localctx._newName = this.qualifiedNamePattern();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 618;
+				this.state = 621;
 				localctx._newName = this.qualifiedNamePattern();
-				this.state = 619;
+				this.state = 622;
 				this.match(esql_parser.ASSIGN);
-				this.state = 620;
+				this.state = 623;
 				localctx._oldName = this.qualifiedNamePattern();
 				}
 				break;
@@ -3024,18 +3036,18 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 624;
+			this.state = 627;
 			this.match(esql_parser.DISSECT);
-			this.state = 625;
-			this.primaryExpression(0);
-			this.state = 626;
-			this.string_();
 			this.state = 628;
+			this.primaryExpression(0);
+			this.state = 629;
+			this.string_();
+			this.state = 631;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 45, this._ctx) ) {
 			case 1:
 				{
-				this.state = 627;
+				this.state = 630;
 				this.dissectCommandOptions();
 				}
 				break;
@@ -3064,23 +3076,23 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 630;
+			this.state = 633;
 			this.dissectCommandOption();
-			this.state = 635;
+			this.state = 638;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 46, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 631;
+					this.state = 634;
 					this.match(esql_parser.COMMA);
-					this.state = 632;
+					this.state = 635;
 					this.dissectCommandOption();
 					}
 					}
 				}
-				this.state = 637;
+				this.state = 640;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 46, this._ctx);
 			}
@@ -3107,11 +3119,11 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 638;
+			this.state = 641;
 			this.identifier();
-			this.state = 639;
+			this.state = 642;
 			this.match(esql_parser.ASSIGN);
-			this.state = 640;
+			this.state = 643;
 			this.constant();
 			}
 		}
@@ -3136,14 +3148,14 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 644;
+			this.state = 647;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 47, this._ctx) ) {
 			case 1:
 				{
-				this.state = 642;
+				this.state = 645;
 				this.match(esql_parser.WITH);
-				this.state = 643;
+				this.state = 646;
 				this.mapExpression();
 				}
 				break;
@@ -3172,27 +3184,27 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 646;
+			this.state = 649;
 			this.match(esql_parser.GROK);
-			this.state = 647;
+			this.state = 650;
 			this.primaryExpression(0);
-			this.state = 648;
+			this.state = 651;
 			this.string_();
-			this.state = 653;
+			this.state = 656;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 48, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 649;
+					this.state = 652;
 					this.match(esql_parser.COMMA);
-					this.state = 650;
+					this.state = 653;
 					this.string_();
 					}
 					}
 				}
-				this.state = 655;
+				this.state = 658;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 48, this._ctx);
 			}
@@ -3219,9 +3231,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 656;
+			this.state = 659;
 			this.match(esql_parser.MV_EXPAND);
-			this.state = 657;
+			this.state = 660;
 			this.qualifiedName();
 			}
 		}
@@ -3246,9 +3258,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 659;
+			this.state = 662;
 			this.match(esql_parser.DEV_NESTED_EXPAND);
-			this.state = 660;
+			this.state = 663;
 			this.qualifiedName();
 			}
 		}
@@ -3273,9 +3285,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 662;
+			this.state = 665;
 			this.match(esql_parser.DEV_EXPLAIN);
-			this.state = 663;
+			this.state = 666;
 			this.subqueryExpression();
 			}
 		}
@@ -3300,11 +3312,11 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 665;
+			this.state = 668;
 			this.match(esql_parser.LP);
-			this.state = 666;
+			this.state = 669;
 			this.query(0);
-			this.state = 667;
+			this.state = 670;
 			this.match(esql_parser.RP);
 			}
 		}
@@ -3330,9 +3342,9 @@ export default class esql_parser extends parser_config {
 			localctx = new ShowInfoContext(this, localctx);
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 669;
+			this.state = 672;
 			this.match(esql_parser.SHOW);
-			this.state = 670;
+			this.state = 673;
 			this.match(esql_parser.INFO);
 			}
 		}
@@ -3358,46 +3370,46 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 672;
+			this.state = 675;
 			this.match(esql_parser.ENRICH);
-			this.state = 673;
-			localctx._policyName = this.enrichPolicyName();
 			this.state = 676;
+			localctx._policyName = this.enrichPolicyName();
+			this.state = 679;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 49, this._ctx) ) {
 			case 1:
 				{
-				this.state = 674;
+				this.state = 677;
 				this.match(esql_parser.ON);
-				this.state = 675;
+				this.state = 678;
 				localctx._matchField = this.qualifiedNamePattern();
 				}
 				break;
 			}
-			this.state = 687;
+			this.state = 690;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 51, this._ctx) ) {
 			case 1:
 				{
-				this.state = 678;
+				this.state = 681;
 				this.match(esql_parser.WITH);
-				this.state = 679;
+				this.state = 682;
 				this.enrichWithClause();
-				this.state = 684;
+				this.state = 687;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 50, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 680;
+						this.state = 683;
 						this.match(esql_parser.COMMA);
-						this.state = 681;
+						this.state = 684;
 						this.enrichWithClause();
 						}
 						}
 					}
-					this.state = 686;
+					this.state = 689;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 50, this._ctx);
 				}
@@ -3428,9 +3440,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 689;
+			this.state = 692;
 			_la = this._input.LA(1);
-			if(!(_la===60 || _la===71)) {
+			if(!(_la===61 || _la===72)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -3460,19 +3472,19 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 694;
+			this.state = 697;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 52, this._ctx) ) {
 			case 1:
 				{
-				this.state = 691;
+				this.state = 694;
 				localctx._newName = this.qualifiedNamePattern();
-				this.state = 692;
+				this.state = 695;
 				this.match(esql_parser.ASSIGN);
 				}
 				break;
 			}
-			this.state = 696;
+			this.state = 699;
 			localctx._enrichField = this.qualifiedNamePattern();
 			}
 		}
@@ -3497,9 +3509,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 698;
+			this.state = 701;
 			this.match(esql_parser.SAMPLE);
-			this.state = 699;
+			this.state = 702;
 			localctx._probability = this.constant();
 			}
 		}
@@ -3525,64 +3537,64 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 701;
+			this.state = 704;
 			this.match(esql_parser.CHANGE_POINT);
-			this.state = 702;
-			localctx._value = this.qualifiedName();
 			this.state = 705;
+			localctx._value = this.qualifiedName();
+			this.state = 708;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 53, this._ctx) ) {
 			case 1:
 				{
-				this.state = 703;
+				this.state = 706;
 				this.match(esql_parser.ON);
-				this.state = 704;
+				this.state = 707;
 				localctx._key = this.qualifiedName();
 				}
 				break;
 			}
-			this.state = 712;
+			this.state = 715;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 54, this._ctx) ) {
 			case 1:
 				{
-				this.state = 707;
-				this.match(esql_parser.AS);
-				this.state = 708;
-				localctx._targetType = this.qualifiedName();
-				this.state = 709;
-				this.match(esql_parser.COMMA);
 				this.state = 710;
+				this.match(esql_parser.AS);
+				this.state = 711;
+				localctx._targetType = this.qualifiedName();
+				this.state = 712;
+				this.match(esql_parser.COMMA);
+				this.state = 713;
 				localctx._targetPvalue = this.qualifiedName();
 				}
 				break;
 			}
-			this.state = 723;
+			this.state = 726;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 56, this._ctx) ) {
 			case 1:
 				{
-				this.state = 714;
+				this.state = 717;
 				this.match(esql_parser.BY);
-				this.state = 715;
+				this.state = 718;
 				localctx._booleanExpression = this.booleanExpression(0);
 				localctx._groupings.push(localctx._booleanExpression);
-				this.state = 720;
+				this.state = 723;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 55, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 716;
+						this.state = 719;
 						this.match(esql_parser.COMMA);
-						this.state = 717;
+						this.state = 720;
 						localctx._booleanExpression = this.booleanExpression(0);
 						localctx._groupings.push(localctx._booleanExpression);
 						}
 						}
 					}
-					this.state = 722;
+					this.state = 725;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 55, this._ctx);
 				}
@@ -3612,9 +3624,9 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 725;
+			this.state = 728;
 			this.match(esql_parser.FORK);
-			this.state = 726;
+			this.state = 729;
 			this.forkSubQueries();
 			}
 		}
@@ -3640,7 +3652,7 @@ export default class esql_parser extends parser_config {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 729;
+			this.state = 732;
 			this._errHandler.sync(this);
 			_alt = 1;
 			do {
@@ -3648,7 +3660,7 @@ export default class esql_parser extends parser_config {
 				case 1:
 					{
 					{
-					this.state = 728;
+					this.state = 731;
 					this.forkSubQuery();
 					}
 					}
@@ -3656,7 +3668,7 @@ export default class esql_parser extends parser_config {
 				default:
 					throw new NoViableAltException(this);
 				}
-				this.state = 731;
+				this.state = 734;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 57, this._ctx);
 			} while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER);
@@ -3683,11 +3695,11 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 733;
+			this.state = 736;
 			this.match(esql_parser.LP);
-			this.state = 734;
+			this.state = 737;
 			this.forkSubQueryCommand(0);
-			this.state = 735;
+			this.state = 738;
 			this.match(esql_parser.RP);
 			}
 		}
@@ -3729,11 +3741,11 @@ export default class esql_parser extends parser_config {
 			this._ctx = localctx;
 			_prevctx = localctx;
 
-			this.state = 738;
+			this.state = 741;
 			this.forkSubQueryProcessingCommand();
 			}
 			this._ctx.stop = this._input.LT(-1);
-			this.state = 745;
+			this.state = 748;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 58, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
@@ -3746,18 +3758,18 @@ export default class esql_parser extends parser_config {
 					{
 					localctx = new CompositeForkSubQueryContext(this, new ForkSubQueryCommandContext(this, _parentctx, _parentState));
 					this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_forkSubQueryCommand);
-					this.state = 740;
+					this.state = 743;
 					if (!(this.precpred(this._ctx, 1))) {
 						throw this.createFailedPredicateException("this.precpred(this._ctx, 1)");
 					}
-					this.state = 741;
+					this.state = 744;
 					this.match(esql_parser.PIPE);
-					this.state = 742;
+					this.state = 745;
 					this.forkSubQueryProcessingCommand();
 					}
 					}
 				}
-				this.state = 747;
+				this.state = 750;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 58, this._ctx);
 			}
@@ -3784,7 +3796,7 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 748;
+			this.state = 751;
 			this.processingCommand();
 			}
 		}
@@ -3809,27 +3821,60 @@ export default class esql_parser extends parser_config {
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 750;
+			this.state = 753;
 			this.match(esql_parser.RERANK);
-			this.state = 754;
+			this.state = 757;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 59, this._ctx) ) {
 			case 1:
 				{
-				this.state = 751;
+				this.state = 754;
 				localctx._targetField = this.qualifiedName();
-				this.state = 752;
+				this.state = 755;
 				this.match(esql_parser.ASSIGN);
 				}
 				break;
 			}
-			this.state = 756;
-			localctx._queryText = this.constant();
-			this.state = 757;
-			this.match(esql_parser.ON);
-			this.state = 758;
-			localctx._rerankFields = this.fields();
 			this.state = 759;
+			localctx._queryText = this.constant();
+			this.state = 760;
+			this.match(esql_parser.ON);
+			this.state = 761;
+			localctx._rerankFields = this.fields();
+			this.state = 762;
+			this.commandNamedParameters();
+			}
+		}
+		catch (re) {
+			if (re instanceof RecognitionException) {
+				localctx.exception = re;
+				this._errHandler.reportError(this, re);
+				this._errHandler.recover(this, re);
+			} else {
+				throw re;
+			}
+		}
+		finally {
+			this.exitRule();
+		}
+		return localctx;
+	}
+	// @RuleVersion(0)
+	public decisionCommand(): DecisionCommandContext {
+		let localctx: DecisionCommandContext = new DecisionCommandContext(this, this._ctx, this.state);
+		this.enterRule(localctx, 138, esql_parser.RULE_decisionCommand);
+		try {
+			this.enterOuterAlt(localctx, 1);
+			{
+			this.state = 764;
+			this.match(esql_parser.DECISION);
+			this.state = 765;
+			localctx._decisions = this.fields();
+			this.state = 766;
+			this.match(esql_parser.ON);
+			this.state = 767;
+			localctx._inputFields = this.fields();
+			this.state = 768;
 			this.commandNamedParameters();
 			}
 		}
@@ -3850,27 +3895,27 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public completionCommand(): CompletionCommandContext {
 		let localctx: CompletionCommandContext = new CompletionCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 138, esql_parser.RULE_completionCommand);
+		this.enterRule(localctx, 140, esql_parser.RULE_completionCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 761;
+			this.state = 770;
 			this.match(esql_parser.COMPLETION);
-			this.state = 765;
+			this.state = 774;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 60, this._ctx) ) {
 			case 1:
 				{
-				this.state = 762;
+				this.state = 771;
 				localctx._targetField = this.qualifiedName();
-				this.state = 763;
+				this.state = 772;
 				this.match(esql_parser.ASSIGN);
 				}
 				break;
 			}
-			this.state = 767;
+			this.state = 776;
 			localctx._prompt = this.primaryExpression(0);
-			this.state = 768;
+			this.state = 777;
 			this.commandNamedParameters();
 			}
 		}
@@ -3891,49 +3936,49 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public inlineStatsCommand(): InlineStatsCommandContext {
 		let localctx: InlineStatsCommandContext = new InlineStatsCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 140, esql_parser.RULE_inlineStatsCommand);
+		this.enterRule(localctx, 142, esql_parser.RULE_inlineStatsCommand);
 		try {
-			this.state = 783;
+			this.state = 792;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 37:
+			case 38:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 770;
+				this.state = 779;
 				this.match(esql_parser.INLINE);
-				this.state = 771;
+				this.state = 780;
 				this.match(esql_parser.INLINE_STATS);
-				this.state = 772;
+				this.state = 781;
 				localctx._stats = this.aggFields();
-				this.state = 775;
+				this.state = 784;
 				this._errHandler.sync(this);
 				switch ( this._interp.adaptivePredict(this._input, 61, this._ctx) ) {
 				case 1:
 					{
-					this.state = 773;
+					this.state = 782;
 					this.match(esql_parser.BY);
-					this.state = 774;
+					this.state = 783;
 					localctx._grouping = this.fields();
 					}
 					break;
 				}
 				}
 				break;
-			case 38:
+			case 39:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 777;
+				this.state = 786;
 				this.match(esql_parser.INLINESTATS);
-				this.state = 778;
+				this.state = 787;
 				localctx._stats = this.aggFields();
-				this.state = 781;
+				this.state = 790;
 				this._errHandler.sync(this);
 				switch ( this._interp.adaptivePredict(this._input, 62, this._ctx) ) {
 				case 1:
 					{
-					this.state = 779;
+					this.state = 788;
 					this.match(esql_parser.BY);
-					this.state = 780;
+					this.state = 789;
 					localctx._grouping = this.fields();
 					}
 					break;
@@ -3961,36 +4006,36 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public fuseCommand(): FuseCommandContext {
 		let localctx: FuseCommandContext = new FuseCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 142, esql_parser.RULE_fuseCommand);
+		this.enterRule(localctx, 144, esql_parser.RULE_fuseCommand);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 785;
+			this.state = 794;
 			this.match(esql_parser.FUSE);
-			this.state = 787;
+			this.state = 796;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 64, this._ctx) ) {
 			case 1:
 				{
-				this.state = 786;
+				this.state = 795;
 				localctx._fuseType = this.identifier();
 				}
 				break;
 			}
-			this.state = 792;
+			this.state = 801;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 65, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 789;
+					this.state = 798;
 					this.fuseConfiguration();
 					}
 					}
 				}
-				this.state = 794;
+				this.state = 803;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 65, this._ctx);
 			}
@@ -4013,50 +4058,50 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public fuseConfiguration(): FuseConfigurationContext {
 		let localctx: FuseConfigurationContext = new FuseConfigurationContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 144, esql_parser.RULE_fuseConfiguration);
+		this.enterRule(localctx, 146, esql_parser.RULE_fuseConfiguration);
 		try {
-			this.state = 806;
+			this.state = 815;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 142:
+			case 143:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 795;
+				this.state = 804;
 				this.match(esql_parser.SCORE);
-				this.state = 796;
+				this.state = 805;
 				this.match(esql_parser.BY);
-				this.state = 797;
+				this.state = 806;
 				localctx._score = this.qualifiedName();
 				}
 				break;
-			case 143:
+			case 144:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 798;
+				this.state = 807;
 				this.match(esql_parser.KEY);
-				this.state = 799;
+				this.state = 808;
 				this.match(esql_parser.BY);
-				this.state = 800;
+				this.state = 809;
 				localctx._key = this.fuseKeyByFields();
 				}
 				break;
-			case 141:
+			case 142:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 801;
+				this.state = 810;
 				this.match(esql_parser.GROUP);
-				this.state = 802;
+				this.state = 811;
 				this.match(esql_parser.BY);
-				this.state = 803;
+				this.state = 812;
 				localctx._group = this.qualifiedName();
 				}
 				break;
-			case 98:
+			case 99:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 804;
+				this.state = 813;
 				this.match(esql_parser.WITH);
-				this.state = 805;
+				this.state = 814;
 				localctx._options = this.mapExpression();
 				}
 				break;
@@ -4081,28 +4126,28 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public fuseKeyByFields(): FuseKeyByFieldsContext {
 		let localctx: FuseKeyByFieldsContext = new FuseKeyByFieldsContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 146, esql_parser.RULE_fuseKeyByFields);
+		this.enterRule(localctx, 148, esql_parser.RULE_fuseKeyByFields);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 808;
+			this.state = 817;
 			this.qualifiedName();
-			this.state = 813;
+			this.state = 822;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 67, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 809;
+					this.state = 818;
 					this.match(esql_parser.COMMA);
-					this.state = 810;
+					this.state = 819;
 					this.qualifiedName();
 					}
 					}
 				}
-				this.state = 815;
+				this.state = 824;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 67, this._ctx);
 			}
@@ -4125,11 +4170,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public metricsInfoCommand(): MetricsInfoCommandContext {
 		let localctx: MetricsInfoCommandContext = new MetricsInfoCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 148, esql_parser.RULE_metricsInfoCommand);
+		this.enterRule(localctx, 150, esql_parser.RULE_metricsInfoCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 816;
+			this.state = 825;
 			this.match(esql_parser.METRICS_INFO);
 			}
 		}
@@ -4150,11 +4195,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public tsInfoCommand(): TsInfoCommandContext {
 		let localctx: TsInfoCommandContext = new TsInfoCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 150, esql_parser.RULE_tsInfoCommand);
+		this.enterRule(localctx, 152, esql_parser.RULE_tsInfoCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 818;
+			this.state = 827;
 			this.match(esql_parser.TS_INFO);
 			}
 		}
@@ -4175,11 +4220,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public tsCollapseCommand(): TsCollapseCommandContext {
 		let localctx: TsCollapseCommandContext = new TsCollapseCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 152, esql_parser.RULE_tsCollapseCommand);
+		this.enterRule(localctx, 154, esql_parser.RULE_tsCollapseCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 820;
+			this.state = 829;
 			this.match(esql_parser.TS_COLLAPSE);
 			}
 		}
@@ -4200,11 +4245,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public describeCommand(): DescribeCommandContext {
 		let localctx: DescribeCommandContext = new DescribeCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 154, esql_parser.RULE_describeCommand);
+		this.enterRule(localctx, 156, esql_parser.RULE_describeCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 822;
+			this.state = 831;
 			this.match(esql_parser.DESCRIBE);
 			}
 		}
@@ -4225,17 +4270,17 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public lookupCommand(): LookupCommandContext {
 		let localctx: LookupCommandContext = new LookupCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 156, esql_parser.RULE_lookupCommand);
+		this.enterRule(localctx, 158, esql_parser.RULE_lookupCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 824;
+			this.state = 833;
 			this.match(esql_parser.DEV_LOOKUP);
-			this.state = 825;
+			this.state = 834;
 			localctx._tableName = this.indexPattern();
-			this.state = 826;
+			this.state = 835;
 			this.match(esql_parser.ON);
-			this.state = 827;
+			this.state = 836;
 			localctx._matchFields = this.qualifiedNamePatterns();
 			}
 		}
@@ -4256,11 +4301,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public dedupCommand(): DedupCommandContext {
 		let localctx: DedupCommandContext = new DedupCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 158, esql_parser.RULE_dedupCommand);
+		this.enterRule(localctx, 160, esql_parser.RULE_dedupCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 829;
+			this.state = 838;
 			this.match(esql_parser.DEDUP);
 			}
 		}
@@ -4281,15 +4326,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public intoCommand(): IntoCommandContext {
 		let localctx: IntoCommandContext = new IntoCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 160, esql_parser.RULE_intoCommand);
+		this.enterRule(localctx, 162, esql_parser.RULE_intoCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 831;
+			this.state = 840;
 			this.match(esql_parser.DEV_INTO);
-			this.state = 832;
+			this.state = 841;
 			this.indexPattern();
-			this.state = 833;
+			this.state = 842;
 			this.commandNamedParameters();
 			}
 		}
@@ -4310,49 +4355,49 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public highlightCommand(): HighlightCommandContext {
 		let localctx: HighlightCommandContext = new HighlightCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 162, esql_parser.RULE_highlightCommand);
+		this.enterRule(localctx, 164, esql_parser.RULE_highlightCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 835;
+			this.state = 844;
 			this.match(esql_parser.HIGHLIGHT);
-			this.state = 840;
+			this.state = 849;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 68, this._ctx) ) {
 			case 1:
 				{
-				this.state = 836;
+				this.state = 845;
 				localctx._prefixKeyword = this.identifier();
-				this.state = 837;
+				this.state = 846;
 				this.match(esql_parser.ASSIGN);
-				this.state = 838;
+				this.state = 847;
 				localctx._prefix = this.string_();
 				}
 				break;
 			}
-			this.state = 843;
+			this.state = 852;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 69, this._ctx) ) {
 			case 1:
 				{
-				this.state = 842;
+				this.state = 851;
 				localctx._queryExpression = this.booleanExpression(0);
 				}
 				break;
 			}
-			this.state = 847;
+			this.state = 856;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 70, this._ctx) ) {
 			case 1:
 				{
-				this.state = 845;
+				this.state = 854;
 				this.match(esql_parser.ON);
-				this.state = 846;
+				this.state = 855;
 				localctx._highlightFields = this.qualifiedNamePatterns();
 				}
 				break;
 			}
-			this.state = 849;
+			this.state = 858;
 			this.commandNamedParameters();
 			}
 		}
@@ -4373,28 +4418,28 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public qualifiedNames(): QualifiedNamesContext {
 		let localctx: QualifiedNamesContext = new QualifiedNamesContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 164, esql_parser.RULE_qualifiedNames);
+		this.enterRule(localctx, 166, esql_parser.RULE_qualifiedNames);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 851;
+			this.state = 860;
 			this.qualifiedName();
-			this.state = 856;
+			this.state = 865;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 71, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 852;
+					this.state = 861;
 					this.match(esql_parser.COMMA);
-					this.state = 853;
+					this.state = 862;
 					this.qualifiedName();
 					}
 					}
 				}
-				this.state = 858;
+				this.state = 867;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 71, this._ctx);
 			}
@@ -4417,17 +4462,17 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public fillNullCommand(): FillNullCommandContext {
 		let localctx: FillNullCommandContext = new FillNullCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 166, esql_parser.RULE_fillNullCommand);
+		this.enterRule(localctx, 168, esql_parser.RULE_fillNullCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 859;
+			this.state = 868;
 			this.match(esql_parser.FILLNULL);
-			this.state = 860;
+			this.state = 869;
 			this.fillNullValue();
-			this.state = 861;
+			this.state = 870;
 			this.match(esql_parser.ON);
-			this.state = 862;
+			this.state = 871;
 			this.qualifiedNamePatterns();
 			}
 		}
@@ -4448,57 +4493,57 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public fillNullValue(): FillNullValueContext {
 		let localctx: FillNullValueContext = new FillNullValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 168, esql_parser.RULE_fillNullValue);
+		this.enterRule(localctx, 170, esql_parser.RULE_fillNullValue);
 		try {
-			this.state = 871;
+			this.state = 880;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 72, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 864;
+				this.state = 873;
 				this.match(esql_parser.NULL);
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 865;
+				this.state = 874;
 				this.match(esql_parser.DEFAULT);
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 866;
+				this.state = 875;
 				this.integerValue();
 				}
 				break;
 			case 4:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 867;
+				this.state = 876;
 				this.decimalValue();
 				}
 				break;
 			case 5:
 				this.enterOuterAlt(localctx, 5);
 				{
-				this.state = 868;
+				this.state = 877;
 				this.booleanValue();
 				}
 				break;
 			case 6:
 				this.enterOuterAlt(localctx, 6);
 				{
-				this.state = 869;
+				this.state = 878;
 				this.string_();
 				}
 				break;
 			case 7:
 				this.enterOuterAlt(localctx, 7);
 				{
-				this.state = 870;
+				this.state = 879;
 				this.parameter();
 				}
 				break;
@@ -4521,17 +4566,17 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public uriPartsCommand(): UriPartsCommandContext {
 		let localctx: UriPartsCommandContext = new UriPartsCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 170, esql_parser.RULE_uriPartsCommand);
+		this.enterRule(localctx, 172, esql_parser.RULE_uriPartsCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 873;
+			this.state = 882;
 			this.match(esql_parser.URI_PARTS);
-			this.state = 874;
+			this.state = 883;
 			this.qualifiedName();
-			this.state = 875;
+			this.state = 884;
 			this.match(esql_parser.ASSIGN);
-			this.state = 876;
+			this.state = 885;
 			this.primaryExpression(0);
 			}
 		}
@@ -4552,17 +4597,17 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public registeredDomainCommand(): RegisteredDomainCommandContext {
 		let localctx: RegisteredDomainCommandContext = new RegisteredDomainCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 172, esql_parser.RULE_registeredDomainCommand);
+		this.enterRule(localctx, 174, esql_parser.RULE_registeredDomainCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 878;
+			this.state = 887;
 			this.match(esql_parser.REGISTERED_DOMAIN);
-			this.state = 879;
+			this.state = 888;
 			this.qualifiedName();
-			this.state = 880;
+			this.state = 889;
 			this.match(esql_parser.ASSIGN);
-			this.state = 881;
+			this.state = 890;
 			this.primaryExpression(0);
 			}
 		}
@@ -4583,19 +4628,19 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public userAgentCommand(): UserAgentCommandContext {
 		let localctx: UserAgentCommandContext = new UserAgentCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 174, esql_parser.RULE_userAgentCommand);
+		this.enterRule(localctx, 176, esql_parser.RULE_userAgentCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 883;
+			this.state = 892;
 			this.match(esql_parser.USER_AGENT);
-			this.state = 884;
+			this.state = 893;
 			this.qualifiedName();
-			this.state = 885;
+			this.state = 894;
 			this.match(esql_parser.ASSIGN);
-			this.state = 886;
+			this.state = 895;
 			this.primaryExpression(0);
-			this.state = 887;
+			this.state = 896;
 			this.commandNamedParameters();
 			}
 		}
@@ -4616,19 +4661,19 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public ipLocationCommand(): IpLocationCommandContext {
 		let localctx: IpLocationCommandContext = new IpLocationCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 176, esql_parser.RULE_ipLocationCommand);
+		this.enterRule(localctx, 178, esql_parser.RULE_ipLocationCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 889;
+			this.state = 898;
 			this.match(esql_parser.IP_LOCATION);
-			this.state = 890;
+			this.state = 899;
 			this.qualifiedName();
-			this.state = 891;
+			this.state = 900;
 			this.match(esql_parser.ASSIGN);
-			this.state = 892;
+			this.state = 901;
 			this.primaryExpression(0);
-			this.state = 893;
+			this.state = 902;
 			this.commandNamedParameters();
 			}
 		}
@@ -4649,15 +4694,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public setCommand(): SetCommandContext {
 		let localctx: SetCommandContext = new SetCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 178, esql_parser.RULE_setCommand);
+		this.enterRule(localctx, 180, esql_parser.RULE_setCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 895;
+			this.state = 904;
 			this.match(esql_parser.SET);
-			this.state = 896;
+			this.state = 905;
 			this.setField();
-			this.state = 897;
+			this.state = 906;
 			this.match(esql_parser.SEMICOLON);
 			}
 		}
@@ -4678,36 +4723,36 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public setField(): SetFieldContext {
 		let localctx: SetFieldContext = new SetFieldContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 180, esql_parser.RULE_setField);
+		this.enterRule(localctx, 182, esql_parser.RULE_setField);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 899;
+			this.state = 908;
 			this.identifier();
-			this.state = 900;
+			this.state = 909;
 			this.match(esql_parser.ASSIGN);
-			this.state = 903;
+			this.state = 912;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
 			case 72:
 			case 73:
-			case 84:
-			case 91:
-			case 95:
-			case 97:
-			case 106:
+			case 74:
+			case 85:
+			case 92:
+			case 96:
+			case 98:
 			case 107:
-			case 115:
-			case 117:
+			case 108:
+			case 116:
+			case 118:
 				{
-				this.state = 901;
+				this.state = 910;
 				this.constant();
 				}
 				break;
-			case 111:
+			case 112:
 				{
-				this.state = 902;
+				this.state = 911;
 				this.mapExpression();
 				}
 				break;
@@ -4733,15 +4778,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public letCommand(): LetCommandContext {
 		let localctx: LetCommandContext = new LetCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 182, esql_parser.RULE_letCommand);
+		this.enterRule(localctx, 184, esql_parser.RULE_letCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 905;
+			this.state = 914;
 			this.match(esql_parser.LET);
-			this.state = 906;
+			this.state = 915;
 			this.letBinding();
-			this.state = 907;
+			this.state = 916;
 			this.match(esql_parser.SEMICOLON);
 			}
 		}
@@ -4762,15 +4807,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public letBinding(): LetBindingContext {
 		let localctx: LetBindingContext = new LetBindingContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 184, esql_parser.RULE_letBinding);
+		this.enterRule(localctx, 186, esql_parser.RULE_letBinding);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 909;
+			this.state = 918;
 			this.match(esql_parser.UNQUOTED_IDENTIFIER);
-			this.state = 910;
+			this.state = 919;
 			this.match(esql_parser.ASSIGN);
-			this.state = 911;
+			this.state = 920;
 			this.subquery();
 			}
 		}
@@ -4791,32 +4836,32 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public mmrCommand(): MmrCommandContext {
 		let localctx: MmrCommandContext = new MmrCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 186, esql_parser.RULE_mmrCommand);
+		this.enterRule(localctx, 188, esql_parser.RULE_mmrCommand);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 913;
+			this.state = 922;
 			this.match(esql_parser.MMR);
-			this.state = 915;
+			this.state = 924;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			if (((((_la - 71)) & ~0x1F) === 0 && ((1 << (_la - 71)) & 85090311) !== 0) || ((((_la - 106)) & ~0x1F) === 0 && ((1 << (_la - 106)) & 110339) !== 0)) {
+			if (((((_la - 72)) & ~0x1F) === 0 && ((1 << (_la - 72)) & 85090311) !== 0) || ((((_la - 107)) & ~0x1F) === 0 && ((1 << (_la - 107)) & 110339) !== 0)) {
 				{
-				this.state = 914;
+				this.state = 923;
 				localctx._queryVector = this.mmrQueryVectorParams();
 				}
 			}
 
-			this.state = 917;
+			this.state = 926;
 			this.match(esql_parser.ON);
-			this.state = 918;
+			this.state = 927;
 			localctx._diversifyField = this.qualifiedName();
-			this.state = 919;
+			this.state = 928;
 			this.match(esql_parser.MMR_LIMIT);
-			this.state = 920;
+			this.state = 929;
 			localctx._limitValue = this.integerValue();
-			this.state = 921;
+			this.state = 930;
 			this.commandNamedParameters();
 			}
 		}
@@ -4837,16 +4882,16 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public mmrQueryVectorParams(): MmrQueryVectorParamsContext {
 		let localctx: MmrQueryVectorParamsContext = new MmrQueryVectorParamsContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 188, esql_parser.RULE_mmrQueryVectorParams);
+		this.enterRule(localctx, 190, esql_parser.RULE_mmrQueryVectorParams);
 		try {
-			this.state = 925;
+			this.state = 934;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 75, this._ctx) ) {
 			case 1:
 				localctx = new MmrQueryVectorParameterContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 923;
+				this.state = 932;
 				this.parameter();
 				}
 				break;
@@ -4854,7 +4899,7 @@ export default class esql_parser extends parser_config {
 				localctx = new MmrQueryVectorExpressionContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 924;
+				this.state = 933;
 				this.primaryExpression(0);
 				}
 				break;
@@ -4877,33 +4922,33 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public denseVectorCommand(): DenseVectorCommandContext {
 		let localctx: DenseVectorCommandContext = new DenseVectorCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 190, esql_parser.RULE_denseVectorCommand);
+		this.enterRule(localctx, 192, esql_parser.RULE_denseVectorCommand);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 927;
+			this.state = 936;
 			this.match(esql_parser.DENSE_VECTOR);
-			this.state = 929;
+			this.state = 938;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 76, this._ctx) ) {
 			case 1:
 				{
-				this.state = 928;
+				this.state = 937;
 				this.denseVectorNaming();
 				}
 				break;
 			}
-			this.state = 932;
+			this.state = 941;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 77, this._ctx) ) {
 			case 1:
 				{
-				this.state = 931;
+				this.state = 940;
 				this.qualifiedNames();
 				}
 				break;
 			}
-			this.state = 934;
+			this.state = 943;
 			this.commandNamedParameters();
 			}
 		}
@@ -4924,19 +4969,19 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public denseVectorNaming(): DenseVectorNamingContext {
 		let localctx: DenseVectorNamingContext = new DenseVectorNamingContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 192, esql_parser.RULE_denseVectorNaming);
+		this.enterRule(localctx, 194, esql_parser.RULE_denseVectorNaming);
 		let _la: number;
 		try {
-			this.state = 950;
+			this.state = 959;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 79, this._ctx) ) {
 			case 1:
 				localctx = new DenseVectorTargetNameContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 936;
+				this.state = 945;
 				(localctx as DenseVectorTargetNameContext)._targetField = this.qualifiedName();
-				this.state = 937;
+				this.state = 946;
 				this.match(esql_parser.ASSIGN);
 				}
 				break;
@@ -4944,13 +4989,13 @@ export default class esql_parser extends parser_config {
 				localctx = new DenseVectorSuffixContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 939;
+				this.state = 948;
 				(localctx as DenseVectorSuffixContext)._suffixKeyword = this.identifier();
-				this.state = 940;
+				this.state = 949;
 				this.match(esql_parser.ASSIGN);
-				this.state = 941;
+				this.state = 950;
 				(localctx as DenseVectorSuffixContext)._suffix = this.string_();
-				this.state = 942;
+				this.state = 951;
 				this.match(esql_parser.ON);
 				}
 				break;
@@ -4958,19 +5003,19 @@ export default class esql_parser extends parser_config {
 				localctx = new DenseVectorLiteralInputContext(this, localctx);
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 947;
+				this.state = 956;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (((((_la - 95)) & ~0x1F) === 0 && ((1 << (_la - 95)) & 209190913) !== 0)) {
+				if (((((_la - 96)) & ~0x1F) === 0 && ((1 << (_la - 96)) & 209190913) !== 0)) {
 					{
-					this.state = 944;
+					this.state = 953;
 					(localctx as DenseVectorLiteralInputContext)._targetField = this.qualifiedName();
-					this.state = 945;
+					this.state = 954;
 					this.match(esql_parser.ASSIGN);
 					}
 				}
 
-				this.state = 949;
+				this.state = 958;
 				(localctx as DenseVectorLiteralInputContext)._literalInput = this.string_();
 				}
 				break;
@@ -5003,14 +5048,14 @@ export default class esql_parser extends parser_config {
 		let _parentState: number = this.state;
 		let localctx: BooleanExpressionContext = new BooleanExpressionContext(this, this._ctx, _parentState);
 		let _prevctx: BooleanExpressionContext = localctx;
-		let _startState: number = 194;
-		this.enterRecursionRule(localctx, 194, esql_parser.RULE_booleanExpression, _p);
+		let _startState: number = 196;
+		this.enterRecursionRule(localctx, 196, esql_parser.RULE_booleanExpression, _p);
 		let _la: number;
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1003;
+			this.state = 1012;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 86, this._ctx) ) {
 			case 1:
@@ -5019,9 +5064,9 @@ export default class esql_parser extends parser_config {
 				this._ctx = localctx;
 				_prevctx = localctx;
 
-				this.state = 953;
+				this.state = 962;
 				this.match(esql_parser.NOT);
-				this.state = 954;
+				this.state = 963;
 				this.booleanExpression(10);
 				}
 				break;
@@ -5030,7 +5075,7 @@ export default class esql_parser extends parser_config {
 				localctx = new BooleanDefaultContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 955;
+				this.state = 964;
 				this.valueExpression();
 				}
 				break;
@@ -5039,7 +5084,7 @@ export default class esql_parser extends parser_config {
 				localctx = new RegexExpressionContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 956;
+				this.state = 965;
 				this.regexBooleanExpression();
 				}
 				break;
@@ -5048,41 +5093,41 @@ export default class esql_parser extends parser_config {
 				localctx = new LogicalInContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 957;
-				this.valueExpression();
-				this.state = 959;
-				this._errHandler.sync(this);
-				_la = this._input.LA(1);
-				if (_la===90) {
-					{
-					this.state = 958;
-					this.match(esql_parser.NOT);
-					}
-				}
-
-				this.state = 961;
-				this.match(esql_parser.IN);
-				this.state = 962;
-				this.match(esql_parser.LP);
-				this.state = 963;
+				this.state = 966;
 				this.valueExpression();
 				this.state = 968;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				if (_la===91) {
+					{
+					this.state = 967;
+					this.match(esql_parser.NOT);
+					}
+				}
+
+				this.state = 970;
+				this.match(esql_parser.IN);
+				this.state = 971;
+				this.match(esql_parser.LP);
+				this.state = 972;
+				this.valueExpression();
+				this.state = 977;
+				this._errHandler.sync(this);
+				_la = this._input.LA(1);
+				while (_la===82) {
 					{
 					{
-					this.state = 964;
+					this.state = 973;
 					this.match(esql_parser.COMMA);
-					this.state = 965;
+					this.state = 974;
 					this.valueExpression();
 					}
 					}
-					this.state = 970;
+					this.state = 979;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 971;
+				this.state = 980;
 				this.match(esql_parser.RP);
 				}
 				break;
@@ -5091,41 +5136,41 @@ export default class esql_parser extends parser_config {
 				localctx = new LogicalInMultiColumnSubqueryContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 973;
+				this.state = 982;
 				this.match(esql_parser.LP);
-				this.state = 974;
+				this.state = 983;
 				this.valueExpression();
-				this.state = 977;
+				this.state = 986;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 				do {
 					{
 					{
-					this.state = 975;
+					this.state = 984;
 					this.match(esql_parser.COMMA);
-					this.state = 976;
+					this.state = 985;
 					this.valueExpression();
 					}
 					}
-					this.state = 979;
+					this.state = 988;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
-				} while (_la===81);
-				this.state = 981;
+				} while (_la===82);
+				this.state = 990;
 				this.match(esql_parser.RP);
-				this.state = 983;
+				this.state = 992;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 982;
+					this.state = 991;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 985;
+				this.state = 994;
 				this.match(esql_parser.IN);
-				this.state = 986;
+				this.state = 995;
 				this.subquery();
 				}
 				break;
@@ -5134,21 +5179,21 @@ export default class esql_parser extends parser_config {
 				localctx = new LogicalInSubqueryContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 988;
+				this.state = 997;
 				this.valueExpression();
-				this.state = 990;
+				this.state = 999;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 989;
+					this.state = 998;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 992;
+				this.state = 1001;
 				this.match(esql_parser.IN);
-				this.state = 993;
+				this.state = 1002;
 				this.subquery();
 				}
 				break;
@@ -5157,21 +5202,21 @@ export default class esql_parser extends parser_config {
 				localctx = new IsNullContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 995;
+				this.state = 1004;
 				this.valueExpression();
-				this.state = 996;
+				this.state = 1005;
 				this.match(esql_parser.IS);
-				this.state = 998;
+				this.state = 1007;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 997;
+					this.state = 1006;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 1000;
+				this.state = 1009;
 				this.match(esql_parser.NULL);
 				}
 				break;
@@ -5180,13 +5225,13 @@ export default class esql_parser extends parser_config {
 				localctx = new MatchExpressionContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 1002;
+				this.state = 1011;
 				this.matchBooleanExpression();
 				}
 				break;
 			}
 			this._ctx.stop = this._input.LT(-1);
-			this.state = 1013;
+			this.state = 1022;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 88, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
@@ -5196,7 +5241,7 @@ export default class esql_parser extends parser_config {
 					}
 					_prevctx = localctx;
 					{
-					this.state = 1011;
+					this.state = 1020;
 					this._errHandler.sync(this);
 					switch ( this._interp.adaptivePredict(this._input, 87, this._ctx) ) {
 					case 1:
@@ -5204,13 +5249,13 @@ export default class esql_parser extends parser_config {
 						localctx = new LogicalBinaryContext(this, new BooleanExpressionContext(this, _parentctx, _parentState));
 						(localctx as LogicalBinaryContext)._left = _prevctx;
 						this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_booleanExpression);
-						this.state = 1005;
+						this.state = 1014;
 						if (!(this.precpred(this._ctx, 7))) {
 							throw this.createFailedPredicateException("this.precpred(this._ctx, 7)");
 						}
-						this.state = 1006;
+						this.state = 1015;
 						(localctx as LogicalBinaryContext)._operator = this.match(esql_parser.AND);
-						this.state = 1007;
+						this.state = 1016;
 						(localctx as LogicalBinaryContext)._right = this.booleanExpression(8);
 						}
 						break;
@@ -5219,20 +5264,20 @@ export default class esql_parser extends parser_config {
 						localctx = new LogicalBinaryContext(this, new BooleanExpressionContext(this, _parentctx, _parentState));
 						(localctx as LogicalBinaryContext)._left = _prevctx;
 						this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_booleanExpression);
-						this.state = 1008;
+						this.state = 1017;
 						if (!(this.precpred(this._ctx, 6))) {
 							throw this.createFailedPredicateException("this.precpred(this._ctx, 6)");
 						}
-						this.state = 1009;
+						this.state = 1018;
 						(localctx as LogicalBinaryContext)._operator = this.match(esql_parser.OR);
-						this.state = 1010;
+						this.state = 1019;
 						(localctx as LogicalBinaryContext)._right = this.booleanExpression(7);
 						}
 						break;
 					}
 					}
 				}
-				this.state = 1015;
+				this.state = 1024;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 88, this._ctx);
 			}
@@ -5255,31 +5300,31 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public regexBooleanExpression(): RegexBooleanExpressionContext {
 		let localctx: RegexBooleanExpressionContext = new RegexBooleanExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 196, esql_parser.RULE_regexBooleanExpression);
+		this.enterRule(localctx, 198, esql_parser.RULE_regexBooleanExpression);
 		let _la: number;
 		try {
-			this.state = 1062;
+			this.state = 1071;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 95, this._ctx) ) {
 			case 1:
 				localctx = new LikeExpressionContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1016;
+				this.state = 1025;
 				this.valueExpression();
-				this.state = 1018;
+				this.state = 1027;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 1017;
+					this.state = 1026;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 1020;
+				this.state = 1029;
 				this.match(esql_parser.LIKE);
-				this.state = 1021;
+				this.state = 1030;
 				this.primaryExpression(0);
 				}
 				break;
@@ -5287,21 +5332,21 @@ export default class esql_parser extends parser_config {
 				localctx = new RlikeExpressionContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1023;
+				this.state = 1032;
 				this.valueExpression();
-				this.state = 1025;
+				this.state = 1034;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 1024;
+					this.state = 1033;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 1027;
+				this.state = 1036;
 				this.match(esql_parser.RLIKE);
-				this.state = 1028;
+				this.state = 1037;
 				this.primaryExpression(0);
 				}
 				break;
@@ -5309,41 +5354,41 @@ export default class esql_parser extends parser_config {
 				localctx = new LikeListExpressionContext(this, localctx);
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1030;
+				this.state = 1039;
 				this.valueExpression();
-				this.state = 1032;
+				this.state = 1041;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 1031;
+					this.state = 1040;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 1034;
+				this.state = 1043;
 				this.match(esql_parser.LIKE);
-				this.state = 1035;
+				this.state = 1044;
 				this.match(esql_parser.LP);
-				this.state = 1036;
+				this.state = 1045;
 				this.stringOrParameter();
-				this.state = 1041;
+				this.state = 1050;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1037;
+					this.state = 1046;
 					this.match(esql_parser.COMMA);
-					this.state = 1038;
+					this.state = 1047;
 					this.stringOrParameter();
 					}
 					}
-					this.state = 1043;
+					this.state = 1052;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1044;
+				this.state = 1053;
 				this.match(esql_parser.RP);
 				}
 				break;
@@ -5351,41 +5396,41 @@ export default class esql_parser extends parser_config {
 				localctx = new RlikeListExpressionContext(this, localctx);
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 1046;
+				this.state = 1055;
 				this.valueExpression();
-				this.state = 1048;
+				this.state = 1057;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===90) {
+				if (_la===91) {
 					{
-					this.state = 1047;
+					this.state = 1056;
 					this.match(esql_parser.NOT);
 					}
 				}
 
-				this.state = 1050;
+				this.state = 1059;
 				this.match(esql_parser.RLIKE);
-				this.state = 1051;
+				this.state = 1060;
 				this.match(esql_parser.LP);
-				this.state = 1052;
+				this.state = 1061;
 				this.stringOrParameter();
-				this.state = 1057;
+				this.state = 1066;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1053;
+					this.state = 1062;
 					this.match(esql_parser.COMMA);
-					this.state = 1054;
+					this.state = 1063;
 					this.stringOrParameter();
 					}
 					}
-					this.state = 1059;
+					this.state = 1068;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1060;
+				this.state = 1069;
 				this.match(esql_parser.RP);
 				}
 				break;
@@ -5408,15 +5453,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public matchBooleanExpression(): MatchBooleanExpressionContext {
 		let localctx: MatchBooleanExpressionContext = new MatchBooleanExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 198, esql_parser.RULE_matchBooleanExpression);
+		this.enterRule(localctx, 200, esql_parser.RULE_matchBooleanExpression);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1064;
+			this.state = 1073;
 			localctx._fieldExp = this.primaryExpression(0);
-			this.state = 1065;
+			this.state = 1074;
 			this.match(esql_parser.COLON);
-			this.state = 1066;
+			this.state = 1075;
 			localctx._matchQuery = this.constant();
 			}
 		}
@@ -5437,16 +5482,16 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public valueExpression(): ValueExpressionContext {
 		let localctx: ValueExpressionContext = new ValueExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 200, esql_parser.RULE_valueExpression);
+		this.enterRule(localctx, 202, esql_parser.RULE_valueExpression);
 		try {
-			this.state = 1073;
+			this.state = 1082;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 96, this._ctx) ) {
 			case 1:
 				localctx = new ValueExpressionDefaultContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1068;
+				this.state = 1077;
 				this.operatorExpression(0);
 				}
 				break;
@@ -5454,11 +5499,11 @@ export default class esql_parser extends parser_config {
 				localctx = new ComparisonContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1069;
+				this.state = 1078;
 				(localctx as ComparisonContext)._left = this.operatorExpression(0);
-				this.state = 1070;
+				this.state = 1079;
 				this.comparisonOperator();
-				this.state = 1071;
+				this.state = 1080;
 				(localctx as ComparisonContext)._right = this.operatorExpression(0);
 				}
 				break;
@@ -5491,14 +5536,14 @@ export default class esql_parser extends parser_config {
 		let _parentState: number = this.state;
 		let localctx: OperatorExpressionContext = new OperatorExpressionContext(this, this._ctx, _parentState);
 		let _prevctx: OperatorExpressionContext = localctx;
-		let _startState: number = 202;
-		this.enterRecursionRule(localctx, 202, esql_parser.RULE_operatorExpression, _p);
+		let _startState: number = 204;
+		this.enterRecursionRule(localctx, 204, esql_parser.RULE_operatorExpression, _p);
 		let _la: number;
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1079;
+			this.state = 1088;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 97, this._ctx) ) {
 			case 1:
@@ -5507,7 +5552,7 @@ export default class esql_parser extends parser_config {
 				this._ctx = localctx;
 				_prevctx = localctx;
 
-				this.state = 1076;
+				this.state = 1085;
 				this.primaryExpression(0);
 				}
 				break;
@@ -5516,23 +5561,23 @@ export default class esql_parser extends parser_config {
 				localctx = new ArithmeticUnaryContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 1077;
+				this.state = 1086;
 				(localctx as ArithmeticUnaryContext)._operator = this._input.LT(1);
 				_la = this._input.LA(1);
-				if(!(_la===106 || _la===107)) {
+				if(!(_la===107 || _la===108)) {
 				    (localctx as ArithmeticUnaryContext)._operator = this._errHandler.recoverInline(this);
 				}
 				else {
 					this._errHandler.reportMatch(this);
 				    this.consume();
 				}
-				this.state = 1078;
+				this.state = 1087;
 				this.operatorExpression(3);
 				}
 				break;
 			}
 			this._ctx.stop = this._input.LT(-1);
-			this.state = 1089;
+			this.state = 1098;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 99, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
@@ -5542,7 +5587,7 @@ export default class esql_parser extends parser_config {
 					}
 					_prevctx = localctx;
 					{
-					this.state = 1087;
+					this.state = 1096;
 					this._errHandler.sync(this);
 					switch ( this._interp.adaptivePredict(this._input, 98, this._ctx) ) {
 					case 1:
@@ -5550,21 +5595,21 @@ export default class esql_parser extends parser_config {
 						localctx = new ArithmeticBinaryContext(this, new OperatorExpressionContext(this, _parentctx, _parentState));
 						(localctx as ArithmeticBinaryContext)._left = _prevctx;
 						this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_operatorExpression);
-						this.state = 1081;
+						this.state = 1090;
 						if (!(this.precpred(this._ctx, 2))) {
 							throw this.createFailedPredicateException("this.precpred(this._ctx, 2)");
 						}
-						this.state = 1082;
+						this.state = 1091;
 						(localctx as ArithmeticBinaryContext)._operator = this._input.LT(1);
 						_la = this._input.LA(1);
-						if(!(((((_la - 108)) & ~0x1F) === 0 && ((1 << (_la - 108)) & 7) !== 0))) {
+						if(!(((((_la - 109)) & ~0x1F) === 0 && ((1 << (_la - 109)) & 7) !== 0))) {
 						    (localctx as ArithmeticBinaryContext)._operator = this._errHandler.recoverInline(this);
 						}
 						else {
 							this._errHandler.reportMatch(this);
 						    this.consume();
 						}
-						this.state = 1083;
+						this.state = 1092;
 						(localctx as ArithmeticBinaryContext)._right = this.operatorExpression(3);
 						}
 						break;
@@ -5573,28 +5618,28 @@ export default class esql_parser extends parser_config {
 						localctx = new ArithmeticBinaryContext(this, new OperatorExpressionContext(this, _parentctx, _parentState));
 						(localctx as ArithmeticBinaryContext)._left = _prevctx;
 						this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_operatorExpression);
-						this.state = 1084;
+						this.state = 1093;
 						if (!(this.precpred(this._ctx, 1))) {
 							throw this.createFailedPredicateException("this.precpred(this._ctx, 1)");
 						}
-						this.state = 1085;
+						this.state = 1094;
 						(localctx as ArithmeticBinaryContext)._operator = this._input.LT(1);
 						_la = this._input.LA(1);
-						if(!(_la===106 || _la===107)) {
+						if(!(_la===107 || _la===108)) {
 						    (localctx as ArithmeticBinaryContext)._operator = this._errHandler.recoverInline(this);
 						}
 						else {
 							this._errHandler.reportMatch(this);
 						    this.consume();
 						}
-						this.state = 1086;
+						this.state = 1095;
 						(localctx as ArithmeticBinaryContext)._right = this.operatorExpression(2);
 						}
 						break;
 					}
 					}
 				}
-				this.state = 1091;
+				this.state = 1100;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 99, this._ctx);
 			}
@@ -5627,13 +5672,13 @@ export default class esql_parser extends parser_config {
 		let _parentState: number = this.state;
 		let localctx: PrimaryExpressionContext = new PrimaryExpressionContext(this, this._ctx, _parentState);
 		let _prevctx: PrimaryExpressionContext = localctx;
-		let _startState: number = 204;
-		this.enterRecursionRule(localctx, 204, esql_parser.RULE_primaryExpression, _p);
+		let _startState: number = 206;
+		this.enterRecursionRule(localctx, 206, esql_parser.RULE_primaryExpression, _p);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1100;
+			this.state = 1109;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 100, this._ctx) ) {
 			case 1:
@@ -5642,7 +5687,7 @@ export default class esql_parser extends parser_config {
 				this._ctx = localctx;
 				_prevctx = localctx;
 
-				this.state = 1093;
+				this.state = 1102;
 				this.constant();
 				}
 				break;
@@ -5651,7 +5696,7 @@ export default class esql_parser extends parser_config {
 				localctx = new DereferenceContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 1094;
+				this.state = 1103;
 				this.qualifiedName();
 				}
 				break;
@@ -5660,7 +5705,7 @@ export default class esql_parser extends parser_config {
 				localctx = new FunctionContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 1095;
+				this.state = 1104;
 				this.functionExpression();
 				}
 				break;
@@ -5669,17 +5714,17 @@ export default class esql_parser extends parser_config {
 				localctx = new ParenthesizedExpressionContext(this, localctx);
 				this._ctx = localctx;
 				_prevctx = localctx;
-				this.state = 1096;
+				this.state = 1105;
 				this.match(esql_parser.LP);
-				this.state = 1097;
+				this.state = 1106;
 				this.booleanExpression(0);
-				this.state = 1098;
+				this.state = 1107;
 				this.match(esql_parser.RP);
 				}
 				break;
 			}
 			this._ctx.stop = this._input.LT(-1);
-			this.state = 1107;
+			this.state = 1116;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 101, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
@@ -5692,18 +5737,18 @@ export default class esql_parser extends parser_config {
 					{
 					localctx = new InlineCastContext(this, new PrimaryExpressionContext(this, _parentctx, _parentState));
 					this.pushNewRecursionContext(localctx, _startState, esql_parser.RULE_primaryExpression);
-					this.state = 1102;
+					this.state = 1111;
 					if (!(this.precpred(this._ctx, 1))) {
 						throw this.createFailedPredicateException("this.precpred(this._ctx, 1)");
 					}
-					this.state = 1103;
+					this.state = 1112;
 					this.match(esql_parser.CAST_OP);
-					this.state = 1104;
+					this.state = 1113;
 					this.dataType();
 					}
 					}
 				}
-				this.state = 1109;
+				this.state = 1118;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 101, this._ctx);
 			}
@@ -5726,83 +5771,83 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public functionExpression(): FunctionExpressionContext {
 		let localctx: FunctionExpressionContext = new FunctionExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 206, esql_parser.RULE_functionExpression);
+		this.enterRule(localctx, 208, esql_parser.RULE_functionExpression);
 		let _la: number;
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1110;
+			this.state = 1119;
 			this.functionName();
-			this.state = 1111;
+			this.state = 1120;
 			this.match(esql_parser.LP);
-			this.state = 1131;
+			this.state = 1140;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 108:
+			case 109:
 				{
-				this.state = 1112;
+				this.state = 1121;
 				this.match(esql_parser.ASTERISK);
 				}
 				break;
-			case 71:
 			case 72:
 			case 73:
-			case 84:
+			case 74:
 			case 85:
-			case 88:
-			case 90:
+			case 86:
+			case 89:
 			case 91:
-			case 95:
-			case 97:
-			case 106:
+			case 92:
+			case 96:
+			case 98:
 			case 107:
-			case 114:
+			case 108:
 			case 115:
 			case 116:
 			case 117:
-			case 119:
-			case 121:
+			case 118:
+			case 120:
 			case 122:
+			case 123:
 				{
 				{
-				this.state = 1115;
+				this.state = 1124;
 				this._errHandler.sync(this);
 				switch ( this._interp.adaptivePredict(this._input, 102, this._ctx) ) {
 				case 1:
 					{
-					this.state = 1113;
+					this.state = 1122;
 					this.booleanExpression(0);
 					}
 					break;
 				case 2:
 					{
-					this.state = 1114;
+					this.state = 1123;
 					this.lambda();
 					}
 					break;
 				}
-				this.state = 1124;
+				this.state = 1133;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 104, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1117;
+						this.state = 1126;
 						this.match(esql_parser.COMMA);
-						this.state = 1120;
+						this.state = 1129;
 						this._errHandler.sync(this);
 						switch ( this._interp.adaptivePredict(this._input, 103, this._ctx) ) {
 						case 1:
 							{
-							this.state = 1118;
+							this.state = 1127;
 							this.booleanExpression(0);
 							}
 							break;
 						case 2:
 							{
-							this.state = 1119;
+							this.state = 1128;
 							this.lambda();
 							}
 							break;
@@ -5810,18 +5855,18 @@ export default class esql_parser extends parser_config {
 						}
 						}
 					}
-					this.state = 1126;
+					this.state = 1135;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 104, this._ctx);
 				}
-				this.state = 1129;
+				this.state = 1138;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===81) {
+				if (_la===82) {
 					{
-					this.state = 1127;
+					this.state = 1136;
 					this.match(esql_parser.COMMA);
-					this.state = 1128;
+					this.state = 1137;
 					this.mapExpression();
 					}
 				}
@@ -5829,12 +5874,12 @@ export default class esql_parser extends parser_config {
 				}
 				}
 				break;
-			case 120:
+			case 121:
 				break;
 			default:
 				break;
 			}
-			this.state = 1133;
+			this.state = 1142;
 			this.match(esql_parser.RP);
 			}
 		}
@@ -5855,34 +5900,34 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public functionName(): FunctionNameContext {
 		let localctx: FunctionNameContext = new FunctionNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 208, esql_parser.RULE_functionName);
+		this.enterRule(localctx, 210, esql_parser.RULE_functionName);
 		try {
-			this.state = 1138;
+			this.state = 1147;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 95:
-			case 114:
+			case 96:
 			case 115:
 			case 116:
-			case 121:
+			case 117:
 			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1135;
+				this.state = 1144;
 				this.identifierOrParameter();
 				}
 				break;
-			case 85:
+			case 86:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1136;
+				this.state = 1145;
 				this.match(esql_parser.FIRST);
 				}
 				break;
-			case 88:
+			case 89:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1137;
+				this.state = 1146;
 				this.match(esql_parser.LAST);
 				}
 				break;
@@ -5907,60 +5952,60 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public lambda(): LambdaContext {
 		let localctx: LambdaContext = new LambdaContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 210, esql_parser.RULE_lambda);
+		this.enterRule(localctx, 212, esql_parser.RULE_lambda);
 		let _la: number;
 		try {
-			this.state = 1158;
+			this.state = 1167;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 119:
+			case 120:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1140;
-				this.match(esql_parser.LP);
 				this.state = 1149;
+				this.match(esql_parser.LP);
+				this.state = 1158;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121 || _la===122) {
+				if (_la===122 || _la===123) {
 					{
-					this.state = 1141;
+					this.state = 1150;
 					this.identifier();
-					this.state = 1146;
+					this.state = 1155;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
-					while (_la===81) {
+					while (_la===82) {
 						{
 						{
-						this.state = 1142;
+						this.state = 1151;
 						this.match(esql_parser.COMMA);
-						this.state = 1143;
+						this.state = 1152;
 						this.identifier();
 						}
 						}
-						this.state = 1148;
+						this.state = 1157;
 						this._errHandler.sync(this);
 						_la = this._input.LA(1);
 					}
 					}
 				}
 
-				this.state = 1151;
+				this.state = 1160;
 				this.match(esql_parser.RP);
-				this.state = 1152;
+				this.state = 1161;
 				this.match(esql_parser.ARROW);
-				this.state = 1153;
+				this.state = 1162;
 				this.booleanExpression(0);
 				}
 				break;
-			case 121:
 			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1154;
+				this.state = 1163;
 				this.identifier();
-				this.state = 1155;
+				this.state = 1164;
 				this.match(esql_parser.ARROW);
-				this.state = 1156;
+				this.state = 1165;
 				this.booleanExpression(0);
 				}
 				break;
@@ -5985,40 +6030,40 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public mapExpression(): MapExpressionContext {
 		let localctx: MapExpressionContext = new MapExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 212, esql_parser.RULE_mapExpression);
+		this.enterRule(localctx, 214, esql_parser.RULE_mapExpression);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1160;
-			this.match(esql_parser.LEFT_BRACES);
 			this.state = 1169;
+			this.match(esql_parser.LEFT_BRACES);
+			this.state = 1178;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			if (_la===71) {
+			if (_la===72) {
 				{
-				this.state = 1161;
+				this.state = 1170;
 				this.entryExpression();
-				this.state = 1166;
+				this.state = 1175;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1162;
+					this.state = 1171;
 					this.match(esql_parser.COMMA);
-					this.state = 1163;
+					this.state = 1172;
 					this.entryExpression();
 					}
 					}
-					this.state = 1168;
+					this.state = 1177;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
 				}
 			}
 
-			this.state = 1171;
+			this.state = 1180;
 			this.match(esql_parser.RIGHT_BRACES);
 			}
 		}
@@ -6039,15 +6084,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public entryExpression(): EntryExpressionContext {
 		let localctx: EntryExpressionContext = new EntryExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 214, esql_parser.RULE_entryExpression);
+		this.enterRule(localctx, 216, esql_parser.RULE_entryExpression);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1173;
+			this.state = 1182;
 			localctx._key = this.string_();
-			this.state = 1174;
+			this.state = 1183;
 			this.match(esql_parser.COLON);
-			this.state = 1175;
+			this.state = 1184;
 			localctx._value = this.mapValue();
 			}
 		}
@@ -6068,32 +6113,32 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public mapValue(): MapValueContext {
 		let localctx: MapValueContext = new MapValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 216, esql_parser.RULE_mapValue);
+		this.enterRule(localctx, 218, esql_parser.RULE_mapValue);
 		try {
-			this.state = 1179;
+			this.state = 1188;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
 			case 72:
 			case 73:
-			case 84:
-			case 91:
-			case 95:
-			case 97:
-			case 106:
+			case 74:
+			case 85:
+			case 92:
+			case 96:
+			case 98:
 			case 107:
-			case 115:
-			case 117:
+			case 108:
+			case 116:
+			case 118:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1177;
+				this.state = 1186;
 				this.constant();
 				}
 				break;
-			case 111:
+			case 112:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1178;
+				this.state = 1187;
 				this.mapExpression();
 				}
 				break;
@@ -6118,17 +6163,17 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public constant(): ConstantContext {
 		let localctx: ConstantContext = new ConstantContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 218, esql_parser.RULE_constant);
+		this.enterRule(localctx, 220, esql_parser.RULE_constant);
 		let _la: number;
 		try {
-			this.state = 1223;
+			this.state = 1232;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 117, this._ctx) ) {
 			case 1:
 				localctx = new NullLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1181;
+				this.state = 1190;
 				this.match(esql_parser.NULL);
 				}
 				break;
@@ -6136,9 +6181,9 @@ export default class esql_parser extends parser_config {
 				localctx = new QualifiedIntegerLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1182;
+				this.state = 1191;
 				this.integerValue();
-				this.state = 1183;
+				this.state = 1192;
 				this.match(esql_parser.UNQUOTED_IDENTIFIER);
 				}
 				break;
@@ -6146,7 +6191,7 @@ export default class esql_parser extends parser_config {
 				localctx = new DecimalLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1185;
+				this.state = 1194;
 				this.decimalValue();
 				}
 				break;
@@ -6154,7 +6199,7 @@ export default class esql_parser extends parser_config {
 				localctx = new IntegerLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 1186;
+				this.state = 1195;
 				this.integerValue();
 				}
 				break;
@@ -6162,7 +6207,7 @@ export default class esql_parser extends parser_config {
 				localctx = new BooleanLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 5);
 				{
-				this.state = 1187;
+				this.state = 1196;
 				this.booleanValue();
 				}
 				break;
@@ -6170,7 +6215,7 @@ export default class esql_parser extends parser_config {
 				localctx = new InputParameterContext(this, localctx);
 				this.enterOuterAlt(localctx, 6);
 				{
-				this.state = 1188;
+				this.state = 1197;
 				this.parameter();
 				}
 				break;
@@ -6178,7 +6223,7 @@ export default class esql_parser extends parser_config {
 				localctx = new StringLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 7);
 				{
-				this.state = 1189;
+				this.state = 1198;
 				this.string_();
 				}
 				break;
@@ -6186,27 +6231,27 @@ export default class esql_parser extends parser_config {
 				localctx = new NumericArrayLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 8);
 				{
-				this.state = 1190;
+				this.state = 1199;
 				this.match(esql_parser.OPENING_BRACKET);
-				this.state = 1191;
+				this.state = 1200;
 				this.numericValue();
-				this.state = 1196;
+				this.state = 1205;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1192;
+					this.state = 1201;
 					this.match(esql_parser.COMMA);
-					this.state = 1193;
+					this.state = 1202;
 					this.numericValue();
 					}
 					}
-					this.state = 1198;
+					this.state = 1207;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1199;
+				this.state = 1208;
 				this.match(esql_parser.CLOSING_BRACKET);
 				}
 				break;
@@ -6214,27 +6259,27 @@ export default class esql_parser extends parser_config {
 				localctx = new BooleanArrayLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 9);
 				{
-				this.state = 1201;
+				this.state = 1210;
 				this.match(esql_parser.OPENING_BRACKET);
-				this.state = 1202;
+				this.state = 1211;
 				this.booleanValue();
-				this.state = 1207;
+				this.state = 1216;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1203;
+					this.state = 1212;
 					this.match(esql_parser.COMMA);
-					this.state = 1204;
+					this.state = 1213;
 					this.booleanValue();
 					}
 					}
-					this.state = 1209;
+					this.state = 1218;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1210;
+				this.state = 1219;
 				this.match(esql_parser.CLOSING_BRACKET);
 				}
 				break;
@@ -6242,27 +6287,27 @@ export default class esql_parser extends parser_config {
 				localctx = new StringArrayLiteralContext(this, localctx);
 				this.enterOuterAlt(localctx, 10);
 				{
-				this.state = 1212;
+				this.state = 1221;
 				this.match(esql_parser.OPENING_BRACKET);
-				this.state = 1213;
+				this.state = 1222;
 				this.string_();
-				this.state = 1218;
+				this.state = 1227;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (_la===81) {
+				while (_la===82) {
 					{
 					{
-					this.state = 1214;
+					this.state = 1223;
 					this.match(esql_parser.COMMA);
-					this.state = 1215;
+					this.state = 1224;
 					this.string_();
 					}
 					}
-					this.state = 1220;
+					this.state = 1229;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1221;
+				this.state = 1230;
 				this.match(esql_parser.CLOSING_BRACKET);
 				}
 				break;
@@ -6285,14 +6330,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public booleanValue(): BooleanValueContext {
 		let localctx: BooleanValueContext = new BooleanValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 220, esql_parser.RULE_booleanValue);
+		this.enterRule(localctx, 222, esql_parser.RULE_booleanValue);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1225;
+			this.state = 1234;
 			_la = this._input.LA(1);
-			if(!(_la===84 || _la===97)) {
+			if(!(_la===85 || _la===98)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -6318,22 +6363,22 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public numericValue(): NumericValueContext {
 		let localctx: NumericValueContext = new NumericValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 222, esql_parser.RULE_numericValue);
+		this.enterRule(localctx, 224, esql_parser.RULE_numericValue);
 		try {
-			this.state = 1229;
+			this.state = 1238;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 118, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1227;
+				this.state = 1236;
 				this.decimalValue();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1228;
+				this.state = 1237;
 				this.integerValue();
 				}
 				break;
@@ -6356,19 +6401,19 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public decimalValue(): DecimalValueContext {
 		let localctx: DecimalValueContext = new DecimalValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 224, esql_parser.RULE_decimalValue);
+		this.enterRule(localctx, 226, esql_parser.RULE_decimalValue);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1232;
+			this.state = 1241;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			if (_la===106 || _la===107) {
+			if (_la===107 || _la===108) {
 				{
-				this.state = 1231;
+				this.state = 1240;
 				_la = this._input.LA(1);
-				if(!(_la===106 || _la===107)) {
+				if(!(_la===107 || _la===108)) {
 				this._errHandler.recoverInline(this);
 				}
 				else {
@@ -6378,7 +6423,7 @@ export default class esql_parser extends parser_config {
 				}
 			}
 
-			this.state = 1234;
+			this.state = 1243;
 			this.match(esql_parser.DECIMAL_LITERAL);
 			}
 		}
@@ -6399,19 +6444,19 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public integerValue(): IntegerValueContext {
 		let localctx: IntegerValueContext = new IntegerValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 226, esql_parser.RULE_integerValue);
+		this.enterRule(localctx, 228, esql_parser.RULE_integerValue);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1237;
+			this.state = 1246;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
-			if (_la===106 || _la===107) {
+			if (_la===107 || _la===108) {
 				{
-				this.state = 1236;
+				this.state = 1245;
 				_la = this._input.LA(1);
-				if(!(_la===106 || _la===107)) {
+				if(!(_la===107 || _la===108)) {
 				this._errHandler.recoverInline(this);
 				}
 				else {
@@ -6421,7 +6466,7 @@ export default class esql_parser extends parser_config {
 				}
 			}
 
-			this.state = 1239;
+			this.state = 1248;
 			this.match(esql_parser.INTEGER_LITERAL);
 			}
 		}
@@ -6442,11 +6487,11 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public string_(): StringContext {
 		let localctx: StringContext = new StringContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 228, esql_parser.RULE_string);
+		this.enterRule(localctx, 230, esql_parser.RULE_string);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1241;
+			this.state = 1250;
 			this.match(esql_parser.QUOTED_STRING);
 			}
 		}
@@ -6467,14 +6512,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public comparisonOperator(): ComparisonOperatorContext {
 		let localctx: ComparisonOperatorContext = new ComparisonOperatorContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 230, esql_parser.RULE_comparisonOperator);
+		this.enterRule(localctx, 232, esql_parser.RULE_comparisonOperator);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1243;
+			this.state = 1252;
 			_la = this._input.LA(1);
-			if(!(((((_la - 99)) & ~0x1F) === 0 && ((1 << (_la - 99)) & 125) !== 0))) {
+			if(!(((((_la - 100)) & ~0x1F) === 0 && ((1 << (_la - 100)) & 125) !== 0))) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -6500,78 +6545,78 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public joinCommand(): JoinCommandContext {
 		let localctx: JoinCommandContext = new JoinCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 232, esql_parser.RULE_joinCommand);
+		this.enterRule(localctx, 234, esql_parser.RULE_joinCommand);
 		let _la: number;
 		try {
-			this.state = 1267;
+			this.state = 1276;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 40:
-			case 44:
+			case 41:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1245;
+				this.state = 1254;
+				localctx._type_ = this.match(esql_parser.JOIN_LOOKUP);
+				this.state = 1255;
+				this.match(esql_parser.JOIN);
+				this.state = 1256;
+				this.lookupJoinTarget();
+				this.state = 1257;
+				this.joinCondition();
+				}
+				break;
+			case 43:
+			case 45:
+				this.enterOuterAlt(localctx, 2);
+				{
+				this.state = 1259;
 				localctx._type_ = this._input.LT(1);
 				_la = this._input.LA(1);
-				if(!(_la===40 || _la===44)) {
+				if(!(_la===43 || _la===45)) {
 				    localctx._type_ = this._errHandler.recoverInline(this);
 				}
 				else {
 					this._errHandler.reportMatch(this);
 				    this.consume();
 				}
-				this.state = 1246;
-				this.match(esql_parser.JOIN);
-				this.state = 1247;
-				this.lookupJoinTarget();
-				this.state = 1248;
-				this.joinCondition();
-				}
-				break;
-			case 42:
-				this.enterOuterAlt(localctx, 2);
-				{
-				this.state = 1250;
-				localctx._type_ = this.match(esql_parser.DEV_JOIN_LEFT);
-				this.state = 1252;
+				this.state = 1261;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===159) {
+				if (_la===160) {
 					{
-					this.state = 1251;
+					this.state = 1260;
 					this.match(esql_parser.DEV_JOIN_OUTER);
 					}
 				}
 
-				this.state = 1254;
-				this.match(esql_parser.JOIN);
-				this.state = 1255;
-				this.subqueryJoinTarget();
-				this.state = 1256;
-				this.joinCondition();
-				}
-				break;
-			case 43:
-				this.enterOuterAlt(localctx, 3);
-				{
-				this.state = 1258;
-				localctx._type_ = this.match(esql_parser.DEV_JOIN_INNER);
-				this.state = 1259;
-				this.match(esql_parser.JOIN);
-				this.state = 1260;
-				this.subqueryJoinTarget();
-				this.state = 1261;
-				this.joinCondition();
-				}
-				break;
-			case 45:
-				this.enterOuterAlt(localctx, 4);
-				{
 				this.state = 1263;
-				localctx._type_ = this.match(esql_parser.DEV_JOIN_BARE);
+				this.match(esql_parser.JOIN);
 				this.state = 1264;
 				this.subqueryJoinTarget();
 				this.state = 1265;
+				this.joinCondition();
+				}
+				break;
+			case 44:
+				this.enterOuterAlt(localctx, 3);
+				{
+				this.state = 1267;
+				localctx._type_ = this.match(esql_parser.DEV_JOIN_INNER);
+				this.state = 1268;
+				this.match(esql_parser.JOIN);
+				this.state = 1269;
+				this.subqueryJoinTarget();
+				this.state = 1270;
+				this.joinCondition();
+				}
+				break;
+			case 46:
+				this.enterOuterAlt(localctx, 4);
+				{
+				this.state = 1272;
+				localctx._type_ = this.match(esql_parser.DEV_JOIN_BARE);
+				this.state = 1273;
+				this.subqueryJoinTarget();
+				this.state = 1274;
 				this.joinCondition();
 				}
 				break;
@@ -6596,23 +6641,23 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public subqueryJoinTarget(): SubqueryJoinTargetContext {
 		let localctx: SubqueryJoinTargetContext = new SubqueryJoinTargetContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 234, esql_parser.RULE_subqueryJoinTarget);
+		this.enterRule(localctx, 236, esql_parser.RULE_subqueryJoinTarget);
 		try {
-			this.state = 1271;
+			this.state = 1280;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 119:
+			case 120:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1269;
+				this.state = 1278;
 				this.subquery();
 				}
 				break;
-			case 71:
-			case 131:
+			case 72:
+			case 132:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1270;
+				this.state = 1279;
 				this.indexPattern();
 				}
 				break;
@@ -6637,35 +6682,35 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public lookupJoinTarget(): LookupJoinTargetContext {
 		let localctx: LookupJoinTargetContext = new LookupJoinTargetContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 236, esql_parser.RULE_lookupJoinTarget);
+		this.enterRule(localctx, 238, esql_parser.RULE_lookupJoinTarget);
 		let _la: number;
 		try {
-			this.state = 1280;
+			this.state = 1289;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 125, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1273;
+				this.state = 1282;
 				localctx._index = this.indexPattern();
-				this.state = 1275;
+				this.state = 1284;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===187) {
+				if (_la===188) {
 					{
-					this.state = 1274;
+					this.state = 1283;
 					this.match(esql_parser.AS);
 					}
 				}
 
-				this.state = 1277;
+				this.state = 1286;
 				localctx._qualifier = this.match(esql_parser.UNQUOTED_SOURCE);
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1279;
+				this.state = 1288;
 				localctx._index = this.indexPattern();
 				}
 				break;
@@ -6688,30 +6733,30 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public joinCondition(): JoinConditionContext {
 		let localctx: JoinConditionContext = new JoinConditionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 238, esql_parser.RULE_joinCondition);
+		this.enterRule(localctx, 240, esql_parser.RULE_joinCondition);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1282;
+			this.state = 1291;
 			this.match(esql_parser.ON);
-			this.state = 1283;
+			this.state = 1292;
 			this.booleanExpression(0);
-			this.state = 1288;
+			this.state = 1297;
 			this._errHandler.sync(this);
 			_alt = this._interp.adaptivePredict(this._input, 126, this._ctx);
 			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 				if (_alt === 1) {
 					{
 					{
-					this.state = 1284;
+					this.state = 1293;
 					this.match(esql_parser.COMMA);
-					this.state = 1285;
+					this.state = 1294;
 					this.booleanExpression(0);
 					}
 					}
 				}
-				this.state = 1290;
+				this.state = 1299;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 126, this._ctx);
 			}
@@ -6734,166 +6779,166 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlCommand(): PromqlCommandContext {
 		let localctx: PromqlCommandContext = new PromqlCommandContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 240, esql_parser.RULE_promqlCommand);
+		this.enterRule(localctx, 242, esql_parser.RULE_promqlCommand);
 		let _la: number;
 		try {
 			let _alt: number;
-			this.state = 1351;
+			this.state = 1360;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 136, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1291;
+				this.state = 1300;
 				this.match(esql_parser.PROMQL);
-				this.state = 1295;
+				this.state = 1304;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 127, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1292;
+						this.state = 1301;
 						this.promqlParam();
 						}
 						}
 					}
-					this.state = 1297;
+					this.state = 1306;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 127, this._ctx);
 				}
-				this.state = 1301;
+				this.state = 1310;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121 || _la===122) {
+				if (_la===122 || _la===123) {
 					{
-					this.state = 1298;
+					this.state = 1307;
 					this.valueName();
-					this.state = 1299;
+					this.state = 1308;
 					this.match(esql_parser.ASSIGN);
 					}
 				}
 
-				this.state = 1303;
+				this.state = 1312;
 				this.match(esql_parser.LP);
-				this.state = 1304;
+				this.state = 1313;
 				this.match(esql_parser.NAMED_OR_POSITIONAL_PARAM);
-				this.state = 1305;
+				this.state = 1314;
 				this.match(esql_parser.RP);
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1306;
+				this.state = 1315;
 				this.match(esql_parser.PROMQL);
-				this.state = 1310;
+				this.state = 1319;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 129, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1307;
+						this.state = 1316;
 						this.promqlParam();
 						}
 						}
 					}
-					this.state = 1312;
+					this.state = 1321;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 129, this._ctx);
 				}
-				this.state = 1316;
+				this.state = 1325;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121 || _la===122) {
+				if (_la===122 || _la===123) {
 					{
-					this.state = 1313;
+					this.state = 1322;
 					this.valueName();
-					this.state = 1314;
+					this.state = 1323;
 					this.match(esql_parser.ASSIGN);
 					}
 				}
 
-				this.state = 1318;
+				this.state = 1327;
 				this.match(esql_parser.NAMED_OR_POSITIONAL_PARAM);
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1319;
+				this.state = 1328;
 				this.match(esql_parser.PROMQL);
-				this.state = 1323;
+				this.state = 1332;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 131, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1320;
+						this.state = 1329;
 						this.promqlParam();
 						}
 						}
 					}
-					this.state = 1325;
+					this.state = 1334;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 131, this._ctx);
 				}
-				this.state = 1329;
+				this.state = 1338;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				if (_la===121 || _la===122) {
+				if (_la===122 || _la===123) {
 					{
-					this.state = 1326;
+					this.state = 1335;
 					this.valueName();
-					this.state = 1327;
+					this.state = 1336;
 					this.match(esql_parser.ASSIGN);
 					}
 				}
 
-				this.state = 1331;
+				this.state = 1340;
 				this.match(esql_parser.LP);
-				this.state = 1333;
+				this.state = 1342;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 				do {
 					{
 					{
-					this.state = 1332;
+					this.state = 1341;
 					this.promqlQueryPart();
 					}
 					}
-					this.state = 1335;
+					this.state = 1344;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
-				} while (((((_la - 71)) & ~0x1F) === 0 && ((1 << (_la - 71)) & 1441) !== 0) || ((((_la - 115)) & ~0x1F) === 0 && ((1 << (_la - 115)) & 65745) !== 0) || ((((_la - 184)) & ~0x1F) === 0 && ((1 << (_la - 184)) & 7) !== 0));
-				this.state = 1337;
+				} while (((((_la - 72)) & ~0x1F) === 0 && ((1 << (_la - 72)) & 1441) !== 0) || ((((_la - 116)) & ~0x1F) === 0 && ((1 << (_la - 116)) & 65745) !== 0) || ((((_la - 185)) & ~0x1F) === 0 && ((1 << (_la - 185)) & 7) !== 0));
+				this.state = 1346;
 				this.match(esql_parser.RP);
 				}
 				break;
 			case 4:
 				this.enterOuterAlt(localctx, 4);
 				{
-				this.state = 1339;
+				this.state = 1348;
 				this.match(esql_parser.PROMQL);
-				this.state = 1343;
+				this.state = 1352;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 134, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1340;
+						this.state = 1349;
 						this.promqlParam();
 						}
 						}
 					}
-					this.state = 1345;
+					this.state = 1354;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 134, this._ctx);
 				}
-				this.state = 1347;
+				this.state = 1356;
 				this._errHandler.sync(this);
 				_alt = 1;
 				do {
@@ -6901,7 +6946,7 @@ export default class esql_parser extends parser_config {
 					case 1:
 						{
 						{
-						this.state = 1346;
+						this.state = 1355;
 						this.promqlQueryPart();
 						}
 						}
@@ -6909,7 +6954,7 @@ export default class esql_parser extends parser_config {
 					default:
 						throw new NoViableAltException(this);
 					}
-					this.state = 1349;
+					this.state = 1358;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 135, this._ctx);
 				} while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER);
@@ -6934,14 +6979,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public valueName(): ValueNameContext {
 		let localctx: ValueNameContext = new ValueNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 242, esql_parser.RULE_valueName);
+		this.enterRule(localctx, 244, esql_parser.RULE_valueName);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1353;
+			this.state = 1362;
 			_la = this._input.LA(1);
-			if(!(_la===121 || _la===122)) {
+			if(!(_la===122 || _la===123)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -6967,15 +7012,15 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlParam(): PromqlParamContext {
 		let localctx: PromqlParamContext = new PromqlParamContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 244, esql_parser.RULE_promqlParam);
+		this.enterRule(localctx, 246, esql_parser.RULE_promqlParam);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1355;
+			this.state = 1364;
 			localctx._name = this.promqlParamName();
-			this.state = 1356;
+			this.state = 1365;
 			this.match(esql_parser.ASSIGN);
-			this.state = 1357;
+			this.state = 1366;
 			localctx._value = this.promqlParamValue();
 			}
 		}
@@ -6996,14 +7041,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlParamName(): PromqlParamNameContext {
 		let localctx: PromqlParamNameContext = new PromqlParamNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 246, esql_parser.RULE_promqlParamName);
+		this.enterRule(localctx, 248, esql_parser.RULE_promqlParamName);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1359;
+			this.state = 1368;
 			_la = this._input.LA(1);
-			if(!(_la===71 || ((((_la - 115)) & ~0x1F) === 0 && ((1 << (_la - 115)) & 193) !== 0))) {
+			if(!(_la===72 || ((((_la - 116)) & ~0x1F) === 0 && ((1 << (_la - 116)) & 193) !== 0))) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7029,50 +7074,50 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlParamValue(): PromqlParamValueContext {
 		let localctx: PromqlParamValueContext = new PromqlParamValueContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 248, esql_parser.RULE_promqlParamValue);
+		this.enterRule(localctx, 250, esql_parser.RULE_promqlParamValue);
 		try {
 			let _alt: number;
-			this.state = 1371;
+			this.state = 1380;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
-			case 121:
-			case 131:
+			case 72:
+			case 122:
+			case 132:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1361;
+				this.state = 1370;
 				this.promqlIndexPattern();
-				this.state = 1366;
+				this.state = 1375;
 				this._errHandler.sync(this);
 				_alt = this._interp.adaptivePredict(this._input, 137, this._ctx);
 				while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
 					if (_alt === 1) {
 						{
 						{
-						this.state = 1362;
+						this.state = 1371;
 						this.match(esql_parser.COMMA);
-						this.state = 1363;
+						this.state = 1372;
 						this.promqlIndexPattern();
 						}
 						}
 					}
-					this.state = 1368;
+					this.state = 1377;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 137, this._ctx);
 				}
 				}
 				break;
-			case 122:
+			case 123:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1369;
+				this.state = 1378;
 				this.match(esql_parser.QUOTED_IDENTIFIER);
 				}
 				break;
-			case 115:
+			case 116:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1370;
+				this.state = 1379;
 				this.match(esql_parser.NAMED_OR_POSITIONAL_PARAM);
 				}
 				break;
@@ -7097,14 +7142,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlQueryContent(): PromqlQueryContentContext {
 		let localctx: PromqlQueryContentContext = new PromqlQueryContentContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 250, esql_parser.RULE_promqlQueryContent);
+		this.enterRule(localctx, 252, esql_parser.RULE_promqlQueryContent);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1373;
+			this.state = 1382;
 			_la = this._input.LA(1);
-			if(!(((((_la - 71)) & ~0x1F) === 0 && ((1 << (_la - 71)) & 1441) !== 0) || ((((_la - 115)) & ~0x1F) === 0 && ((1 << (_la - 115)) & 65729) !== 0) || ((((_la - 184)) & ~0x1F) === 0 && ((1 << (_la - 184)) & 7) !== 0))) {
+			if(!(((((_la - 72)) & ~0x1F) === 0 && ((1 << (_la - 72)) & 1441) !== 0) || ((((_la - 116)) & ~0x1F) === 0 && ((1 << (_la - 116)) & 65729) !== 0) || ((((_la - 185)) & ~0x1F) === 0 && ((1 << (_la - 185)) & 7) !== 0))) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7130,28 +7175,28 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlQueryPart(): PromqlQueryPartContext {
 		let localctx: PromqlQueryPartContext = new PromqlQueryPartContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 252, esql_parser.RULE_promqlQueryPart);
+		this.enterRule(localctx, 254, esql_parser.RULE_promqlQueryPart);
 		let _la: number;
 		try {
 			let _alt: number;
-			this.state = 1388;
+			this.state = 1397;
 			this._errHandler.sync(this);
 			switch (this._input.LA(1)) {
-			case 71:
-			case 76:
-			case 78:
+			case 72:
+			case 77:
 			case 79:
-			case 81:
-			case 115:
-			case 121:
+			case 80:
+			case 82:
+			case 116:
 			case 122:
-			case 131:
-			case 184:
+			case 123:
+			case 132:
 			case 185:
 			case 186:
+			case 187:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1376;
+				this.state = 1385;
 				this._errHandler.sync(this);
 				_alt = 1;
 				do {
@@ -7159,7 +7204,7 @@ export default class esql_parser extends parser_config {
 					case 1:
 						{
 						{
-						this.state = 1375;
+						this.state = 1384;
 						this.promqlQueryContent();
 						}
 						}
@@ -7167,32 +7212,32 @@ export default class esql_parser extends parser_config {
 					default:
 						throw new NoViableAltException(this);
 					}
-					this.state = 1378;
+					this.state = 1387;
 					this._errHandler.sync(this);
 					_alt = this._interp.adaptivePredict(this._input, 139, this._ctx);
 				} while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER);
 				}
 				break;
-			case 119:
+			case 120:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1380;
+				this.state = 1389;
 				this.match(esql_parser.LP);
-				this.state = 1384;
+				this.state = 1393;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
-				while (((((_la - 71)) & ~0x1F) === 0 && ((1 << (_la - 71)) & 1441) !== 0) || ((((_la - 115)) & ~0x1F) === 0 && ((1 << (_la - 115)) & 65745) !== 0) || ((((_la - 184)) & ~0x1F) === 0 && ((1 << (_la - 184)) & 7) !== 0)) {
+				while (((((_la - 72)) & ~0x1F) === 0 && ((1 << (_la - 72)) & 1441) !== 0) || ((((_la - 116)) & ~0x1F) === 0 && ((1 << (_la - 116)) & 65745) !== 0) || ((((_la - 185)) & ~0x1F) === 0 && ((1 << (_la - 185)) & 7) !== 0)) {
 					{
 					{
-					this.state = 1381;
+					this.state = 1390;
 					this.promqlQueryPart();
 					}
 					}
-					this.state = 1386;
+					this.state = 1395;
 					this._errHandler.sync(this);
 					_la = this._input.LA(1);
 				}
-				this.state = 1387;
+				this.state = 1396;
 				this.match(esql_parser.RP);
 				}
 				break;
@@ -7217,37 +7262,37 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlIndexPattern(): PromqlIndexPatternContext {
 		let localctx: PromqlIndexPatternContext = new PromqlIndexPatternContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 254, esql_parser.RULE_promqlIndexPattern);
+		this.enterRule(localctx, 256, esql_parser.RULE_promqlIndexPattern);
 		try {
-			this.state = 1399;
+			this.state = 1408;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 142, this._ctx) ) {
 			case 1:
 				this.enterOuterAlt(localctx, 1);
 				{
-				this.state = 1390;
+				this.state = 1399;
 				this.promqlClusterString();
-				this.state = 1391;
+				this.state = 1400;
 				this.match(esql_parser.COLON);
-				this.state = 1392;
+				this.state = 1401;
 				this.promqlUnquotedIndexString();
 				}
 				break;
 			case 2:
 				this.enterOuterAlt(localctx, 2);
 				{
-				this.state = 1394;
+				this.state = 1403;
 				this.promqlUnquotedIndexString();
-				this.state = 1395;
+				this.state = 1404;
 				this.match(esql_parser.CAST_OP);
-				this.state = 1396;
+				this.state = 1405;
 				this.promqlSelectorString();
 				}
 				break;
 			case 3:
 				this.enterOuterAlt(localctx, 3);
 				{
-				this.state = 1398;
+				this.state = 1407;
 				this.promqlIndexString();
 				}
 				break;
@@ -7270,14 +7315,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlClusterString(): PromqlClusterStringContext {
 		let localctx: PromqlClusterStringContext = new PromqlClusterStringContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 256, esql_parser.RULE_promqlClusterString);
+		this.enterRule(localctx, 258, esql_parser.RULE_promqlClusterString);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1401;
+			this.state = 1410;
 			_la = this._input.LA(1);
-			if(!(_la===121 || _la===131)) {
+			if(!(_la===122 || _la===132)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7303,14 +7348,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlSelectorString(): PromqlSelectorStringContext {
 		let localctx: PromqlSelectorStringContext = new PromqlSelectorStringContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 258, esql_parser.RULE_promqlSelectorString);
+		this.enterRule(localctx, 260, esql_parser.RULE_promqlSelectorString);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1403;
+			this.state = 1412;
 			_la = this._input.LA(1);
-			if(!(_la===121 || _la===131)) {
+			if(!(_la===122 || _la===132)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7336,14 +7381,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlUnquotedIndexString(): PromqlUnquotedIndexStringContext {
 		let localctx: PromqlUnquotedIndexStringContext = new PromqlUnquotedIndexStringContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 260, esql_parser.RULE_promqlUnquotedIndexString);
+		this.enterRule(localctx, 262, esql_parser.RULE_promqlUnquotedIndexString);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1405;
+			this.state = 1414;
 			_la = this._input.LA(1);
-			if(!(_la===121 || _la===131)) {
+			if(!(_la===122 || _la===132)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7369,14 +7414,14 @@ export default class esql_parser extends parser_config {
 	// @RuleVersion(0)
 	public promqlIndexString(): PromqlIndexStringContext {
 		let localctx: PromqlIndexStringContext = new PromqlIndexStringContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 262, esql_parser.RULE_promqlIndexString);
+		this.enterRule(localctx, 264, esql_parser.RULE_promqlIndexString);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
-			this.state = 1407;
+			this.state = 1416;
 			_la = this._input.LA(1);
-			if(!(_la===71 || _la===121 || _la===131)) {
+			if(!(_la===72 || _la===122 || _la===132)) {
 			this._errHandler.recoverInline(this);
 			}
 			else {
@@ -7412,11 +7457,11 @@ export default class esql_parser extends parser_config {
 			return this.subquerySourceCommand_sempred(localctx as SubquerySourceCommandContext, predIndex);
 		case 66:
 			return this.forkSubQueryCommand_sempred(localctx as ForkSubQueryCommandContext, predIndex);
-		case 97:
+		case 98:
 			return this.booleanExpression_sempred(localctx as BooleanExpressionContext, predIndex);
-		case 101:
-			return this.operatorExpression_sempred(localctx as OperatorExpressionContext, predIndex);
 		case 102:
+			return this.operatorExpression_sempred(localctx as OperatorExpressionContext, predIndex);
+		case 103:
 			return this.primaryExpression_sempred(localctx as PrimaryExpressionContext, predIndex);
 		}
 		return true;
@@ -7484,7 +7529,7 @@ export default class esql_parser extends parser_config {
 		return true;
 	}
 
-	public static readonly _serializedATN: number[] = [4,1,197,1410,2,0,7,0,
+	public static readonly _serializedATN: number[] = [4,1,198,1419,2,0,7,0,
 	2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,7,7,2,8,7,8,2,9,7,9,
 	2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,14,2,15,7,15,2,16,7,16,2,
 	17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,
@@ -7503,485 +7548,488 @@ export default class esql_parser extends parser_config {
 	7,109,2,110,7,110,2,111,7,111,2,112,7,112,2,113,7,113,2,114,7,114,2,115,
 	7,115,2,116,7,116,2,117,7,117,2,118,7,118,2,119,7,119,2,120,7,120,2,121,
 	7,121,2,122,7,122,2,123,7,123,2,124,7,124,2,125,7,125,2,126,7,126,2,127,
-	7,127,2,128,7,128,2,129,7,129,2,130,7,130,2,131,7,131,1,0,5,0,266,8,0,10,
-	0,12,0,269,9,0,1,0,5,0,272,8,0,10,0,12,0,275,9,0,1,0,1,0,1,0,1,1,1,1,1,
-	1,1,2,1,2,1,2,1,2,1,2,1,2,5,2,289,8,2,10,2,12,2,292,9,2,1,3,1,3,1,3,1,3,
-	1,3,1,3,1,3,1,3,1,3,1,3,3,3,304,8,3,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
+	7,127,2,128,7,128,2,129,7,129,2,130,7,130,2,131,7,131,2,132,7,132,1,0,5,
+	0,268,8,0,10,0,12,0,271,9,0,1,0,5,0,274,8,0,10,0,12,0,277,9,0,1,0,1,0,1,
+	0,1,1,1,1,1,1,1,2,1,2,1,2,1,2,1,2,1,2,5,2,291,8,2,10,2,12,2,294,9,2,1,3,
+	1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,3,3,306,8,3,1,4,1,4,1,4,1,4,1,4,1,4,
 	1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
-	1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,3,4,343,8,4,1,5,1,5,1,5,1,6,1,6,
-	1,7,1,7,1,7,1,8,1,8,1,8,5,8,356,8,8,10,8,12,8,359,9,8,1,9,1,9,1,9,3,9,364,
-	8,9,1,9,1,9,1,10,1,10,1,10,1,11,1,11,1,11,1,12,1,12,1,12,1,12,1,13,1,13,
-	1,13,1,13,5,13,382,8,13,10,13,12,13,385,9,13,1,13,1,13,3,13,389,8,13,1,
-	13,1,13,1,14,1,14,1,14,5,14,396,8,14,10,14,12,14,399,9,14,1,14,3,14,402,
-	8,14,1,15,1,15,3,15,406,8,15,1,16,1,16,1,16,1,16,5,16,412,8,16,10,16,12,
-	16,415,9,16,1,16,1,16,1,17,1,17,1,17,1,17,1,17,3,17,424,8,17,1,18,1,18,
-	1,18,3,18,429,8,18,1,18,1,18,1,18,3,18,434,8,18,1,18,3,18,437,8,18,1,19,
-	1,19,1,20,1,20,1,21,1,21,1,22,1,22,1,23,1,23,1,23,1,23,5,23,451,8,23,10,
-	23,12,23,454,9,23,1,24,1,24,1,24,1,25,1,25,3,25,461,8,25,1,25,1,25,3,25,
-	465,8,25,1,26,1,26,1,26,5,26,470,8,26,10,26,12,26,473,9,26,1,27,1,27,1,
-	27,3,27,478,8,27,1,28,1,28,3,28,482,8,28,1,28,1,28,1,28,1,28,1,28,1,28,
-	1,28,3,28,491,8,28,1,29,1,29,1,29,5,29,496,8,29,10,29,12,29,499,9,29,1,
-	30,1,30,3,30,503,8,30,1,30,1,30,1,30,1,30,1,30,1,30,1,30,3,30,512,8,30,
-	1,31,1,31,1,31,5,31,517,8,31,10,31,12,31,520,9,31,1,32,1,32,1,32,5,32,525,
-	8,32,10,32,12,32,528,9,32,1,33,1,33,1,34,1,34,1,34,1,34,3,34,536,8,34,1,
-	35,3,35,539,8,35,1,35,1,35,1,35,5,35,544,8,35,10,35,12,35,547,9,35,1,35,
-	3,35,550,8,35,1,36,1,36,3,36,554,8,36,1,37,1,37,3,37,558,8,37,1,38,1,38,
-	1,38,3,38,563,8,38,1,39,1,39,3,39,567,8,39,1,40,1,40,1,40,3,40,572,8,40,
-	1,41,1,41,1,41,1,41,5,41,578,8,41,10,41,12,41,581,9,41,1,42,1,42,1,42,1,
-	42,5,42,587,8,42,10,42,12,42,590,9,42,1,43,1,43,3,43,594,8,43,1,43,1,43,
-	3,43,598,8,43,1,44,1,44,1,44,1,45,1,45,1,45,1,46,1,46,1,46,1,46,5,46,610,
-	8,46,10,46,12,46,613,9,46,1,47,1,47,1,47,1,47,1,47,1,47,1,47,1,47,3,47,
-	623,8,47,1,48,1,48,1,48,1,48,3,48,629,8,48,1,49,1,49,1,49,5,49,634,8,49,
-	10,49,12,49,637,9,49,1,50,1,50,1,50,1,50,1,51,1,51,3,51,645,8,51,1,52,1,
-	52,1,52,1,52,1,52,5,52,652,8,52,10,52,12,52,655,9,52,1,53,1,53,1,53,1,54,
-	1,54,1,54,1,55,1,55,1,55,1,56,1,56,1,56,1,56,1,57,1,57,1,57,1,58,1,58,1,
-	58,1,58,3,58,677,8,58,1,58,1,58,1,58,1,58,5,58,683,8,58,10,58,12,58,686,
-	9,58,3,58,688,8,58,1,59,1,59,1,60,1,60,1,60,3,60,695,8,60,1,60,1,60,1,61,
-	1,61,1,61,1,62,1,62,1,62,1,62,3,62,706,8,62,1,62,1,62,1,62,1,62,1,62,3,
-	62,713,8,62,1,62,1,62,1,62,1,62,5,62,719,8,62,10,62,12,62,722,9,62,3,62,
-	724,8,62,1,63,1,63,1,63,1,64,4,64,730,8,64,11,64,12,64,731,1,65,1,65,1,
-	65,1,65,1,66,1,66,1,66,1,66,1,66,1,66,5,66,744,8,66,10,66,12,66,747,9,66,
-	1,67,1,67,1,68,1,68,1,68,1,68,3,68,755,8,68,1,68,1,68,1,68,1,68,1,68,1,
-	69,1,69,1,69,1,69,3,69,766,8,69,1,69,1,69,1,69,1,70,1,70,1,70,1,70,1,70,
-	3,70,776,8,70,1,70,1,70,1,70,1,70,3,70,782,8,70,3,70,784,8,70,1,71,1,71,
-	3,71,788,8,71,1,71,5,71,791,8,71,10,71,12,71,794,9,71,1,72,1,72,1,72,1,
-	72,1,72,1,72,1,72,1,72,1,72,1,72,1,72,3,72,807,8,72,1,73,1,73,1,73,5,73,
-	812,8,73,10,73,12,73,815,9,73,1,74,1,74,1,75,1,75,1,76,1,76,1,77,1,77,1,
-	78,1,78,1,78,1,78,1,78,1,79,1,79,1,80,1,80,1,80,1,80,1,81,1,81,1,81,1,81,
-	1,81,3,81,841,8,81,1,81,3,81,844,8,81,1,81,1,81,3,81,848,8,81,1,81,1,81,
-	1,82,1,82,1,82,5,82,855,8,82,10,82,12,82,858,9,82,1,83,1,83,1,83,1,83,1,
-	83,1,84,1,84,1,84,1,84,1,84,1,84,1,84,3,84,872,8,84,1,85,1,85,1,85,1,85,
-	1,85,1,86,1,86,1,86,1,86,1,86,1,87,1,87,1,87,1,87,1,87,1,87,1,88,1,88,1,
-	88,1,88,1,88,1,88,1,89,1,89,1,89,1,89,1,90,1,90,1,90,1,90,3,90,904,8,90,
-	1,91,1,91,1,91,1,91,1,92,1,92,1,92,1,92,1,93,1,93,3,93,916,8,93,1,93,1,
-	93,1,93,1,93,1,93,1,93,1,94,1,94,3,94,926,8,94,1,95,1,95,3,95,930,8,95,
-	1,95,3,95,933,8,95,1,95,1,95,1,96,1,96,1,96,1,96,1,96,1,96,1,96,1,96,1,
-	96,1,96,1,96,3,96,948,8,96,1,96,3,96,951,8,96,1,97,1,97,1,97,1,97,1,97,
-	1,97,1,97,3,97,960,8,97,1,97,1,97,1,97,1,97,1,97,5,97,967,8,97,10,97,12,
-	97,970,9,97,1,97,1,97,1,97,1,97,1,97,1,97,4,97,978,8,97,11,97,12,97,979,
-	1,97,1,97,3,97,984,8,97,1,97,1,97,1,97,1,97,1,97,3,97,991,8,97,1,97,1,97,
-	1,97,1,97,1,97,1,97,3,97,999,8,97,1,97,1,97,1,97,3,97,1004,8,97,1,97,1,
-	97,1,97,1,97,1,97,1,97,5,97,1012,8,97,10,97,12,97,1015,9,97,1,98,1,98,3,
-	98,1019,8,98,1,98,1,98,1,98,1,98,1,98,3,98,1026,8,98,1,98,1,98,1,98,1,98,
-	1,98,3,98,1033,8,98,1,98,1,98,1,98,1,98,1,98,5,98,1040,8,98,10,98,12,98,
-	1043,9,98,1,98,1,98,1,98,1,98,3,98,1049,8,98,1,98,1,98,1,98,1,98,1,98,5,
-	98,1056,8,98,10,98,12,98,1059,9,98,1,98,1,98,3,98,1063,8,98,1,99,1,99,1,
-	99,1,99,1,100,1,100,1,100,1,100,1,100,3,100,1074,8,100,1,101,1,101,1,101,
-	1,101,3,101,1080,8,101,1,101,1,101,1,101,1,101,1,101,1,101,5,101,1088,8,
-	101,10,101,12,101,1091,9,101,1,102,1,102,1,102,1,102,1,102,1,102,1,102,
-	1,102,3,102,1101,8,102,1,102,1,102,1,102,5,102,1106,8,102,10,102,12,102,
-	1109,9,102,1,103,1,103,1,103,1,103,1,103,3,103,1116,8,103,1,103,1,103,1,
-	103,3,103,1121,8,103,5,103,1123,8,103,10,103,12,103,1126,9,103,1,103,1,
-	103,3,103,1130,8,103,3,103,1132,8,103,1,103,1,103,1,104,1,104,1,104,3,104,
-	1139,8,104,1,105,1,105,1,105,1,105,5,105,1145,8,105,10,105,12,105,1148,
-	9,105,3,105,1150,8,105,1,105,1,105,1,105,1,105,1,105,1,105,1,105,3,105,
-	1159,8,105,1,106,1,106,1,106,1,106,5,106,1165,8,106,10,106,12,106,1168,
-	9,106,3,106,1170,8,106,1,106,1,106,1,107,1,107,1,107,1,107,1,108,1,108,
-	3,108,1180,8,108,1,109,1,109,1,109,1,109,1,109,1,109,1,109,1,109,1,109,
-	1,109,1,109,1,109,1,109,5,109,1195,8,109,10,109,12,109,1198,9,109,1,109,
-	1,109,1,109,1,109,1,109,1,109,5,109,1206,8,109,10,109,12,109,1209,9,109,
-	1,109,1,109,1,109,1,109,1,109,1,109,5,109,1217,8,109,10,109,12,109,1220,
-	9,109,1,109,1,109,3,109,1224,8,109,1,110,1,110,1,111,1,111,3,111,1230,8,
-	111,1,112,3,112,1233,8,112,1,112,1,112,1,113,3,113,1238,8,113,1,113,1,113,
-	1,114,1,114,1,115,1,115,1,116,1,116,1,116,1,116,1,116,1,116,1,116,3,116,
-	1253,8,116,1,116,1,116,1,116,1,116,1,116,1,116,1,116,1,116,1,116,1,116,
-	1,116,1,116,1,116,3,116,1268,8,116,1,117,1,117,3,117,1272,8,117,1,118,1,
-	118,3,118,1276,8,118,1,118,1,118,1,118,3,118,1281,8,118,1,119,1,119,1,119,
-	1,119,5,119,1287,8,119,10,119,12,119,1290,9,119,1,120,1,120,5,120,1294,
-	8,120,10,120,12,120,1297,9,120,1,120,1,120,1,120,3,120,1302,8,120,1,120,
-	1,120,1,120,1,120,1,120,5,120,1309,8,120,10,120,12,120,1312,9,120,1,120,
-	1,120,1,120,3,120,1317,8,120,1,120,1,120,1,120,5,120,1322,8,120,10,120,
-	12,120,1325,9,120,1,120,1,120,1,120,3,120,1330,8,120,1,120,1,120,4,120,
-	1334,8,120,11,120,12,120,1335,1,120,1,120,1,120,1,120,5,120,1342,8,120,
-	10,120,12,120,1345,9,120,1,120,4,120,1348,8,120,11,120,12,120,1349,3,120,
-	1352,8,120,1,121,1,121,1,122,1,122,1,122,1,122,1,123,1,123,1,124,1,124,
-	1,124,5,124,1365,8,124,10,124,12,124,1368,9,124,1,124,1,124,3,124,1372,
-	8,124,1,125,1,125,1,126,4,126,1377,8,126,11,126,12,126,1378,1,126,1,126,
-	5,126,1383,8,126,10,126,12,126,1386,9,126,1,126,3,126,1389,8,126,1,127,
-	1,127,1,127,1,127,1,127,1,127,1,127,1,127,1,127,3,127,1400,8,127,1,128,
-	1,128,1,129,1,129,1,130,1,130,1,131,1,131,1,131,0,5,4,132,194,202,204,132,
-	0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,
-	52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,
-	100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,
-	136,138,140,142,144,146,148,150,152,154,156,158,160,162,164,166,168,170,
-	172,174,176,178,180,182,184,186,188,190,192,194,196,198,200,202,204,206,
-	208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,
-	244,246,248,250,252,254,256,258,260,262,0,14,2,0,71,71,131,131,1,0,121,
-	122,2,0,75,75,82,82,2,0,85,85,88,88,2,0,60,60,71,71,1,0,106,107,1,0,108,
-	110,2,0,84,84,97,97,2,0,99,99,101,105,2,0,40,40,44,44,3,0,71,71,115,115,
-	121,122,8,0,71,71,76,76,78,79,81,81,115,115,121,122,131,131,184,186,2,0,
-	121,121,131,131,3,0,71,71,121,121,131,131,1499,0,267,1,0,0,0,2,279,1,0,
-	0,0,4,282,1,0,0,0,6,303,1,0,0,0,8,342,1,0,0,0,10,344,1,0,0,0,12,347,1,0,
-	0,0,14,349,1,0,0,0,16,352,1,0,0,0,18,363,1,0,0,0,20,367,1,0,0,0,22,370,
-	1,0,0,0,24,373,1,0,0,0,26,377,1,0,0,0,28,392,1,0,0,0,30,405,1,0,0,0,32,
-	407,1,0,0,0,34,423,1,0,0,0,36,436,1,0,0,0,38,438,1,0,0,0,40,440,1,0,0,0,
-	42,442,1,0,0,0,44,444,1,0,0,0,46,446,1,0,0,0,48,455,1,0,0,0,50,458,1,0,
-	0,0,52,466,1,0,0,0,54,474,1,0,0,0,56,490,1,0,0,0,58,492,1,0,0,0,60,511,
-	1,0,0,0,62,513,1,0,0,0,64,521,1,0,0,0,66,529,1,0,0,0,68,535,1,0,0,0,70,
-	549,1,0,0,0,72,553,1,0,0,0,74,557,1,0,0,0,76,562,1,0,0,0,78,566,1,0,0,0,
-	80,568,1,0,0,0,82,573,1,0,0,0,84,582,1,0,0,0,86,591,1,0,0,0,88,599,1,0,
-	0,0,90,602,1,0,0,0,92,605,1,0,0,0,94,622,1,0,0,0,96,624,1,0,0,0,98,630,
-	1,0,0,0,100,638,1,0,0,0,102,644,1,0,0,0,104,646,1,0,0,0,106,656,1,0,0,0,
-	108,659,1,0,0,0,110,662,1,0,0,0,112,665,1,0,0,0,114,669,1,0,0,0,116,672,
-	1,0,0,0,118,689,1,0,0,0,120,694,1,0,0,0,122,698,1,0,0,0,124,701,1,0,0,0,
-	126,725,1,0,0,0,128,729,1,0,0,0,130,733,1,0,0,0,132,737,1,0,0,0,134,748,
-	1,0,0,0,136,750,1,0,0,0,138,761,1,0,0,0,140,783,1,0,0,0,142,785,1,0,0,0,
-	144,806,1,0,0,0,146,808,1,0,0,0,148,816,1,0,0,0,150,818,1,0,0,0,152,820,
-	1,0,0,0,154,822,1,0,0,0,156,824,1,0,0,0,158,829,1,0,0,0,160,831,1,0,0,0,
-	162,835,1,0,0,0,164,851,1,0,0,0,166,859,1,0,0,0,168,871,1,0,0,0,170,873,
-	1,0,0,0,172,878,1,0,0,0,174,883,1,0,0,0,176,889,1,0,0,0,178,895,1,0,0,0,
-	180,899,1,0,0,0,182,905,1,0,0,0,184,909,1,0,0,0,186,913,1,0,0,0,188,925,
-	1,0,0,0,190,927,1,0,0,0,192,950,1,0,0,0,194,1003,1,0,0,0,196,1062,1,0,0,
-	0,198,1064,1,0,0,0,200,1073,1,0,0,0,202,1079,1,0,0,0,204,1100,1,0,0,0,206,
-	1110,1,0,0,0,208,1138,1,0,0,0,210,1158,1,0,0,0,212,1160,1,0,0,0,214,1173,
-	1,0,0,0,216,1179,1,0,0,0,218,1223,1,0,0,0,220,1225,1,0,0,0,222,1229,1,0,
-	0,0,224,1232,1,0,0,0,226,1237,1,0,0,0,228,1241,1,0,0,0,230,1243,1,0,0,0,
-	232,1267,1,0,0,0,234,1271,1,0,0,0,236,1280,1,0,0,0,238,1282,1,0,0,0,240,
-	1351,1,0,0,0,242,1353,1,0,0,0,244,1355,1,0,0,0,246,1359,1,0,0,0,248,1371,
-	1,0,0,0,250,1373,1,0,0,0,252,1388,1,0,0,0,254,1399,1,0,0,0,256,1401,1,0,
-	0,0,258,1403,1,0,0,0,260,1405,1,0,0,0,262,1407,1,0,0,0,264,266,3,178,89,
-	0,265,264,1,0,0,0,266,269,1,0,0,0,267,265,1,0,0,0,267,268,1,0,0,0,268,273,
-	1,0,0,0,269,267,1,0,0,0,270,272,3,182,91,0,271,270,1,0,0,0,272,275,1,0,
-	0,0,273,271,1,0,0,0,273,274,1,0,0,0,274,276,1,0,0,0,275,273,1,0,0,0,276,
-	277,3,2,1,0,277,278,5,0,0,1,278,1,1,0,0,0,279,280,3,4,2,0,280,281,5,0,0,
-	1,281,3,1,0,0,0,282,283,6,2,-1,0,283,284,3,6,3,0,284,290,1,0,0,0,285,286,
-	10,1,0,0,286,287,5,70,0,0,287,289,3,8,4,0,288,285,1,0,0,0,289,292,1,0,0,
-	0,290,288,1,0,0,0,290,291,1,0,0,0,291,5,1,0,0,0,292,290,1,0,0,0,293,304,
-	3,20,10,0,294,304,3,14,7,0,295,304,3,114,57,0,296,304,3,22,11,0,297,304,
-	3,240,120,0,298,304,3,110,55,0,299,300,4,3,1,0,300,304,3,24,12,0,301,302,
-	4,3,2,0,302,304,3,26,13,0,303,293,1,0,0,0,303,294,1,0,0,0,303,295,1,0,0,
-	0,303,296,1,0,0,0,303,297,1,0,0,0,303,298,1,0,0,0,303,299,1,0,0,0,303,301,
-	1,0,0,0,304,7,1,0,0,0,305,343,3,48,24,0,306,343,3,10,5,0,307,343,3,88,44,
-	0,308,343,3,80,40,0,309,343,3,50,25,0,310,343,3,84,42,0,311,343,3,90,45,
-	0,312,343,3,92,46,0,313,343,3,96,48,0,314,343,3,104,52,0,315,343,3,116,
-	58,0,316,343,3,106,53,0,317,343,3,232,116,0,318,343,3,124,62,0,319,343,
-	3,138,69,0,320,343,3,122,61,0,321,343,3,126,63,0,322,343,3,136,68,0,323,
-	343,3,140,70,0,324,343,3,142,71,0,325,343,3,170,85,0,326,343,3,148,74,0,
-	327,343,3,172,86,0,328,343,3,150,75,0,329,343,3,174,87,0,330,343,3,152,
-	76,0,331,343,3,176,88,0,332,343,3,186,93,0,333,343,3,162,81,0,334,343,3,
-	190,95,0,335,343,3,154,77,0,336,343,3,166,83,0,337,343,3,156,78,0,338,343,
-	3,158,79,0,339,343,3,160,80,0,340,341,4,4,3,0,341,343,3,108,54,0,342,305,
-	1,0,0,0,342,306,1,0,0,0,342,307,1,0,0,0,342,308,1,0,0,0,342,309,1,0,0,0,
-	342,310,1,0,0,0,342,311,1,0,0,0,342,312,1,0,0,0,342,313,1,0,0,0,342,314,
-	1,0,0,0,342,315,1,0,0,0,342,316,1,0,0,0,342,317,1,0,0,0,342,318,1,0,0,0,
-	342,319,1,0,0,0,342,320,1,0,0,0,342,321,1,0,0,0,342,322,1,0,0,0,342,323,
-	1,0,0,0,342,324,1,0,0,0,342,325,1,0,0,0,342,326,1,0,0,0,342,327,1,0,0,0,
-	342,328,1,0,0,0,342,329,1,0,0,0,342,330,1,0,0,0,342,331,1,0,0,0,342,332,
-	1,0,0,0,342,333,1,0,0,0,342,334,1,0,0,0,342,335,1,0,0,0,342,336,1,0,0,0,
-	342,337,1,0,0,0,342,338,1,0,0,0,342,339,1,0,0,0,342,340,1,0,0,0,343,9,1,
-	0,0,0,344,345,5,19,0,0,345,346,3,194,97,0,346,11,1,0,0,0,347,348,3,66,33,
-	0,348,13,1,0,0,0,349,350,5,15,0,0,350,351,3,16,8,0,351,15,1,0,0,0,352,357,
-	3,18,9,0,353,354,5,81,0,0,354,356,3,18,9,0,355,353,1,0,0,0,356,359,1,0,
-	0,0,357,355,1,0,0,0,357,358,1,0,0,0,358,17,1,0,0,0,359,357,1,0,0,0,360,
-	361,3,56,28,0,361,362,5,76,0,0,362,364,1,0,0,0,363,360,1,0,0,0,363,364,
-	1,0,0,0,364,365,1,0,0,0,365,366,3,194,97,0,366,19,1,0,0,0,367,368,5,29,
-	0,0,368,369,3,28,14,0,369,21,1,0,0,0,370,371,5,30,0,0,371,372,3,28,14,0,
-	372,23,1,0,0,0,373,374,5,31,0,0,374,375,3,78,39,0,375,376,3,102,51,0,376,
-	25,1,0,0,0,377,378,5,32,0,0,378,383,3,36,18,0,379,380,5,81,0,0,380,382,
-	3,36,18,0,381,379,1,0,0,0,382,385,1,0,0,0,383,381,1,0,0,0,383,384,1,0,0,
-	0,384,386,1,0,0,0,385,383,1,0,0,0,386,388,3,78,39,0,387,389,3,46,23,0,388,
-	387,1,0,0,0,388,389,1,0,0,0,389,390,1,0,0,0,390,391,3,102,51,0,391,27,1,
-	0,0,0,392,397,3,30,15,0,393,394,5,81,0,0,394,396,3,30,15,0,395,393,1,0,
-	0,0,396,399,1,0,0,0,397,395,1,0,0,0,397,398,1,0,0,0,398,401,1,0,0,0,399,
-	397,1,0,0,0,400,402,3,46,23,0,401,400,1,0,0,0,401,402,1,0,0,0,402,29,1,
-	0,0,0,403,406,3,36,18,0,404,406,3,32,16,0,405,403,1,0,0,0,405,404,1,0,0,
-	0,406,31,1,0,0,0,407,408,5,119,0,0,408,413,3,34,17,0,409,410,5,70,0,0,410,
-	412,3,8,4,0,411,409,1,0,0,0,412,415,1,0,0,0,413,411,1,0,0,0,413,414,1,0,
-	0,0,414,416,1,0,0,0,415,413,1,0,0,0,416,417,5,120,0,0,417,33,1,0,0,0,418,
-	424,3,20,10,0,419,424,3,14,7,0,420,424,3,22,11,0,421,422,4,17,4,0,422,424,
-	3,26,13,0,423,418,1,0,0,0,423,419,1,0,0,0,423,420,1,0,0,0,423,421,1,0,0,
-	0,424,35,1,0,0,0,425,426,3,38,19,0,426,427,5,79,0,0,427,429,1,0,0,0,428,
-	425,1,0,0,0,428,429,1,0,0,0,429,430,1,0,0,0,430,433,3,42,21,0,431,432,5,
-	78,0,0,432,434,3,40,20,0,433,431,1,0,0,0,433,434,1,0,0,0,434,437,1,0,0,
-	0,435,437,3,44,22,0,436,428,1,0,0,0,436,435,1,0,0,0,437,37,1,0,0,0,438,
-	439,5,131,0,0,439,39,1,0,0,0,440,441,5,131,0,0,441,41,1,0,0,0,442,443,5,
-	131,0,0,443,43,1,0,0,0,444,445,7,0,0,0,445,45,1,0,0,0,446,447,5,130,0,0,
-	447,452,5,131,0,0,448,449,5,81,0,0,449,451,5,131,0,0,450,448,1,0,0,0,451,
-	454,1,0,0,0,452,450,1,0,0,0,452,453,1,0,0,0,453,47,1,0,0,0,454,452,1,0,
-	0,0,455,456,5,11,0,0,456,457,3,16,8,0,457,49,1,0,0,0,458,460,5,18,0,0,459,
-	461,3,52,26,0,460,459,1,0,0,0,460,461,1,0,0,0,461,464,1,0,0,0,462,463,5,
-	77,0,0,463,465,3,16,8,0,464,462,1,0,0,0,464,465,1,0,0,0,465,51,1,0,0,0,
-	466,471,3,54,27,0,467,468,5,81,0,0,468,470,3,54,27,0,469,467,1,0,0,0,470,
-	473,1,0,0,0,471,469,1,0,0,0,471,472,1,0,0,0,472,53,1,0,0,0,473,471,1,0,
-	0,0,474,477,3,18,9,0,475,476,5,19,0,0,476,478,3,194,97,0,477,475,1,0,0,
-	0,477,478,1,0,0,0,478,55,1,0,0,0,479,481,5,117,0,0,480,482,5,121,0,0,481,
-	480,1,0,0,0,481,482,1,0,0,0,482,483,1,0,0,0,483,484,5,118,0,0,484,485,5,
-	83,0,0,485,486,5,117,0,0,486,487,3,58,29,0,487,488,5,118,0,0,488,491,1,
-	0,0,0,489,491,3,58,29,0,490,479,1,0,0,0,490,489,1,0,0,0,491,57,1,0,0,0,
-	492,497,3,76,38,0,493,494,5,83,0,0,494,496,3,76,38,0,495,493,1,0,0,0,496,
-	499,1,0,0,0,497,495,1,0,0,0,497,498,1,0,0,0,498,59,1,0,0,0,499,497,1,0,
-	0,0,500,502,5,117,0,0,501,503,5,177,0,0,502,501,1,0,0,0,502,503,1,0,0,0,
-	503,504,1,0,0,0,504,505,5,118,0,0,505,506,5,83,0,0,506,507,5,117,0,0,507,
-	508,3,62,31,0,508,509,5,118,0,0,509,512,1,0,0,0,510,512,3,62,31,0,511,500,
-	1,0,0,0,511,510,1,0,0,0,512,61,1,0,0,0,513,518,3,68,34,0,514,515,5,83,0,
-	0,515,517,3,68,34,0,516,514,1,0,0,0,517,520,1,0,0,0,518,516,1,0,0,0,518,
-	519,1,0,0,0,519,63,1,0,0,0,520,518,1,0,0,0,521,526,3,60,30,0,522,523,5,
-	81,0,0,523,525,3,60,30,0,524,522,1,0,0,0,525,528,1,0,0,0,526,524,1,0,0,
-	0,526,527,1,0,0,0,527,65,1,0,0,0,528,526,1,0,0,0,529,530,7,1,0,0,530,67,
-	1,0,0,0,531,536,5,177,0,0,532,536,3,70,35,0,533,536,3,72,36,0,534,536,3,
-	74,37,0,535,531,1,0,0,0,535,532,1,0,0,0,535,533,1,0,0,0,535,534,1,0,0,0,
-	536,69,1,0,0,0,537,539,3,66,33,0,538,537,1,0,0,0,538,539,1,0,0,0,539,540,
-	1,0,0,0,540,545,5,108,0,0,541,544,3,66,33,0,542,544,5,108,0,0,543,541,1,
-	0,0,0,543,542,1,0,0,0,544,547,1,0,0,0,545,543,1,0,0,0,545,546,1,0,0,0,546,
-	550,1,0,0,0,547,545,1,0,0,0,548,550,3,66,33,0,549,538,1,0,0,0,549,548,1,
-	0,0,0,550,71,1,0,0,0,551,554,5,95,0,0,552,554,5,115,0,0,553,551,1,0,0,0,
-	553,552,1,0,0,0,554,73,1,0,0,0,555,558,5,114,0,0,556,558,5,116,0,0,557,
-	555,1,0,0,0,557,556,1,0,0,0,558,75,1,0,0,0,559,563,3,66,33,0,560,563,3,
-	72,36,0,561,563,3,74,37,0,562,559,1,0,0,0,562,560,1,0,0,0,562,561,1,0,0,
-	0,563,77,1,0,0,0,564,567,3,228,114,0,565,567,3,72,36,0,566,564,1,0,0,0,
-	566,565,1,0,0,0,567,79,1,0,0,0,568,569,5,13,0,0,569,571,3,218,109,0,570,
-	572,3,82,41,0,571,570,1,0,0,0,571,572,1,0,0,0,572,81,1,0,0,0,573,574,5,
-	77,0,0,574,579,3,194,97,0,575,576,5,81,0,0,576,578,3,194,97,0,577,575,1,
-	0,0,0,578,581,1,0,0,0,579,577,1,0,0,0,579,580,1,0,0,0,580,83,1,0,0,0,581,
-	579,1,0,0,0,582,583,5,17,0,0,583,588,3,86,43,0,584,585,5,81,0,0,585,587,
-	3,86,43,0,586,584,1,0,0,0,587,590,1,0,0,0,588,586,1,0,0,0,588,589,1,0,0,
-	0,589,85,1,0,0,0,590,588,1,0,0,0,591,593,3,194,97,0,592,594,7,2,0,0,593,
-	592,1,0,0,0,593,594,1,0,0,0,594,597,1,0,0,0,595,596,5,92,0,0,596,598,7,
-	3,0,0,597,595,1,0,0,0,597,598,1,0,0,0,598,87,1,0,0,0,599,600,5,51,0,0,600,
-	601,3,64,32,0,601,89,1,0,0,0,602,603,5,50,0,0,603,604,3,64,32,0,604,91,
-	1,0,0,0,605,606,5,53,0,0,606,611,3,94,47,0,607,608,5,81,0,0,608,610,3,94,
-	47,0,609,607,1,0,0,0,610,613,1,0,0,0,611,609,1,0,0,0,611,612,1,0,0,0,612,
-	93,1,0,0,0,613,611,1,0,0,0,614,615,3,60,30,0,615,616,5,187,0,0,616,617,
-	3,60,30,0,617,623,1,0,0,0,618,619,3,60,30,0,619,620,5,76,0,0,620,621,3,
-	60,30,0,621,623,1,0,0,0,622,614,1,0,0,0,622,618,1,0,0,0,623,95,1,0,0,0,
-	624,625,5,10,0,0,625,626,3,204,102,0,626,628,3,228,114,0,627,629,3,98,49,
-	0,628,627,1,0,0,0,628,629,1,0,0,0,629,97,1,0,0,0,630,635,3,100,50,0,631,
-	632,5,81,0,0,632,634,3,100,50,0,633,631,1,0,0,0,634,637,1,0,0,0,635,633,
-	1,0,0,0,635,636,1,0,0,0,636,99,1,0,0,0,637,635,1,0,0,0,638,639,3,66,33,
-	0,639,640,5,76,0,0,640,641,3,218,109,0,641,101,1,0,0,0,642,643,5,98,0,0,
-	643,645,3,212,106,0,644,642,1,0,0,0,644,645,1,0,0,0,645,103,1,0,0,0,646,
-	647,5,12,0,0,647,648,3,204,102,0,648,653,3,228,114,0,649,650,5,81,0,0,650,
-	652,3,228,114,0,651,649,1,0,0,0,652,655,1,0,0,0,653,651,1,0,0,0,653,654,
-	1,0,0,0,654,105,1,0,0,0,655,653,1,0,0,0,656,657,5,48,0,0,657,658,3,56,28,
-	0,658,107,1,0,0,0,659,660,5,49,0,0,660,661,3,56,28,0,661,109,1,0,0,0,662,
-	663,5,8,0,0,663,664,3,112,56,0,664,111,1,0,0,0,665,666,5,119,0,0,666,667,
-	3,4,2,0,667,668,5,120,0,0,668,113,1,0,0,0,669,670,5,55,0,0,670,671,5,194,
-	0,0,671,115,1,0,0,0,672,673,5,7,0,0,673,676,3,118,59,0,674,675,5,93,0,0,
-	675,677,3,60,30,0,676,674,1,0,0,0,676,677,1,0,0,0,677,687,1,0,0,0,678,679,
-	5,98,0,0,679,684,3,120,60,0,680,681,5,81,0,0,681,683,3,120,60,0,682,680,
-	1,0,0,0,683,686,1,0,0,0,684,682,1,0,0,0,684,685,1,0,0,0,685,688,1,0,0,0,
-	686,684,1,0,0,0,687,678,1,0,0,0,687,688,1,0,0,0,688,117,1,0,0,0,689,690,
-	7,4,0,0,690,119,1,0,0,0,691,692,3,60,30,0,692,693,5,76,0,0,693,695,1,0,
-	0,0,694,691,1,0,0,0,694,695,1,0,0,0,695,696,1,0,0,0,696,697,3,60,30,0,697,
-	121,1,0,0,0,698,699,5,16,0,0,699,700,3,218,109,0,700,123,1,0,0,0,701,702,
-	5,4,0,0,702,705,3,56,28,0,703,704,5,93,0,0,704,706,3,56,28,0,705,703,1,
-	0,0,0,705,706,1,0,0,0,706,712,1,0,0,0,707,708,5,187,0,0,708,709,3,56,28,
-	0,709,710,5,81,0,0,710,711,3,56,28,0,711,713,1,0,0,0,712,707,1,0,0,0,712,
-	713,1,0,0,0,713,723,1,0,0,0,714,715,5,77,0,0,715,720,3,194,97,0,716,717,
-	5,81,0,0,717,719,3,194,97,0,718,716,1,0,0,0,719,722,1,0,0,0,720,718,1,0,
-	0,0,720,721,1,0,0,0,721,724,1,0,0,0,722,720,1,0,0,0,723,714,1,0,0,0,723,
-	724,1,0,0,0,724,125,1,0,0,0,725,726,5,33,0,0,726,727,3,128,64,0,727,127,
-	1,0,0,0,728,730,3,130,65,0,729,728,1,0,0,0,730,731,1,0,0,0,731,729,1,0,
-	0,0,731,732,1,0,0,0,732,129,1,0,0,0,733,734,5,119,0,0,734,735,3,132,66,
-	0,735,736,5,120,0,0,736,131,1,0,0,0,737,738,6,66,-1,0,738,739,3,134,67,
-	0,739,745,1,0,0,0,740,741,10,1,0,0,741,742,5,70,0,0,742,744,3,134,67,0,
-	743,740,1,0,0,0,744,747,1,0,0,0,745,743,1,0,0,0,745,746,1,0,0,0,746,133,
-	1,0,0,0,747,745,1,0,0,0,748,749,3,8,4,0,749,135,1,0,0,0,750,754,5,14,0,
-	0,751,752,3,56,28,0,752,753,5,76,0,0,753,755,1,0,0,0,754,751,1,0,0,0,754,
-	755,1,0,0,0,755,756,1,0,0,0,756,757,3,218,109,0,757,758,5,93,0,0,758,759,
-	3,16,8,0,759,760,3,102,51,0,760,137,1,0,0,0,761,765,5,9,0,0,762,763,3,56,
-	28,0,763,764,5,76,0,0,764,766,1,0,0,0,765,762,1,0,0,0,765,766,1,0,0,0,766,
-	767,1,0,0,0,767,768,3,204,102,0,768,769,3,102,51,0,769,139,1,0,0,0,770,
-	771,5,37,0,0,771,772,5,147,0,0,772,775,3,52,26,0,773,774,5,77,0,0,774,776,
-	3,16,8,0,775,773,1,0,0,0,775,776,1,0,0,0,776,784,1,0,0,0,777,778,5,38,0,
-	0,778,781,3,52,26,0,779,780,5,77,0,0,780,782,3,16,8,0,781,779,1,0,0,0,781,
-	782,1,0,0,0,782,784,1,0,0,0,783,770,1,0,0,0,783,777,1,0,0,0,784,141,1,0,
-	0,0,785,787,5,35,0,0,786,788,3,66,33,0,787,786,1,0,0,0,787,788,1,0,0,0,
-	788,792,1,0,0,0,789,791,3,144,72,0,790,789,1,0,0,0,791,794,1,0,0,0,792,
-	790,1,0,0,0,792,793,1,0,0,0,793,143,1,0,0,0,794,792,1,0,0,0,795,796,5,142,
-	0,0,796,797,5,77,0,0,797,807,3,56,28,0,798,799,5,143,0,0,799,800,5,77,0,
-	0,800,807,3,146,73,0,801,802,5,141,0,0,802,803,5,77,0,0,803,807,3,56,28,
-	0,804,805,5,98,0,0,805,807,3,212,106,0,806,795,1,0,0,0,806,798,1,0,0,0,
-	806,801,1,0,0,0,806,804,1,0,0,0,807,145,1,0,0,0,808,813,3,56,28,0,809,810,
-	5,81,0,0,810,812,3,56,28,0,811,809,1,0,0,0,812,815,1,0,0,0,813,811,1,0,
-	0,0,813,814,1,0,0,0,814,147,1,0,0,0,815,813,1,0,0,0,816,817,5,21,0,0,817,
-	149,1,0,0,0,818,819,5,23,0,0,819,151,1,0,0,0,820,821,5,25,0,0,821,153,1,
-	0,0,0,822,823,5,27,0,0,823,155,1,0,0,0,824,825,5,46,0,0,825,826,3,36,18,
-	0,826,827,5,93,0,0,827,828,3,64,32,0,828,157,1,0,0,0,829,830,5,5,0,0,830,
-	159,1,0,0,0,831,832,5,39,0,0,832,833,3,36,18,0,833,834,3,102,51,0,834,161,
-	1,0,0,0,835,840,5,36,0,0,836,837,3,66,33,0,837,838,5,76,0,0,838,839,3,228,
-	114,0,839,841,1,0,0,0,840,836,1,0,0,0,840,841,1,0,0,0,841,843,1,0,0,0,842,
-	844,3,194,97,0,843,842,1,0,0,0,843,844,1,0,0,0,844,847,1,0,0,0,845,846,
-	5,93,0,0,846,848,3,64,32,0,847,845,1,0,0,0,847,848,1,0,0,0,848,849,1,0,
-	0,0,849,850,3,102,51,0,850,163,1,0,0,0,851,856,3,56,28,0,852,853,5,81,0,
-	0,853,855,3,56,28,0,854,852,1,0,0,0,855,858,1,0,0,0,856,854,1,0,0,0,856,
-	857,1,0,0,0,857,165,1,0,0,0,858,856,1,0,0,0,859,860,5,28,0,0,860,861,3,
-	168,84,0,861,862,5,93,0,0,862,863,3,64,32,0,863,167,1,0,0,0,864,872,5,91,
-	0,0,865,872,5,126,0,0,866,872,3,226,113,0,867,872,3,224,112,0,868,872,3,
-	220,110,0,869,872,3,228,114,0,870,872,3,72,36,0,871,864,1,0,0,0,871,865,
-	1,0,0,0,871,866,1,0,0,0,871,867,1,0,0,0,871,868,1,0,0,0,871,869,1,0,0,0,
-	871,870,1,0,0,0,872,169,1,0,0,0,873,874,5,20,0,0,874,875,3,56,28,0,875,
-	876,5,76,0,0,876,877,3,204,102,0,877,171,1,0,0,0,878,879,5,22,0,0,879,880,
-	3,56,28,0,880,881,5,76,0,0,881,882,3,204,102,0,882,173,1,0,0,0,883,884,
-	5,24,0,0,884,885,3,56,28,0,885,886,5,76,0,0,886,887,3,204,102,0,887,888,
-	3,102,51,0,888,175,1,0,0,0,889,890,5,26,0,0,890,891,3,56,28,0,891,892,5,
-	76,0,0,892,893,3,204,102,0,893,894,3,102,51,0,894,177,1,0,0,0,895,896,5,
-	54,0,0,896,897,3,180,90,0,897,898,5,80,0,0,898,179,1,0,0,0,899,900,3,66,
-	33,0,900,903,5,76,0,0,901,904,3,218,109,0,902,904,3,212,106,0,903,901,1,
-	0,0,0,903,902,1,0,0,0,904,181,1,0,0,0,905,906,5,34,0,0,906,907,3,184,92,
-	0,907,908,5,80,0,0,908,183,1,0,0,0,909,910,5,121,0,0,910,911,5,76,0,0,911,
-	912,3,32,16,0,912,185,1,0,0,0,913,915,5,47,0,0,914,916,3,188,94,0,915,914,
-	1,0,0,0,915,916,1,0,0,0,916,917,1,0,0,0,917,918,5,93,0,0,918,919,3,56,28,
-	0,919,920,5,170,0,0,920,921,3,226,113,0,921,922,3,102,51,0,922,187,1,0,
-	0,0,923,926,3,72,36,0,924,926,3,204,102,0,925,923,1,0,0,0,925,924,1,0,0,
-	0,926,189,1,0,0,0,927,929,5,6,0,0,928,930,3,192,96,0,929,928,1,0,0,0,929,
-	930,1,0,0,0,930,932,1,0,0,0,931,933,3,164,82,0,932,931,1,0,0,0,932,933,
-	1,0,0,0,933,934,1,0,0,0,934,935,3,102,51,0,935,191,1,0,0,0,936,937,3,56,
-	28,0,937,938,5,76,0,0,938,951,1,0,0,0,939,940,3,66,33,0,940,941,5,76,0,
-	0,941,942,3,228,114,0,942,943,5,93,0,0,943,951,1,0,0,0,944,945,3,56,28,
-	0,945,946,5,76,0,0,946,948,1,0,0,0,947,944,1,0,0,0,947,948,1,0,0,0,948,
-	949,1,0,0,0,949,951,3,228,114,0,950,936,1,0,0,0,950,939,1,0,0,0,950,947,
-	1,0,0,0,951,193,1,0,0,0,952,953,6,97,-1,0,953,954,5,90,0,0,954,1004,3,194,
-	97,10,955,1004,3,200,100,0,956,1004,3,196,98,0,957,959,3,200,100,0,958,
-	960,5,90,0,0,959,958,1,0,0,0,959,960,1,0,0,0,960,961,1,0,0,0,961,962,5,
-	86,0,0,962,963,5,119,0,0,963,968,3,200,100,0,964,965,5,81,0,0,965,967,3,
-	200,100,0,966,964,1,0,0,0,967,970,1,0,0,0,968,966,1,0,0,0,968,969,1,0,0,
-	0,969,971,1,0,0,0,970,968,1,0,0,0,971,972,5,120,0,0,972,1004,1,0,0,0,973,
-	974,5,119,0,0,974,977,3,200,100,0,975,976,5,81,0,0,976,978,3,200,100,0,
-	977,975,1,0,0,0,978,979,1,0,0,0,979,977,1,0,0,0,979,980,1,0,0,0,980,981,
-	1,0,0,0,981,983,5,120,0,0,982,984,5,90,0,0,983,982,1,0,0,0,983,984,1,0,
-	0,0,984,985,1,0,0,0,985,986,5,86,0,0,986,987,3,32,16,0,987,1004,1,0,0,0,
-	988,990,3,200,100,0,989,991,5,90,0,0,990,989,1,0,0,0,990,991,1,0,0,0,991,
-	992,1,0,0,0,992,993,5,86,0,0,993,994,3,32,16,0,994,1004,1,0,0,0,995,996,
-	3,200,100,0,996,998,5,87,0,0,997,999,5,90,0,0,998,997,1,0,0,0,998,999,1,
-	0,0,0,999,1000,1,0,0,0,1000,1001,5,91,0,0,1001,1004,1,0,0,0,1002,1004,3,
-	198,99,0,1003,952,1,0,0,0,1003,955,1,0,0,0,1003,956,1,0,0,0,1003,957,1,
-	0,0,0,1003,973,1,0,0,0,1003,988,1,0,0,0,1003,995,1,0,0,0,1003,1002,1,0,
-	0,0,1004,1013,1,0,0,0,1005,1006,10,7,0,0,1006,1007,5,74,0,0,1007,1012,3,
-	194,97,8,1008,1009,10,6,0,0,1009,1010,5,94,0,0,1010,1012,3,194,97,7,1011,
-	1005,1,0,0,0,1011,1008,1,0,0,0,1012,1015,1,0,0,0,1013,1011,1,0,0,0,1013,
-	1014,1,0,0,0,1014,195,1,0,0,0,1015,1013,1,0,0,0,1016,1018,3,200,100,0,1017,
-	1019,5,90,0,0,1018,1017,1,0,0,0,1018,1019,1,0,0,0,1019,1020,1,0,0,0,1020,
-	1021,5,89,0,0,1021,1022,3,204,102,0,1022,1063,1,0,0,0,1023,1025,3,200,100,
-	0,1024,1026,5,90,0,0,1025,1024,1,0,0,0,1025,1026,1,0,0,0,1026,1027,1,0,
-	0,0,1027,1028,5,96,0,0,1028,1029,3,204,102,0,1029,1063,1,0,0,0,1030,1032,
-	3,200,100,0,1031,1033,5,90,0,0,1032,1031,1,0,0,0,1032,1033,1,0,0,0,1033,
-	1034,1,0,0,0,1034,1035,5,89,0,0,1035,1036,5,119,0,0,1036,1041,3,78,39,0,
-	1037,1038,5,81,0,0,1038,1040,3,78,39,0,1039,1037,1,0,0,0,1040,1043,1,0,
-	0,0,1041,1039,1,0,0,0,1041,1042,1,0,0,0,1042,1044,1,0,0,0,1043,1041,1,0,
-	0,0,1044,1045,5,120,0,0,1045,1063,1,0,0,0,1046,1048,3,200,100,0,1047,1049,
-	5,90,0,0,1048,1047,1,0,0,0,1048,1049,1,0,0,0,1049,1050,1,0,0,0,1050,1051,
-	5,96,0,0,1051,1052,5,119,0,0,1052,1057,3,78,39,0,1053,1054,5,81,0,0,1054,
-	1056,3,78,39,0,1055,1053,1,0,0,0,1056,1059,1,0,0,0,1057,1055,1,0,0,0,1057,
-	1058,1,0,0,0,1058,1060,1,0,0,0,1059,1057,1,0,0,0,1060,1061,5,120,0,0,1061,
-	1063,1,0,0,0,1062,1016,1,0,0,0,1062,1023,1,0,0,0,1062,1030,1,0,0,0,1062,
-	1046,1,0,0,0,1063,197,1,0,0,0,1064,1065,3,204,102,0,1065,1066,5,79,0,0,
-	1066,1067,3,218,109,0,1067,199,1,0,0,0,1068,1074,3,202,101,0,1069,1070,
-	3,202,101,0,1070,1071,3,230,115,0,1071,1072,3,202,101,0,1072,1074,1,0,0,
-	0,1073,1068,1,0,0,0,1073,1069,1,0,0,0,1074,201,1,0,0,0,1075,1076,6,101,
-	-1,0,1076,1080,3,204,102,0,1077,1078,7,5,0,0,1078,1080,3,202,101,3,1079,
-	1075,1,0,0,0,1079,1077,1,0,0,0,1080,1089,1,0,0,0,1081,1082,10,2,0,0,1082,
-	1083,7,6,0,0,1083,1088,3,202,101,3,1084,1085,10,1,0,0,1085,1086,7,5,0,0,
-	1086,1088,3,202,101,2,1087,1081,1,0,0,0,1087,1084,1,0,0,0,1088,1091,1,0,
-	0,0,1089,1087,1,0,0,0,1089,1090,1,0,0,0,1090,203,1,0,0,0,1091,1089,1,0,
-	0,0,1092,1093,6,102,-1,0,1093,1101,3,218,109,0,1094,1101,3,56,28,0,1095,
-	1101,3,206,103,0,1096,1097,5,119,0,0,1097,1098,3,194,97,0,1098,1099,5,120,
-	0,0,1099,1101,1,0,0,0,1100,1092,1,0,0,0,1100,1094,1,0,0,0,1100,1095,1,0,
-	0,0,1100,1096,1,0,0,0,1101,1107,1,0,0,0,1102,1103,10,1,0,0,1103,1104,5,
-	78,0,0,1104,1106,3,12,6,0,1105,1102,1,0,0,0,1106,1109,1,0,0,0,1107,1105,
-	1,0,0,0,1107,1108,1,0,0,0,1108,205,1,0,0,0,1109,1107,1,0,0,0,1110,1111,
-	3,208,104,0,1111,1131,5,119,0,0,1112,1132,5,108,0,0,1113,1116,3,194,97,
-	0,1114,1116,3,210,105,0,1115,1113,1,0,0,0,1115,1114,1,0,0,0,1116,1124,1,
-	0,0,0,1117,1120,5,81,0,0,1118,1121,3,194,97,0,1119,1121,3,210,105,0,1120,
-	1118,1,0,0,0,1120,1119,1,0,0,0,1121,1123,1,0,0,0,1122,1117,1,0,0,0,1123,
-	1126,1,0,0,0,1124,1122,1,0,0,0,1124,1125,1,0,0,0,1125,1129,1,0,0,0,1126,
-	1124,1,0,0,0,1127,1128,5,81,0,0,1128,1130,3,212,106,0,1129,1127,1,0,0,0,
-	1129,1130,1,0,0,0,1130,1132,1,0,0,0,1131,1112,1,0,0,0,1131,1115,1,0,0,0,
-	1131,1132,1,0,0,0,1132,1133,1,0,0,0,1133,1134,5,120,0,0,1134,207,1,0,0,
-	0,1135,1139,3,76,38,0,1136,1139,5,85,0,0,1137,1139,5,88,0,0,1138,1135,1,
-	0,0,0,1138,1136,1,0,0,0,1138,1137,1,0,0,0,1139,209,1,0,0,0,1140,1149,5,
-	119,0,0,1141,1146,3,66,33,0,1142,1143,5,81,0,0,1143,1145,3,66,33,0,1144,
-	1142,1,0,0,0,1145,1148,1,0,0,0,1146,1144,1,0,0,0,1146,1147,1,0,0,0,1147,
-	1150,1,0,0,0,1148,1146,1,0,0,0,1149,1141,1,0,0,0,1149,1150,1,0,0,0,1150,
-	1151,1,0,0,0,1151,1152,5,120,0,0,1152,1153,5,113,0,0,1153,1159,3,194,97,
-	0,1154,1155,3,66,33,0,1155,1156,5,113,0,0,1156,1157,3,194,97,0,1157,1159,
-	1,0,0,0,1158,1140,1,0,0,0,1158,1154,1,0,0,0,1159,211,1,0,0,0,1160,1169,
-	5,111,0,0,1161,1166,3,214,107,0,1162,1163,5,81,0,0,1163,1165,3,214,107,
-	0,1164,1162,1,0,0,0,1165,1168,1,0,0,0,1166,1164,1,0,0,0,1166,1167,1,0,0,
-	0,1167,1170,1,0,0,0,1168,1166,1,0,0,0,1169,1161,1,0,0,0,1169,1170,1,0,0,
-	0,1170,1171,1,0,0,0,1171,1172,5,112,0,0,1172,213,1,0,0,0,1173,1174,3,228,
-	114,0,1174,1175,5,79,0,0,1175,1176,3,216,108,0,1176,215,1,0,0,0,1177,1180,
-	3,218,109,0,1178,1180,3,212,106,0,1179,1177,1,0,0,0,1179,1178,1,0,0,0,1180,
-	217,1,0,0,0,1181,1224,5,91,0,0,1182,1183,3,226,113,0,1183,1184,5,121,0,
-	0,1184,1224,1,0,0,0,1185,1224,3,224,112,0,1186,1224,3,226,113,0,1187,1224,
-	3,220,110,0,1188,1224,3,72,36,0,1189,1224,3,228,114,0,1190,1191,5,117,0,
-	0,1191,1196,3,222,111,0,1192,1193,5,81,0,0,1193,1195,3,222,111,0,1194,1192,
-	1,0,0,0,1195,1198,1,0,0,0,1196,1194,1,0,0,0,1196,1197,1,0,0,0,1197,1199,
-	1,0,0,0,1198,1196,1,0,0,0,1199,1200,5,118,0,0,1200,1224,1,0,0,0,1201,1202,
-	5,117,0,0,1202,1207,3,220,110,0,1203,1204,5,81,0,0,1204,1206,3,220,110,
-	0,1205,1203,1,0,0,0,1206,1209,1,0,0,0,1207,1205,1,0,0,0,1207,1208,1,0,0,
-	0,1208,1210,1,0,0,0,1209,1207,1,0,0,0,1210,1211,5,118,0,0,1211,1224,1,0,
-	0,0,1212,1213,5,117,0,0,1213,1218,3,228,114,0,1214,1215,5,81,0,0,1215,1217,
-	3,228,114,0,1216,1214,1,0,0,0,1217,1220,1,0,0,0,1218,1216,1,0,0,0,1218,
-	1219,1,0,0,0,1219,1221,1,0,0,0,1220,1218,1,0,0,0,1221,1222,5,118,0,0,1222,
-	1224,1,0,0,0,1223,1181,1,0,0,0,1223,1182,1,0,0,0,1223,1185,1,0,0,0,1223,
-	1186,1,0,0,0,1223,1187,1,0,0,0,1223,1188,1,0,0,0,1223,1189,1,0,0,0,1223,
-	1190,1,0,0,0,1223,1201,1,0,0,0,1223,1212,1,0,0,0,1224,219,1,0,0,0,1225,
-	1226,7,7,0,0,1226,221,1,0,0,0,1227,1230,3,224,112,0,1228,1230,3,226,113,
-	0,1229,1227,1,0,0,0,1229,1228,1,0,0,0,1230,223,1,0,0,0,1231,1233,7,5,0,
-	0,1232,1231,1,0,0,0,1232,1233,1,0,0,0,1233,1234,1,0,0,0,1234,1235,5,73,
-	0,0,1235,225,1,0,0,0,1236,1238,7,5,0,0,1237,1236,1,0,0,0,1237,1238,1,0,
-	0,0,1238,1239,1,0,0,0,1239,1240,5,72,0,0,1240,227,1,0,0,0,1241,1242,5,71,
-	0,0,1242,229,1,0,0,0,1243,1244,7,8,0,0,1244,231,1,0,0,0,1245,1246,7,9,0,
-	0,1246,1247,5,158,0,0,1247,1248,3,236,118,0,1248,1249,3,238,119,0,1249,
-	1268,1,0,0,0,1250,1252,5,42,0,0,1251,1253,5,159,0,0,1252,1251,1,0,0,0,1252,
-	1253,1,0,0,0,1253,1254,1,0,0,0,1254,1255,5,158,0,0,1255,1256,3,234,117,
-	0,1256,1257,3,238,119,0,1257,1268,1,0,0,0,1258,1259,5,43,0,0,1259,1260,
-	5,158,0,0,1260,1261,3,234,117,0,1261,1262,3,238,119,0,1262,1268,1,0,0,0,
-	1263,1264,5,45,0,0,1264,1265,3,234,117,0,1265,1266,3,238,119,0,1266,1268,
-	1,0,0,0,1267,1245,1,0,0,0,1267,1250,1,0,0,0,1267,1258,1,0,0,0,1267,1263,
-	1,0,0,0,1268,233,1,0,0,0,1269,1272,3,32,16,0,1270,1272,3,36,18,0,1271,1269,
-	1,0,0,0,1271,1270,1,0,0,0,1272,235,1,0,0,0,1273,1275,3,36,18,0,1274,1276,
-	5,187,0,0,1275,1274,1,0,0,0,1275,1276,1,0,0,0,1276,1277,1,0,0,0,1277,1278,
-	5,131,0,0,1278,1281,1,0,0,0,1279,1281,3,36,18,0,1280,1273,1,0,0,0,1280,
-	1279,1,0,0,0,1281,237,1,0,0,0,1282,1283,5,93,0,0,1283,1288,3,194,97,0,1284,
-	1285,5,81,0,0,1285,1287,3,194,97,0,1286,1284,1,0,0,0,1287,1290,1,0,0,0,
-	1288,1286,1,0,0,0,1288,1289,1,0,0,0,1289,239,1,0,0,0,1290,1288,1,0,0,0,
-	1291,1295,5,52,0,0,1292,1294,3,244,122,0,1293,1292,1,0,0,0,1294,1297,1,
-	0,0,0,1295,1293,1,0,0,0,1295,1296,1,0,0,0,1296,1301,1,0,0,0,1297,1295,1,
-	0,0,0,1298,1299,3,242,121,0,1299,1300,5,76,0,0,1300,1302,1,0,0,0,1301,1298,
-	1,0,0,0,1301,1302,1,0,0,0,1302,1303,1,0,0,0,1303,1304,5,119,0,0,1304,1305,
-	5,115,0,0,1305,1352,5,120,0,0,1306,1310,5,52,0,0,1307,1309,3,244,122,0,
-	1308,1307,1,0,0,0,1309,1312,1,0,0,0,1310,1308,1,0,0,0,1310,1311,1,0,0,0,
-	1311,1316,1,0,0,0,1312,1310,1,0,0,0,1313,1314,3,242,121,0,1314,1315,5,76,
-	0,0,1315,1317,1,0,0,0,1316,1313,1,0,0,0,1316,1317,1,0,0,0,1317,1318,1,0,
-	0,0,1318,1352,5,115,0,0,1319,1323,5,52,0,0,1320,1322,3,244,122,0,1321,1320,
-	1,0,0,0,1322,1325,1,0,0,0,1323,1321,1,0,0,0,1323,1324,1,0,0,0,1324,1329,
-	1,0,0,0,1325,1323,1,0,0,0,1326,1327,3,242,121,0,1327,1328,5,76,0,0,1328,
-	1330,1,0,0,0,1329,1326,1,0,0,0,1329,1330,1,0,0,0,1330,1331,1,0,0,0,1331,
-	1333,5,119,0,0,1332,1334,3,252,126,0,1333,1332,1,0,0,0,1334,1335,1,0,0,
-	0,1335,1333,1,0,0,0,1335,1336,1,0,0,0,1336,1337,1,0,0,0,1337,1338,5,120,
-	0,0,1338,1352,1,0,0,0,1339,1343,5,52,0,0,1340,1342,3,244,122,0,1341,1340,
-	1,0,0,0,1342,1345,1,0,0,0,1343,1341,1,0,0,0,1343,1344,1,0,0,0,1344,1347,
-	1,0,0,0,1345,1343,1,0,0,0,1346,1348,3,252,126,0,1347,1346,1,0,0,0,1348,
-	1349,1,0,0,0,1349,1347,1,0,0,0,1349,1350,1,0,0,0,1350,1352,1,0,0,0,1351,
-	1291,1,0,0,0,1351,1306,1,0,0,0,1351,1319,1,0,0,0,1351,1339,1,0,0,0,1352,
-	241,1,0,0,0,1353,1354,7,1,0,0,1354,243,1,0,0,0,1355,1356,3,246,123,0,1356,
-	1357,5,76,0,0,1357,1358,3,248,124,0,1358,245,1,0,0,0,1359,1360,7,10,0,0,
-	1360,247,1,0,0,0,1361,1366,3,254,127,0,1362,1363,5,81,0,0,1363,1365,3,254,
-	127,0,1364,1362,1,0,0,0,1365,1368,1,0,0,0,1366,1364,1,0,0,0,1366,1367,1,
-	0,0,0,1367,1372,1,0,0,0,1368,1366,1,0,0,0,1369,1372,5,122,0,0,1370,1372,
-	5,115,0,0,1371,1361,1,0,0,0,1371,1369,1,0,0,0,1371,1370,1,0,0,0,1372,249,
-	1,0,0,0,1373,1374,7,11,0,0,1374,251,1,0,0,0,1375,1377,3,250,125,0,1376,
-	1375,1,0,0,0,1377,1378,1,0,0,0,1378,1376,1,0,0,0,1378,1379,1,0,0,0,1379,
-	1389,1,0,0,0,1380,1384,5,119,0,0,1381,1383,3,252,126,0,1382,1381,1,0,0,
-	0,1383,1386,1,0,0,0,1384,1382,1,0,0,0,1384,1385,1,0,0,0,1385,1387,1,0,0,
-	0,1386,1384,1,0,0,0,1387,1389,5,120,0,0,1388,1376,1,0,0,0,1388,1380,1,0,
-	0,0,1389,253,1,0,0,0,1390,1391,3,256,128,0,1391,1392,5,79,0,0,1392,1393,
-	3,260,130,0,1393,1400,1,0,0,0,1394,1395,3,260,130,0,1395,1396,5,78,0,0,
-	1396,1397,3,258,129,0,1397,1400,1,0,0,0,1398,1400,3,262,131,0,1399,1390,
-	1,0,0,0,1399,1394,1,0,0,0,1399,1398,1,0,0,0,1400,255,1,0,0,0,1401,1402,
-	7,12,0,0,1402,257,1,0,0,0,1403,1404,7,12,0,0,1404,259,1,0,0,0,1405,1406,
-	7,12,0,0,1406,261,1,0,0,0,1407,1408,7,13,0,0,1408,263,1,0,0,0,143,267,273,
-	290,303,342,357,363,383,388,397,401,405,413,423,428,433,436,452,460,464,
-	471,477,481,490,497,502,511,518,526,535,538,543,545,549,553,557,562,566,
-	571,579,588,593,597,611,622,628,635,644,653,676,684,687,694,705,712,720,
-	723,731,745,754,765,775,781,783,787,792,806,813,840,843,847,856,871,903,
-	915,925,929,932,947,950,959,968,979,983,990,998,1003,1011,1013,1018,1025,
-	1032,1041,1048,1057,1062,1073,1079,1087,1089,1100,1107,1115,1120,1124,1129,
-	1131,1138,1146,1149,1158,1166,1169,1179,1196,1207,1218,1223,1229,1232,1237,
-	1252,1267,1271,1275,1280,1288,1295,1301,1310,1316,1323,1329,1335,1343,1349,
-	1351,1366,1371,1378,1384,1388,1399];
+	1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,3,4,346,8,4,1,5,
+	1,5,1,5,1,6,1,6,1,7,1,7,1,7,1,8,1,8,1,8,5,8,359,8,8,10,8,12,8,362,9,8,1,
+	9,1,9,1,9,3,9,367,8,9,1,9,1,9,1,10,1,10,1,10,1,11,1,11,1,11,1,12,1,12,1,
+	12,1,12,1,13,1,13,1,13,1,13,5,13,385,8,13,10,13,12,13,388,9,13,1,13,1,13,
+	3,13,392,8,13,1,13,1,13,1,14,1,14,1,14,5,14,399,8,14,10,14,12,14,402,9,
+	14,1,14,3,14,405,8,14,1,15,1,15,3,15,409,8,15,1,16,1,16,1,16,1,16,5,16,
+	415,8,16,10,16,12,16,418,9,16,1,16,1,16,1,17,1,17,1,17,1,17,1,17,3,17,427,
+	8,17,1,18,1,18,1,18,3,18,432,8,18,1,18,1,18,1,18,3,18,437,8,18,1,18,3,18,
+	440,8,18,1,19,1,19,1,20,1,20,1,21,1,21,1,22,1,22,1,23,1,23,1,23,1,23,5,
+	23,454,8,23,10,23,12,23,457,9,23,1,24,1,24,1,24,1,25,1,25,3,25,464,8,25,
+	1,25,1,25,3,25,468,8,25,1,26,1,26,1,26,5,26,473,8,26,10,26,12,26,476,9,
+	26,1,27,1,27,1,27,3,27,481,8,27,1,28,1,28,3,28,485,8,28,1,28,1,28,1,28,
+	1,28,1,28,1,28,1,28,3,28,494,8,28,1,29,1,29,1,29,5,29,499,8,29,10,29,12,
+	29,502,9,29,1,30,1,30,3,30,506,8,30,1,30,1,30,1,30,1,30,1,30,1,30,1,30,
+	3,30,515,8,30,1,31,1,31,1,31,5,31,520,8,31,10,31,12,31,523,9,31,1,32,1,
+	32,1,32,5,32,528,8,32,10,32,12,32,531,9,32,1,33,1,33,1,34,1,34,1,34,1,34,
+	3,34,539,8,34,1,35,3,35,542,8,35,1,35,1,35,1,35,5,35,547,8,35,10,35,12,
+	35,550,9,35,1,35,3,35,553,8,35,1,36,1,36,3,36,557,8,36,1,37,1,37,3,37,561,
+	8,37,1,38,1,38,1,38,3,38,566,8,38,1,39,1,39,3,39,570,8,39,1,40,1,40,1,40,
+	3,40,575,8,40,1,41,1,41,1,41,1,41,5,41,581,8,41,10,41,12,41,584,9,41,1,
+	42,1,42,1,42,1,42,5,42,590,8,42,10,42,12,42,593,9,42,1,43,1,43,3,43,597,
+	8,43,1,43,1,43,3,43,601,8,43,1,44,1,44,1,44,1,45,1,45,1,45,1,46,1,46,1,
+	46,1,46,5,46,613,8,46,10,46,12,46,616,9,46,1,47,1,47,1,47,1,47,1,47,1,47,
+	1,47,1,47,3,47,626,8,47,1,48,1,48,1,48,1,48,3,48,632,8,48,1,49,1,49,1,49,
+	5,49,637,8,49,10,49,12,49,640,9,49,1,50,1,50,1,50,1,50,1,51,1,51,3,51,648,
+	8,51,1,52,1,52,1,52,1,52,1,52,5,52,655,8,52,10,52,12,52,658,9,52,1,53,1,
+	53,1,53,1,54,1,54,1,54,1,55,1,55,1,55,1,56,1,56,1,56,1,56,1,57,1,57,1,57,
+	1,58,1,58,1,58,1,58,3,58,680,8,58,1,58,1,58,1,58,1,58,5,58,686,8,58,10,
+	58,12,58,689,9,58,3,58,691,8,58,1,59,1,59,1,60,1,60,1,60,3,60,698,8,60,
+	1,60,1,60,1,61,1,61,1,61,1,62,1,62,1,62,1,62,3,62,709,8,62,1,62,1,62,1,
+	62,1,62,1,62,3,62,716,8,62,1,62,1,62,1,62,1,62,5,62,722,8,62,10,62,12,62,
+	725,9,62,3,62,727,8,62,1,63,1,63,1,63,1,64,4,64,733,8,64,11,64,12,64,734,
+	1,65,1,65,1,65,1,65,1,66,1,66,1,66,1,66,1,66,1,66,5,66,747,8,66,10,66,12,
+	66,750,9,66,1,67,1,67,1,68,1,68,1,68,1,68,3,68,758,8,68,1,68,1,68,1,68,
+	1,68,1,68,1,69,1,69,1,69,1,69,1,69,1,69,1,70,1,70,1,70,1,70,3,70,775,8,
+	70,1,70,1,70,1,70,1,71,1,71,1,71,1,71,1,71,3,71,785,8,71,1,71,1,71,1,71,
+	1,71,3,71,791,8,71,3,71,793,8,71,1,72,1,72,3,72,797,8,72,1,72,5,72,800,
+	8,72,10,72,12,72,803,9,72,1,73,1,73,1,73,1,73,1,73,1,73,1,73,1,73,1,73,
+	1,73,1,73,3,73,816,8,73,1,74,1,74,1,74,5,74,821,8,74,10,74,12,74,824,9,
+	74,1,75,1,75,1,76,1,76,1,77,1,77,1,78,1,78,1,79,1,79,1,79,1,79,1,79,1,80,
+	1,80,1,81,1,81,1,81,1,81,1,82,1,82,1,82,1,82,1,82,3,82,850,8,82,1,82,3,
+	82,853,8,82,1,82,1,82,3,82,857,8,82,1,82,1,82,1,83,1,83,1,83,5,83,864,8,
+	83,10,83,12,83,867,9,83,1,84,1,84,1,84,1,84,1,84,1,85,1,85,1,85,1,85,1,
+	85,1,85,1,85,3,85,881,8,85,1,86,1,86,1,86,1,86,1,86,1,87,1,87,1,87,1,87,
+	1,87,1,88,1,88,1,88,1,88,1,88,1,88,1,89,1,89,1,89,1,89,1,89,1,89,1,90,1,
+	90,1,90,1,90,1,91,1,91,1,91,1,91,3,91,913,8,91,1,92,1,92,1,92,1,92,1,93,
+	1,93,1,93,1,93,1,94,1,94,3,94,925,8,94,1,94,1,94,1,94,1,94,1,94,1,94,1,
+	95,1,95,3,95,935,8,95,1,96,1,96,3,96,939,8,96,1,96,3,96,942,8,96,1,96,1,
+	96,1,97,1,97,1,97,1,97,1,97,1,97,1,97,1,97,1,97,1,97,1,97,3,97,957,8,97,
+	1,97,3,97,960,8,97,1,98,1,98,1,98,1,98,1,98,1,98,1,98,3,98,969,8,98,1,98,
+	1,98,1,98,1,98,1,98,5,98,976,8,98,10,98,12,98,979,9,98,1,98,1,98,1,98,1,
+	98,1,98,1,98,4,98,987,8,98,11,98,12,98,988,1,98,1,98,3,98,993,8,98,1,98,
+	1,98,1,98,1,98,1,98,3,98,1000,8,98,1,98,1,98,1,98,1,98,1,98,1,98,3,98,1008,
+	8,98,1,98,1,98,1,98,3,98,1013,8,98,1,98,1,98,1,98,1,98,1,98,1,98,5,98,1021,
+	8,98,10,98,12,98,1024,9,98,1,99,1,99,3,99,1028,8,99,1,99,1,99,1,99,1,99,
+	1,99,3,99,1035,8,99,1,99,1,99,1,99,1,99,1,99,3,99,1042,8,99,1,99,1,99,1,
+	99,1,99,1,99,5,99,1049,8,99,10,99,12,99,1052,9,99,1,99,1,99,1,99,1,99,3,
+	99,1058,8,99,1,99,1,99,1,99,1,99,1,99,5,99,1065,8,99,10,99,12,99,1068,9,
+	99,1,99,1,99,3,99,1072,8,99,1,100,1,100,1,100,1,100,1,101,1,101,1,101,1,
+	101,1,101,3,101,1083,8,101,1,102,1,102,1,102,1,102,3,102,1089,8,102,1,102,
+	1,102,1,102,1,102,1,102,1,102,5,102,1097,8,102,10,102,12,102,1100,9,102,
+	1,103,1,103,1,103,1,103,1,103,1,103,1,103,1,103,3,103,1110,8,103,1,103,
+	1,103,1,103,5,103,1115,8,103,10,103,12,103,1118,9,103,1,104,1,104,1,104,
+	1,104,1,104,3,104,1125,8,104,1,104,1,104,1,104,3,104,1130,8,104,5,104,1132,
+	8,104,10,104,12,104,1135,9,104,1,104,1,104,3,104,1139,8,104,3,104,1141,
+	8,104,1,104,1,104,1,105,1,105,1,105,3,105,1148,8,105,1,106,1,106,1,106,
+	1,106,5,106,1154,8,106,10,106,12,106,1157,9,106,3,106,1159,8,106,1,106,
+	1,106,1,106,1,106,1,106,1,106,1,106,3,106,1168,8,106,1,107,1,107,1,107,
+	1,107,5,107,1174,8,107,10,107,12,107,1177,9,107,3,107,1179,8,107,1,107,
+	1,107,1,108,1,108,1,108,1,108,1,109,1,109,3,109,1189,8,109,1,110,1,110,
+	1,110,1,110,1,110,1,110,1,110,1,110,1,110,1,110,1,110,1,110,1,110,5,110,
+	1204,8,110,10,110,12,110,1207,9,110,1,110,1,110,1,110,1,110,1,110,1,110,
+	5,110,1215,8,110,10,110,12,110,1218,9,110,1,110,1,110,1,110,1,110,1,110,
+	1,110,5,110,1226,8,110,10,110,12,110,1229,9,110,1,110,1,110,3,110,1233,
+	8,110,1,111,1,111,1,112,1,112,3,112,1239,8,112,1,113,3,113,1242,8,113,1,
+	113,1,113,1,114,3,114,1247,8,114,1,114,1,114,1,115,1,115,1,116,1,116,1,
+	117,1,117,1,117,1,117,1,117,1,117,1,117,3,117,1262,8,117,1,117,1,117,1,
+	117,1,117,1,117,1,117,1,117,1,117,1,117,1,117,1,117,1,117,1,117,3,117,1277,
+	8,117,1,118,1,118,3,118,1281,8,118,1,119,1,119,3,119,1285,8,119,1,119,1,
+	119,1,119,3,119,1290,8,119,1,120,1,120,1,120,1,120,5,120,1296,8,120,10,
+	120,12,120,1299,9,120,1,121,1,121,5,121,1303,8,121,10,121,12,121,1306,9,
+	121,1,121,1,121,1,121,3,121,1311,8,121,1,121,1,121,1,121,1,121,1,121,5,
+	121,1318,8,121,10,121,12,121,1321,9,121,1,121,1,121,1,121,3,121,1326,8,
+	121,1,121,1,121,1,121,5,121,1331,8,121,10,121,12,121,1334,9,121,1,121,1,
+	121,1,121,3,121,1339,8,121,1,121,1,121,4,121,1343,8,121,11,121,12,121,1344,
+	1,121,1,121,1,121,1,121,5,121,1351,8,121,10,121,12,121,1354,9,121,1,121,
+	4,121,1357,8,121,11,121,12,121,1358,3,121,1361,8,121,1,122,1,122,1,123,
+	1,123,1,123,1,123,1,124,1,124,1,125,1,125,1,125,5,125,1374,8,125,10,125,
+	12,125,1377,9,125,1,125,1,125,3,125,1381,8,125,1,126,1,126,1,127,4,127,
+	1386,8,127,11,127,12,127,1387,1,127,1,127,5,127,1392,8,127,10,127,12,127,
+	1395,9,127,1,127,3,127,1398,8,127,1,128,1,128,1,128,1,128,1,128,1,128,1,
+	128,1,128,1,128,3,128,1409,8,128,1,129,1,129,1,130,1,130,1,131,1,131,1,
+	132,1,132,1,132,0,5,4,132,196,204,206,133,0,2,4,6,8,10,12,14,16,18,20,22,
+	24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,
+	72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,
+	116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150,
+	152,154,156,158,160,162,164,166,168,170,172,174,176,178,180,182,184,186,
+	188,190,192,194,196,198,200,202,204,206,208,210,212,214,216,218,220,222,
+	224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,
+	260,262,264,0,14,2,0,72,72,132,132,1,0,122,123,2,0,76,76,83,83,2,0,86,86,
+	89,89,2,0,61,61,72,72,1,0,107,108,1,0,109,111,2,0,85,85,98,98,2,0,100,100,
+	102,106,2,0,43,43,45,45,3,0,72,72,116,116,122,123,8,0,72,72,77,77,79,80,
+	82,82,116,116,122,123,132,132,185,187,2,0,122,122,132,132,3,0,72,72,122,
+	122,132,132,1508,0,269,1,0,0,0,2,281,1,0,0,0,4,284,1,0,0,0,6,305,1,0,0,
+	0,8,345,1,0,0,0,10,347,1,0,0,0,12,350,1,0,0,0,14,352,1,0,0,0,16,355,1,0,
+	0,0,18,366,1,0,0,0,20,370,1,0,0,0,22,373,1,0,0,0,24,376,1,0,0,0,26,380,
+	1,0,0,0,28,395,1,0,0,0,30,408,1,0,0,0,32,410,1,0,0,0,34,426,1,0,0,0,36,
+	439,1,0,0,0,38,441,1,0,0,0,40,443,1,0,0,0,42,445,1,0,0,0,44,447,1,0,0,0,
+	46,449,1,0,0,0,48,458,1,0,0,0,50,461,1,0,0,0,52,469,1,0,0,0,54,477,1,0,
+	0,0,56,493,1,0,0,0,58,495,1,0,0,0,60,514,1,0,0,0,62,516,1,0,0,0,64,524,
+	1,0,0,0,66,532,1,0,0,0,68,538,1,0,0,0,70,552,1,0,0,0,72,556,1,0,0,0,74,
+	560,1,0,0,0,76,565,1,0,0,0,78,569,1,0,0,0,80,571,1,0,0,0,82,576,1,0,0,0,
+	84,585,1,0,0,0,86,594,1,0,0,0,88,602,1,0,0,0,90,605,1,0,0,0,92,608,1,0,
+	0,0,94,625,1,0,0,0,96,627,1,0,0,0,98,633,1,0,0,0,100,641,1,0,0,0,102,647,
+	1,0,0,0,104,649,1,0,0,0,106,659,1,0,0,0,108,662,1,0,0,0,110,665,1,0,0,0,
+	112,668,1,0,0,0,114,672,1,0,0,0,116,675,1,0,0,0,118,692,1,0,0,0,120,697,
+	1,0,0,0,122,701,1,0,0,0,124,704,1,0,0,0,126,728,1,0,0,0,128,732,1,0,0,0,
+	130,736,1,0,0,0,132,740,1,0,0,0,134,751,1,0,0,0,136,753,1,0,0,0,138,764,
+	1,0,0,0,140,770,1,0,0,0,142,792,1,0,0,0,144,794,1,0,0,0,146,815,1,0,0,0,
+	148,817,1,0,0,0,150,825,1,0,0,0,152,827,1,0,0,0,154,829,1,0,0,0,156,831,
+	1,0,0,0,158,833,1,0,0,0,160,838,1,0,0,0,162,840,1,0,0,0,164,844,1,0,0,0,
+	166,860,1,0,0,0,168,868,1,0,0,0,170,880,1,0,0,0,172,882,1,0,0,0,174,887,
+	1,0,0,0,176,892,1,0,0,0,178,898,1,0,0,0,180,904,1,0,0,0,182,908,1,0,0,0,
+	184,914,1,0,0,0,186,918,1,0,0,0,188,922,1,0,0,0,190,934,1,0,0,0,192,936,
+	1,0,0,0,194,959,1,0,0,0,196,1012,1,0,0,0,198,1071,1,0,0,0,200,1073,1,0,
+	0,0,202,1082,1,0,0,0,204,1088,1,0,0,0,206,1109,1,0,0,0,208,1119,1,0,0,0,
+	210,1147,1,0,0,0,212,1167,1,0,0,0,214,1169,1,0,0,0,216,1182,1,0,0,0,218,
+	1188,1,0,0,0,220,1232,1,0,0,0,222,1234,1,0,0,0,224,1238,1,0,0,0,226,1241,
+	1,0,0,0,228,1246,1,0,0,0,230,1250,1,0,0,0,232,1252,1,0,0,0,234,1276,1,0,
+	0,0,236,1280,1,0,0,0,238,1289,1,0,0,0,240,1291,1,0,0,0,242,1360,1,0,0,0,
+	244,1362,1,0,0,0,246,1364,1,0,0,0,248,1368,1,0,0,0,250,1380,1,0,0,0,252,
+	1382,1,0,0,0,254,1397,1,0,0,0,256,1408,1,0,0,0,258,1410,1,0,0,0,260,1412,
+	1,0,0,0,262,1414,1,0,0,0,264,1416,1,0,0,0,266,268,3,180,90,0,267,266,1,
+	0,0,0,268,271,1,0,0,0,269,267,1,0,0,0,269,270,1,0,0,0,270,275,1,0,0,0,271,
+	269,1,0,0,0,272,274,3,184,92,0,273,272,1,0,0,0,274,277,1,0,0,0,275,273,
+	1,0,0,0,275,276,1,0,0,0,276,278,1,0,0,0,277,275,1,0,0,0,278,279,3,2,1,0,
+	279,280,5,0,0,1,280,1,1,0,0,0,281,282,3,4,2,0,282,283,5,0,0,1,283,3,1,0,
+	0,0,284,285,6,2,-1,0,285,286,3,6,3,0,286,292,1,0,0,0,287,288,10,1,0,0,288,
+	289,5,71,0,0,289,291,3,8,4,0,290,287,1,0,0,0,291,294,1,0,0,0,292,290,1,
+	0,0,0,292,293,1,0,0,0,293,5,1,0,0,0,294,292,1,0,0,0,295,306,3,20,10,0,296,
+	306,3,14,7,0,297,306,3,114,57,0,298,306,3,22,11,0,299,306,3,242,121,0,300,
+	306,3,110,55,0,301,302,4,3,1,0,302,306,3,24,12,0,303,304,4,3,2,0,304,306,
+	3,26,13,0,305,295,1,0,0,0,305,296,1,0,0,0,305,297,1,0,0,0,305,298,1,0,0,
+	0,305,299,1,0,0,0,305,300,1,0,0,0,305,301,1,0,0,0,305,303,1,0,0,0,306,7,
+	1,0,0,0,307,346,3,48,24,0,308,346,3,10,5,0,309,346,3,88,44,0,310,346,3,
+	80,40,0,311,346,3,50,25,0,312,346,3,84,42,0,313,346,3,90,45,0,314,346,3,
+	92,46,0,315,346,3,96,48,0,316,346,3,104,52,0,317,346,3,116,58,0,318,346,
+	3,106,53,0,319,346,3,234,117,0,320,346,3,124,62,0,321,346,3,140,70,0,322,
+	346,3,122,61,0,323,346,3,126,63,0,324,346,3,136,68,0,325,346,3,142,71,0,
+	326,346,3,144,72,0,327,346,3,172,86,0,328,346,3,150,75,0,329,346,3,174,
+	87,0,330,346,3,152,76,0,331,346,3,176,88,0,332,346,3,154,77,0,333,346,3,
+	178,89,0,334,346,3,188,94,0,335,346,3,164,82,0,336,346,3,192,96,0,337,346,
+	3,138,69,0,338,346,3,156,78,0,339,346,3,168,84,0,340,346,3,158,79,0,341,
+	346,3,160,80,0,342,346,3,162,81,0,343,344,4,4,3,0,344,346,3,108,54,0,345,
+	307,1,0,0,0,345,308,1,0,0,0,345,309,1,0,0,0,345,310,1,0,0,0,345,311,1,0,
+	0,0,345,312,1,0,0,0,345,313,1,0,0,0,345,314,1,0,0,0,345,315,1,0,0,0,345,
+	316,1,0,0,0,345,317,1,0,0,0,345,318,1,0,0,0,345,319,1,0,0,0,345,320,1,0,
+	0,0,345,321,1,0,0,0,345,322,1,0,0,0,345,323,1,0,0,0,345,324,1,0,0,0,345,
+	325,1,0,0,0,345,326,1,0,0,0,345,327,1,0,0,0,345,328,1,0,0,0,345,329,1,0,
+	0,0,345,330,1,0,0,0,345,331,1,0,0,0,345,332,1,0,0,0,345,333,1,0,0,0,345,
+	334,1,0,0,0,345,335,1,0,0,0,345,336,1,0,0,0,345,337,1,0,0,0,345,338,1,0,
+	0,0,345,339,1,0,0,0,345,340,1,0,0,0,345,341,1,0,0,0,345,342,1,0,0,0,345,
+	343,1,0,0,0,346,9,1,0,0,0,347,348,5,20,0,0,348,349,3,196,98,0,349,11,1,
+	0,0,0,350,351,3,66,33,0,351,13,1,0,0,0,352,353,5,16,0,0,353,354,3,16,8,
+	0,354,15,1,0,0,0,355,360,3,18,9,0,356,357,5,82,0,0,357,359,3,18,9,0,358,
+	356,1,0,0,0,359,362,1,0,0,0,360,358,1,0,0,0,360,361,1,0,0,0,361,17,1,0,
+	0,0,362,360,1,0,0,0,363,364,3,56,28,0,364,365,5,77,0,0,365,367,1,0,0,0,
+	366,363,1,0,0,0,366,367,1,0,0,0,367,368,1,0,0,0,368,369,3,196,98,0,369,
+	19,1,0,0,0,370,371,5,30,0,0,371,372,3,28,14,0,372,21,1,0,0,0,373,374,5,
+	31,0,0,374,375,3,28,14,0,375,23,1,0,0,0,376,377,5,32,0,0,377,378,3,78,39,
+	0,378,379,3,102,51,0,379,25,1,0,0,0,380,381,5,33,0,0,381,386,3,36,18,0,
+	382,383,5,82,0,0,383,385,3,36,18,0,384,382,1,0,0,0,385,388,1,0,0,0,386,
+	384,1,0,0,0,386,387,1,0,0,0,387,389,1,0,0,0,388,386,1,0,0,0,389,391,3,78,
+	39,0,390,392,3,46,23,0,391,390,1,0,0,0,391,392,1,0,0,0,392,393,1,0,0,0,
+	393,394,3,102,51,0,394,27,1,0,0,0,395,400,3,30,15,0,396,397,5,82,0,0,397,
+	399,3,30,15,0,398,396,1,0,0,0,399,402,1,0,0,0,400,398,1,0,0,0,400,401,1,
+	0,0,0,401,404,1,0,0,0,402,400,1,0,0,0,403,405,3,46,23,0,404,403,1,0,0,0,
+	404,405,1,0,0,0,405,29,1,0,0,0,406,409,3,36,18,0,407,409,3,32,16,0,408,
+	406,1,0,0,0,408,407,1,0,0,0,409,31,1,0,0,0,410,411,5,120,0,0,411,416,3,
+	34,17,0,412,413,5,71,0,0,413,415,3,8,4,0,414,412,1,0,0,0,415,418,1,0,0,
+	0,416,414,1,0,0,0,416,417,1,0,0,0,417,419,1,0,0,0,418,416,1,0,0,0,419,420,
+	5,121,0,0,420,33,1,0,0,0,421,427,3,20,10,0,422,427,3,14,7,0,423,427,3,22,
+	11,0,424,425,4,17,4,0,425,427,3,26,13,0,426,421,1,0,0,0,426,422,1,0,0,0,
+	426,423,1,0,0,0,426,424,1,0,0,0,427,35,1,0,0,0,428,429,3,38,19,0,429,430,
+	5,80,0,0,430,432,1,0,0,0,431,428,1,0,0,0,431,432,1,0,0,0,432,433,1,0,0,
+	0,433,436,3,42,21,0,434,435,5,79,0,0,435,437,3,40,20,0,436,434,1,0,0,0,
+	436,437,1,0,0,0,437,440,1,0,0,0,438,440,3,44,22,0,439,431,1,0,0,0,439,438,
+	1,0,0,0,440,37,1,0,0,0,441,442,5,132,0,0,442,39,1,0,0,0,443,444,5,132,0,
+	0,444,41,1,0,0,0,445,446,5,132,0,0,446,43,1,0,0,0,447,448,7,0,0,0,448,45,
+	1,0,0,0,449,450,5,131,0,0,450,455,5,132,0,0,451,452,5,82,0,0,452,454,5,
+	132,0,0,453,451,1,0,0,0,454,457,1,0,0,0,455,453,1,0,0,0,455,456,1,0,0,0,
+	456,47,1,0,0,0,457,455,1,0,0,0,458,459,5,12,0,0,459,460,3,16,8,0,460,49,
+	1,0,0,0,461,463,5,19,0,0,462,464,3,52,26,0,463,462,1,0,0,0,463,464,1,0,
+	0,0,464,467,1,0,0,0,465,466,5,78,0,0,466,468,3,16,8,0,467,465,1,0,0,0,467,
+	468,1,0,0,0,468,51,1,0,0,0,469,474,3,54,27,0,470,471,5,82,0,0,471,473,3,
+	54,27,0,472,470,1,0,0,0,473,476,1,0,0,0,474,472,1,0,0,0,474,475,1,0,0,0,
+	475,53,1,0,0,0,476,474,1,0,0,0,477,480,3,18,9,0,478,479,5,20,0,0,479,481,
+	3,196,98,0,480,478,1,0,0,0,480,481,1,0,0,0,481,55,1,0,0,0,482,484,5,118,
+	0,0,483,485,5,122,0,0,484,483,1,0,0,0,484,485,1,0,0,0,485,486,1,0,0,0,486,
+	487,5,119,0,0,487,488,5,84,0,0,488,489,5,118,0,0,489,490,3,58,29,0,490,
+	491,5,119,0,0,491,494,1,0,0,0,492,494,3,58,29,0,493,482,1,0,0,0,493,492,
+	1,0,0,0,494,57,1,0,0,0,495,500,3,76,38,0,496,497,5,84,0,0,497,499,3,76,
+	38,0,498,496,1,0,0,0,499,502,1,0,0,0,500,498,1,0,0,0,500,501,1,0,0,0,501,
+	59,1,0,0,0,502,500,1,0,0,0,503,505,5,118,0,0,504,506,5,178,0,0,505,504,
+	1,0,0,0,505,506,1,0,0,0,506,507,1,0,0,0,507,508,5,119,0,0,508,509,5,84,
+	0,0,509,510,5,118,0,0,510,511,3,62,31,0,511,512,5,119,0,0,512,515,1,0,0,
+	0,513,515,3,62,31,0,514,503,1,0,0,0,514,513,1,0,0,0,515,61,1,0,0,0,516,
+	521,3,68,34,0,517,518,5,84,0,0,518,520,3,68,34,0,519,517,1,0,0,0,520,523,
+	1,0,0,0,521,519,1,0,0,0,521,522,1,0,0,0,522,63,1,0,0,0,523,521,1,0,0,0,
+	524,529,3,60,30,0,525,526,5,82,0,0,526,528,3,60,30,0,527,525,1,0,0,0,528,
+	531,1,0,0,0,529,527,1,0,0,0,529,530,1,0,0,0,530,65,1,0,0,0,531,529,1,0,
+	0,0,532,533,7,1,0,0,533,67,1,0,0,0,534,539,5,178,0,0,535,539,3,70,35,0,
+	536,539,3,72,36,0,537,539,3,74,37,0,538,534,1,0,0,0,538,535,1,0,0,0,538,
+	536,1,0,0,0,538,537,1,0,0,0,539,69,1,0,0,0,540,542,3,66,33,0,541,540,1,
+	0,0,0,541,542,1,0,0,0,542,543,1,0,0,0,543,548,5,109,0,0,544,547,3,66,33,
+	0,545,547,5,109,0,0,546,544,1,0,0,0,546,545,1,0,0,0,547,550,1,0,0,0,548,
+	546,1,0,0,0,548,549,1,0,0,0,549,553,1,0,0,0,550,548,1,0,0,0,551,553,3,66,
+	33,0,552,541,1,0,0,0,552,551,1,0,0,0,553,71,1,0,0,0,554,557,5,96,0,0,555,
+	557,5,116,0,0,556,554,1,0,0,0,556,555,1,0,0,0,557,73,1,0,0,0,558,561,5,
+	115,0,0,559,561,5,117,0,0,560,558,1,0,0,0,560,559,1,0,0,0,561,75,1,0,0,
+	0,562,566,3,66,33,0,563,566,3,72,36,0,564,566,3,74,37,0,565,562,1,0,0,0,
+	565,563,1,0,0,0,565,564,1,0,0,0,566,77,1,0,0,0,567,570,3,230,115,0,568,
+	570,3,72,36,0,569,567,1,0,0,0,569,568,1,0,0,0,570,79,1,0,0,0,571,572,5,
+	14,0,0,572,574,3,220,110,0,573,575,3,82,41,0,574,573,1,0,0,0,574,575,1,
+	0,0,0,575,81,1,0,0,0,576,577,5,78,0,0,577,582,3,196,98,0,578,579,5,82,0,
+	0,579,581,3,196,98,0,580,578,1,0,0,0,581,584,1,0,0,0,582,580,1,0,0,0,582,
+	583,1,0,0,0,583,83,1,0,0,0,584,582,1,0,0,0,585,586,5,18,0,0,586,591,3,86,
+	43,0,587,588,5,82,0,0,588,590,3,86,43,0,589,587,1,0,0,0,590,593,1,0,0,0,
+	591,589,1,0,0,0,591,592,1,0,0,0,592,85,1,0,0,0,593,591,1,0,0,0,594,596,
+	3,196,98,0,595,597,7,2,0,0,596,595,1,0,0,0,596,597,1,0,0,0,597,600,1,0,
+	0,0,598,599,5,93,0,0,599,601,7,3,0,0,600,598,1,0,0,0,600,601,1,0,0,0,601,
+	87,1,0,0,0,602,603,5,52,0,0,603,604,3,64,32,0,604,89,1,0,0,0,605,606,5,
+	51,0,0,606,607,3,64,32,0,607,91,1,0,0,0,608,609,5,54,0,0,609,614,3,94,47,
+	0,610,611,5,82,0,0,611,613,3,94,47,0,612,610,1,0,0,0,613,616,1,0,0,0,614,
+	612,1,0,0,0,614,615,1,0,0,0,615,93,1,0,0,0,616,614,1,0,0,0,617,618,3,60,
+	30,0,618,619,5,188,0,0,619,620,3,60,30,0,620,626,1,0,0,0,621,622,3,60,30,
+	0,622,623,5,77,0,0,623,624,3,60,30,0,624,626,1,0,0,0,625,617,1,0,0,0,625,
+	621,1,0,0,0,626,95,1,0,0,0,627,628,5,11,0,0,628,629,3,206,103,0,629,631,
+	3,230,115,0,630,632,3,98,49,0,631,630,1,0,0,0,631,632,1,0,0,0,632,97,1,
+	0,0,0,633,638,3,100,50,0,634,635,5,82,0,0,635,637,3,100,50,0,636,634,1,
+	0,0,0,637,640,1,0,0,0,638,636,1,0,0,0,638,639,1,0,0,0,639,99,1,0,0,0,640,
+	638,1,0,0,0,641,642,3,66,33,0,642,643,5,77,0,0,643,644,3,220,110,0,644,
+	101,1,0,0,0,645,646,5,99,0,0,646,648,3,214,107,0,647,645,1,0,0,0,647,648,
+	1,0,0,0,648,103,1,0,0,0,649,650,5,13,0,0,650,651,3,206,103,0,651,656,3,
+	230,115,0,652,653,5,82,0,0,653,655,3,230,115,0,654,652,1,0,0,0,655,658,
+	1,0,0,0,656,654,1,0,0,0,656,657,1,0,0,0,657,105,1,0,0,0,658,656,1,0,0,0,
+	659,660,5,49,0,0,660,661,3,56,28,0,661,107,1,0,0,0,662,663,5,50,0,0,663,
+	664,3,56,28,0,664,109,1,0,0,0,665,666,5,9,0,0,666,667,3,112,56,0,667,111,
+	1,0,0,0,668,669,5,120,0,0,669,670,3,4,2,0,670,671,5,121,0,0,671,113,1,0,
+	0,0,672,673,5,56,0,0,673,674,5,195,0,0,674,115,1,0,0,0,675,676,5,8,0,0,
+	676,679,3,118,59,0,677,678,5,94,0,0,678,680,3,60,30,0,679,677,1,0,0,0,679,
+	680,1,0,0,0,680,690,1,0,0,0,681,682,5,99,0,0,682,687,3,120,60,0,683,684,
+	5,82,0,0,684,686,3,120,60,0,685,683,1,0,0,0,686,689,1,0,0,0,687,685,1,0,
+	0,0,687,688,1,0,0,0,688,691,1,0,0,0,689,687,1,0,0,0,690,681,1,0,0,0,690,
+	691,1,0,0,0,691,117,1,0,0,0,692,693,7,4,0,0,693,119,1,0,0,0,694,695,3,60,
+	30,0,695,696,5,77,0,0,696,698,1,0,0,0,697,694,1,0,0,0,697,698,1,0,0,0,698,
+	699,1,0,0,0,699,700,3,60,30,0,700,121,1,0,0,0,701,702,5,17,0,0,702,703,
+	3,220,110,0,703,123,1,0,0,0,704,705,5,4,0,0,705,708,3,56,28,0,706,707,5,
+	94,0,0,707,709,3,56,28,0,708,706,1,0,0,0,708,709,1,0,0,0,709,715,1,0,0,
+	0,710,711,5,188,0,0,711,712,3,56,28,0,712,713,5,82,0,0,713,714,3,56,28,
+	0,714,716,1,0,0,0,715,710,1,0,0,0,715,716,1,0,0,0,716,726,1,0,0,0,717,718,
+	5,78,0,0,718,723,3,196,98,0,719,720,5,82,0,0,720,722,3,196,98,0,721,719,
+	1,0,0,0,722,725,1,0,0,0,723,721,1,0,0,0,723,724,1,0,0,0,724,727,1,0,0,0,
+	725,723,1,0,0,0,726,717,1,0,0,0,726,727,1,0,0,0,727,125,1,0,0,0,728,729,
+	5,34,0,0,729,730,3,128,64,0,730,127,1,0,0,0,731,733,3,130,65,0,732,731,
+	1,0,0,0,733,734,1,0,0,0,734,732,1,0,0,0,734,735,1,0,0,0,735,129,1,0,0,0,
+	736,737,5,120,0,0,737,738,3,132,66,0,738,739,5,121,0,0,739,131,1,0,0,0,
+	740,741,6,66,-1,0,741,742,3,134,67,0,742,748,1,0,0,0,743,744,10,1,0,0,744,
+	745,5,71,0,0,745,747,3,134,67,0,746,743,1,0,0,0,747,750,1,0,0,0,748,746,
+	1,0,0,0,748,749,1,0,0,0,749,133,1,0,0,0,750,748,1,0,0,0,751,752,3,8,4,0,
+	752,135,1,0,0,0,753,757,5,15,0,0,754,755,3,56,28,0,755,756,5,77,0,0,756,
+	758,1,0,0,0,757,754,1,0,0,0,757,758,1,0,0,0,758,759,1,0,0,0,759,760,3,220,
+	110,0,760,761,5,94,0,0,761,762,3,16,8,0,762,763,3,102,51,0,763,137,1,0,
+	0,0,764,765,5,5,0,0,765,766,3,16,8,0,766,767,5,94,0,0,767,768,3,16,8,0,
+	768,769,3,102,51,0,769,139,1,0,0,0,770,774,5,10,0,0,771,772,3,56,28,0,772,
+	773,5,77,0,0,773,775,1,0,0,0,774,771,1,0,0,0,774,775,1,0,0,0,775,776,1,
+	0,0,0,776,777,3,206,103,0,777,778,3,102,51,0,778,141,1,0,0,0,779,780,5,
+	38,0,0,780,781,5,148,0,0,781,784,3,52,26,0,782,783,5,78,0,0,783,785,3,16,
+	8,0,784,782,1,0,0,0,784,785,1,0,0,0,785,793,1,0,0,0,786,787,5,39,0,0,787,
+	790,3,52,26,0,788,789,5,78,0,0,789,791,3,16,8,0,790,788,1,0,0,0,790,791,
+	1,0,0,0,791,793,1,0,0,0,792,779,1,0,0,0,792,786,1,0,0,0,793,143,1,0,0,0,
+	794,796,5,36,0,0,795,797,3,66,33,0,796,795,1,0,0,0,796,797,1,0,0,0,797,
+	801,1,0,0,0,798,800,3,146,73,0,799,798,1,0,0,0,800,803,1,0,0,0,801,799,
+	1,0,0,0,801,802,1,0,0,0,802,145,1,0,0,0,803,801,1,0,0,0,804,805,5,143,0,
+	0,805,806,5,78,0,0,806,816,3,56,28,0,807,808,5,144,0,0,808,809,5,78,0,0,
+	809,816,3,148,74,0,810,811,5,142,0,0,811,812,5,78,0,0,812,816,3,56,28,0,
+	813,814,5,99,0,0,814,816,3,214,107,0,815,804,1,0,0,0,815,807,1,0,0,0,815,
+	810,1,0,0,0,815,813,1,0,0,0,816,147,1,0,0,0,817,822,3,56,28,0,818,819,5,
+	82,0,0,819,821,3,56,28,0,820,818,1,0,0,0,821,824,1,0,0,0,822,820,1,0,0,
+	0,822,823,1,0,0,0,823,149,1,0,0,0,824,822,1,0,0,0,825,826,5,22,0,0,826,
+	151,1,0,0,0,827,828,5,24,0,0,828,153,1,0,0,0,829,830,5,26,0,0,830,155,1,
+	0,0,0,831,832,5,28,0,0,832,157,1,0,0,0,833,834,5,47,0,0,834,835,3,36,18,
+	0,835,836,5,94,0,0,836,837,3,64,32,0,837,159,1,0,0,0,838,839,5,6,0,0,839,
+	161,1,0,0,0,840,841,5,40,0,0,841,842,3,36,18,0,842,843,3,102,51,0,843,163,
+	1,0,0,0,844,849,5,37,0,0,845,846,3,66,33,0,846,847,5,77,0,0,847,848,3,230,
+	115,0,848,850,1,0,0,0,849,845,1,0,0,0,849,850,1,0,0,0,850,852,1,0,0,0,851,
+	853,3,196,98,0,852,851,1,0,0,0,852,853,1,0,0,0,853,856,1,0,0,0,854,855,
+	5,94,0,0,855,857,3,64,32,0,856,854,1,0,0,0,856,857,1,0,0,0,857,858,1,0,
+	0,0,858,859,3,102,51,0,859,165,1,0,0,0,860,865,3,56,28,0,861,862,5,82,0,
+	0,862,864,3,56,28,0,863,861,1,0,0,0,864,867,1,0,0,0,865,863,1,0,0,0,865,
+	866,1,0,0,0,866,167,1,0,0,0,867,865,1,0,0,0,868,869,5,29,0,0,869,870,3,
+	170,85,0,870,871,5,94,0,0,871,872,3,64,32,0,872,169,1,0,0,0,873,881,5,92,
+	0,0,874,881,5,127,0,0,875,881,3,228,114,0,876,881,3,226,113,0,877,881,3,
+	222,111,0,878,881,3,230,115,0,879,881,3,72,36,0,880,873,1,0,0,0,880,874,
+	1,0,0,0,880,875,1,0,0,0,880,876,1,0,0,0,880,877,1,0,0,0,880,878,1,0,0,0,
+	880,879,1,0,0,0,881,171,1,0,0,0,882,883,5,21,0,0,883,884,3,56,28,0,884,
+	885,5,77,0,0,885,886,3,206,103,0,886,173,1,0,0,0,887,888,5,23,0,0,888,889,
+	3,56,28,0,889,890,5,77,0,0,890,891,3,206,103,0,891,175,1,0,0,0,892,893,
+	5,25,0,0,893,894,3,56,28,0,894,895,5,77,0,0,895,896,3,206,103,0,896,897,
+	3,102,51,0,897,177,1,0,0,0,898,899,5,27,0,0,899,900,3,56,28,0,900,901,5,
+	77,0,0,901,902,3,206,103,0,902,903,3,102,51,0,903,179,1,0,0,0,904,905,5,
+	55,0,0,905,906,3,182,91,0,906,907,5,81,0,0,907,181,1,0,0,0,908,909,3,66,
+	33,0,909,912,5,77,0,0,910,913,3,220,110,0,911,913,3,214,107,0,912,910,1,
+	0,0,0,912,911,1,0,0,0,913,183,1,0,0,0,914,915,5,35,0,0,915,916,3,186,93,
+	0,916,917,5,81,0,0,917,185,1,0,0,0,918,919,5,122,0,0,919,920,5,77,0,0,920,
+	921,3,32,16,0,921,187,1,0,0,0,922,924,5,48,0,0,923,925,3,190,95,0,924,923,
+	1,0,0,0,924,925,1,0,0,0,925,926,1,0,0,0,926,927,5,94,0,0,927,928,3,56,28,
+	0,928,929,5,171,0,0,929,930,3,228,114,0,930,931,3,102,51,0,931,189,1,0,
+	0,0,932,935,3,72,36,0,933,935,3,206,103,0,934,932,1,0,0,0,934,933,1,0,0,
+	0,935,191,1,0,0,0,936,938,5,7,0,0,937,939,3,194,97,0,938,937,1,0,0,0,938,
+	939,1,0,0,0,939,941,1,0,0,0,940,942,3,166,83,0,941,940,1,0,0,0,941,942,
+	1,0,0,0,942,943,1,0,0,0,943,944,3,102,51,0,944,193,1,0,0,0,945,946,3,56,
+	28,0,946,947,5,77,0,0,947,960,1,0,0,0,948,949,3,66,33,0,949,950,5,77,0,
+	0,950,951,3,230,115,0,951,952,5,94,0,0,952,960,1,0,0,0,953,954,3,56,28,
+	0,954,955,5,77,0,0,955,957,1,0,0,0,956,953,1,0,0,0,956,957,1,0,0,0,957,
+	958,1,0,0,0,958,960,3,230,115,0,959,945,1,0,0,0,959,948,1,0,0,0,959,956,
+	1,0,0,0,960,195,1,0,0,0,961,962,6,98,-1,0,962,963,5,91,0,0,963,1013,3,196,
+	98,10,964,1013,3,202,101,0,965,1013,3,198,99,0,966,968,3,202,101,0,967,
+	969,5,91,0,0,968,967,1,0,0,0,968,969,1,0,0,0,969,970,1,0,0,0,970,971,5,
+	87,0,0,971,972,5,120,0,0,972,977,3,202,101,0,973,974,5,82,0,0,974,976,3,
+	202,101,0,975,973,1,0,0,0,976,979,1,0,0,0,977,975,1,0,0,0,977,978,1,0,0,
+	0,978,980,1,0,0,0,979,977,1,0,0,0,980,981,5,121,0,0,981,1013,1,0,0,0,982,
+	983,5,120,0,0,983,986,3,202,101,0,984,985,5,82,0,0,985,987,3,202,101,0,
+	986,984,1,0,0,0,987,988,1,0,0,0,988,986,1,0,0,0,988,989,1,0,0,0,989,990,
+	1,0,0,0,990,992,5,121,0,0,991,993,5,91,0,0,992,991,1,0,0,0,992,993,1,0,
+	0,0,993,994,1,0,0,0,994,995,5,87,0,0,995,996,3,32,16,0,996,1013,1,0,0,0,
+	997,999,3,202,101,0,998,1000,5,91,0,0,999,998,1,0,0,0,999,1000,1,0,0,0,
+	1000,1001,1,0,0,0,1001,1002,5,87,0,0,1002,1003,3,32,16,0,1003,1013,1,0,
+	0,0,1004,1005,3,202,101,0,1005,1007,5,88,0,0,1006,1008,5,91,0,0,1007,1006,
+	1,0,0,0,1007,1008,1,0,0,0,1008,1009,1,0,0,0,1009,1010,5,92,0,0,1010,1013,
+	1,0,0,0,1011,1013,3,200,100,0,1012,961,1,0,0,0,1012,964,1,0,0,0,1012,965,
+	1,0,0,0,1012,966,1,0,0,0,1012,982,1,0,0,0,1012,997,1,0,0,0,1012,1004,1,
+	0,0,0,1012,1011,1,0,0,0,1013,1022,1,0,0,0,1014,1015,10,7,0,0,1015,1016,
+	5,75,0,0,1016,1021,3,196,98,8,1017,1018,10,6,0,0,1018,1019,5,95,0,0,1019,
+	1021,3,196,98,7,1020,1014,1,0,0,0,1020,1017,1,0,0,0,1021,1024,1,0,0,0,1022,
+	1020,1,0,0,0,1022,1023,1,0,0,0,1023,197,1,0,0,0,1024,1022,1,0,0,0,1025,
+	1027,3,202,101,0,1026,1028,5,91,0,0,1027,1026,1,0,0,0,1027,1028,1,0,0,0,
+	1028,1029,1,0,0,0,1029,1030,5,90,0,0,1030,1031,3,206,103,0,1031,1072,1,
+	0,0,0,1032,1034,3,202,101,0,1033,1035,5,91,0,0,1034,1033,1,0,0,0,1034,1035,
+	1,0,0,0,1035,1036,1,0,0,0,1036,1037,5,97,0,0,1037,1038,3,206,103,0,1038,
+	1072,1,0,0,0,1039,1041,3,202,101,0,1040,1042,5,91,0,0,1041,1040,1,0,0,0,
+	1041,1042,1,0,0,0,1042,1043,1,0,0,0,1043,1044,5,90,0,0,1044,1045,5,120,
+	0,0,1045,1050,3,78,39,0,1046,1047,5,82,0,0,1047,1049,3,78,39,0,1048,1046,
+	1,0,0,0,1049,1052,1,0,0,0,1050,1048,1,0,0,0,1050,1051,1,0,0,0,1051,1053,
+	1,0,0,0,1052,1050,1,0,0,0,1053,1054,5,121,0,0,1054,1072,1,0,0,0,1055,1057,
+	3,202,101,0,1056,1058,5,91,0,0,1057,1056,1,0,0,0,1057,1058,1,0,0,0,1058,
+	1059,1,0,0,0,1059,1060,5,97,0,0,1060,1061,5,120,0,0,1061,1066,3,78,39,0,
+	1062,1063,5,82,0,0,1063,1065,3,78,39,0,1064,1062,1,0,0,0,1065,1068,1,0,
+	0,0,1066,1064,1,0,0,0,1066,1067,1,0,0,0,1067,1069,1,0,0,0,1068,1066,1,0,
+	0,0,1069,1070,5,121,0,0,1070,1072,1,0,0,0,1071,1025,1,0,0,0,1071,1032,1,
+	0,0,0,1071,1039,1,0,0,0,1071,1055,1,0,0,0,1072,199,1,0,0,0,1073,1074,3,
+	206,103,0,1074,1075,5,80,0,0,1075,1076,3,220,110,0,1076,201,1,0,0,0,1077,
+	1083,3,204,102,0,1078,1079,3,204,102,0,1079,1080,3,232,116,0,1080,1081,
+	3,204,102,0,1081,1083,1,0,0,0,1082,1077,1,0,0,0,1082,1078,1,0,0,0,1083,
+	203,1,0,0,0,1084,1085,6,102,-1,0,1085,1089,3,206,103,0,1086,1087,7,5,0,
+	0,1087,1089,3,204,102,3,1088,1084,1,0,0,0,1088,1086,1,0,0,0,1089,1098,1,
+	0,0,0,1090,1091,10,2,0,0,1091,1092,7,6,0,0,1092,1097,3,204,102,3,1093,1094,
+	10,1,0,0,1094,1095,7,5,0,0,1095,1097,3,204,102,2,1096,1090,1,0,0,0,1096,
+	1093,1,0,0,0,1097,1100,1,0,0,0,1098,1096,1,0,0,0,1098,1099,1,0,0,0,1099,
+	205,1,0,0,0,1100,1098,1,0,0,0,1101,1102,6,103,-1,0,1102,1110,3,220,110,
+	0,1103,1110,3,56,28,0,1104,1110,3,208,104,0,1105,1106,5,120,0,0,1106,1107,
+	3,196,98,0,1107,1108,5,121,0,0,1108,1110,1,0,0,0,1109,1101,1,0,0,0,1109,
+	1103,1,0,0,0,1109,1104,1,0,0,0,1109,1105,1,0,0,0,1110,1116,1,0,0,0,1111,
+	1112,10,1,0,0,1112,1113,5,79,0,0,1113,1115,3,12,6,0,1114,1111,1,0,0,0,1115,
+	1118,1,0,0,0,1116,1114,1,0,0,0,1116,1117,1,0,0,0,1117,207,1,0,0,0,1118,
+	1116,1,0,0,0,1119,1120,3,210,105,0,1120,1140,5,120,0,0,1121,1141,5,109,
+	0,0,1122,1125,3,196,98,0,1123,1125,3,212,106,0,1124,1122,1,0,0,0,1124,1123,
+	1,0,0,0,1125,1133,1,0,0,0,1126,1129,5,82,0,0,1127,1130,3,196,98,0,1128,
+	1130,3,212,106,0,1129,1127,1,0,0,0,1129,1128,1,0,0,0,1130,1132,1,0,0,0,
+	1131,1126,1,0,0,0,1132,1135,1,0,0,0,1133,1131,1,0,0,0,1133,1134,1,0,0,0,
+	1134,1138,1,0,0,0,1135,1133,1,0,0,0,1136,1137,5,82,0,0,1137,1139,3,214,
+	107,0,1138,1136,1,0,0,0,1138,1139,1,0,0,0,1139,1141,1,0,0,0,1140,1121,1,
+	0,0,0,1140,1124,1,0,0,0,1140,1141,1,0,0,0,1141,1142,1,0,0,0,1142,1143,5,
+	121,0,0,1143,209,1,0,0,0,1144,1148,3,76,38,0,1145,1148,5,86,0,0,1146,1148,
+	5,89,0,0,1147,1144,1,0,0,0,1147,1145,1,0,0,0,1147,1146,1,0,0,0,1148,211,
+	1,0,0,0,1149,1158,5,120,0,0,1150,1155,3,66,33,0,1151,1152,5,82,0,0,1152,
+	1154,3,66,33,0,1153,1151,1,0,0,0,1154,1157,1,0,0,0,1155,1153,1,0,0,0,1155,
+	1156,1,0,0,0,1156,1159,1,0,0,0,1157,1155,1,0,0,0,1158,1150,1,0,0,0,1158,
+	1159,1,0,0,0,1159,1160,1,0,0,0,1160,1161,5,121,0,0,1161,1162,5,114,0,0,
+	1162,1168,3,196,98,0,1163,1164,3,66,33,0,1164,1165,5,114,0,0,1165,1166,
+	3,196,98,0,1166,1168,1,0,0,0,1167,1149,1,0,0,0,1167,1163,1,0,0,0,1168,213,
+	1,0,0,0,1169,1178,5,112,0,0,1170,1175,3,216,108,0,1171,1172,5,82,0,0,1172,
+	1174,3,216,108,0,1173,1171,1,0,0,0,1174,1177,1,0,0,0,1175,1173,1,0,0,0,
+	1175,1176,1,0,0,0,1176,1179,1,0,0,0,1177,1175,1,0,0,0,1178,1170,1,0,0,0,
+	1178,1179,1,0,0,0,1179,1180,1,0,0,0,1180,1181,5,113,0,0,1181,215,1,0,0,
+	0,1182,1183,3,230,115,0,1183,1184,5,80,0,0,1184,1185,3,218,109,0,1185,217,
+	1,0,0,0,1186,1189,3,220,110,0,1187,1189,3,214,107,0,1188,1186,1,0,0,0,1188,
+	1187,1,0,0,0,1189,219,1,0,0,0,1190,1233,5,92,0,0,1191,1192,3,228,114,0,
+	1192,1193,5,122,0,0,1193,1233,1,0,0,0,1194,1233,3,226,113,0,1195,1233,3,
+	228,114,0,1196,1233,3,222,111,0,1197,1233,3,72,36,0,1198,1233,3,230,115,
+	0,1199,1200,5,118,0,0,1200,1205,3,224,112,0,1201,1202,5,82,0,0,1202,1204,
+	3,224,112,0,1203,1201,1,0,0,0,1204,1207,1,0,0,0,1205,1203,1,0,0,0,1205,
+	1206,1,0,0,0,1206,1208,1,0,0,0,1207,1205,1,0,0,0,1208,1209,5,119,0,0,1209,
+	1233,1,0,0,0,1210,1211,5,118,0,0,1211,1216,3,222,111,0,1212,1213,5,82,0,
+	0,1213,1215,3,222,111,0,1214,1212,1,0,0,0,1215,1218,1,0,0,0,1216,1214,1,
+	0,0,0,1216,1217,1,0,0,0,1217,1219,1,0,0,0,1218,1216,1,0,0,0,1219,1220,5,
+	119,0,0,1220,1233,1,0,0,0,1221,1222,5,118,0,0,1222,1227,3,230,115,0,1223,
+	1224,5,82,0,0,1224,1226,3,230,115,0,1225,1223,1,0,0,0,1226,1229,1,0,0,0,
+	1227,1225,1,0,0,0,1227,1228,1,0,0,0,1228,1230,1,0,0,0,1229,1227,1,0,0,0,
+	1230,1231,5,119,0,0,1231,1233,1,0,0,0,1232,1190,1,0,0,0,1232,1191,1,0,0,
+	0,1232,1194,1,0,0,0,1232,1195,1,0,0,0,1232,1196,1,0,0,0,1232,1197,1,0,0,
+	0,1232,1198,1,0,0,0,1232,1199,1,0,0,0,1232,1210,1,0,0,0,1232,1221,1,0,0,
+	0,1233,221,1,0,0,0,1234,1235,7,7,0,0,1235,223,1,0,0,0,1236,1239,3,226,113,
+	0,1237,1239,3,228,114,0,1238,1236,1,0,0,0,1238,1237,1,0,0,0,1239,225,1,
+	0,0,0,1240,1242,7,5,0,0,1241,1240,1,0,0,0,1241,1242,1,0,0,0,1242,1243,1,
+	0,0,0,1243,1244,5,74,0,0,1244,227,1,0,0,0,1245,1247,7,5,0,0,1246,1245,1,
+	0,0,0,1246,1247,1,0,0,0,1247,1248,1,0,0,0,1248,1249,5,73,0,0,1249,229,1,
+	0,0,0,1250,1251,5,72,0,0,1251,231,1,0,0,0,1252,1253,7,8,0,0,1253,233,1,
+	0,0,0,1254,1255,5,41,0,0,1255,1256,5,159,0,0,1256,1257,3,238,119,0,1257,
+	1258,3,240,120,0,1258,1277,1,0,0,0,1259,1261,7,9,0,0,1260,1262,5,160,0,
+	0,1261,1260,1,0,0,0,1261,1262,1,0,0,0,1262,1263,1,0,0,0,1263,1264,5,159,
+	0,0,1264,1265,3,236,118,0,1265,1266,3,240,120,0,1266,1277,1,0,0,0,1267,
+	1268,5,44,0,0,1268,1269,5,159,0,0,1269,1270,3,236,118,0,1270,1271,3,240,
+	120,0,1271,1277,1,0,0,0,1272,1273,5,46,0,0,1273,1274,3,236,118,0,1274,1275,
+	3,240,120,0,1275,1277,1,0,0,0,1276,1254,1,0,0,0,1276,1259,1,0,0,0,1276,
+	1267,1,0,0,0,1276,1272,1,0,0,0,1277,235,1,0,0,0,1278,1281,3,32,16,0,1279,
+	1281,3,36,18,0,1280,1278,1,0,0,0,1280,1279,1,0,0,0,1281,237,1,0,0,0,1282,
+	1284,3,36,18,0,1283,1285,5,188,0,0,1284,1283,1,0,0,0,1284,1285,1,0,0,0,
+	1285,1286,1,0,0,0,1286,1287,5,132,0,0,1287,1290,1,0,0,0,1288,1290,3,36,
+	18,0,1289,1282,1,0,0,0,1289,1288,1,0,0,0,1290,239,1,0,0,0,1291,1292,5,94,
+	0,0,1292,1297,3,196,98,0,1293,1294,5,82,0,0,1294,1296,3,196,98,0,1295,1293,
+	1,0,0,0,1296,1299,1,0,0,0,1297,1295,1,0,0,0,1297,1298,1,0,0,0,1298,241,
+	1,0,0,0,1299,1297,1,0,0,0,1300,1304,5,53,0,0,1301,1303,3,246,123,0,1302,
+	1301,1,0,0,0,1303,1306,1,0,0,0,1304,1302,1,0,0,0,1304,1305,1,0,0,0,1305,
+	1310,1,0,0,0,1306,1304,1,0,0,0,1307,1308,3,244,122,0,1308,1309,5,77,0,0,
+	1309,1311,1,0,0,0,1310,1307,1,0,0,0,1310,1311,1,0,0,0,1311,1312,1,0,0,0,
+	1312,1313,5,120,0,0,1313,1314,5,116,0,0,1314,1361,5,121,0,0,1315,1319,5,
+	53,0,0,1316,1318,3,246,123,0,1317,1316,1,0,0,0,1318,1321,1,0,0,0,1319,1317,
+	1,0,0,0,1319,1320,1,0,0,0,1320,1325,1,0,0,0,1321,1319,1,0,0,0,1322,1323,
+	3,244,122,0,1323,1324,5,77,0,0,1324,1326,1,0,0,0,1325,1322,1,0,0,0,1325,
+	1326,1,0,0,0,1326,1327,1,0,0,0,1327,1361,5,116,0,0,1328,1332,5,53,0,0,1329,
+	1331,3,246,123,0,1330,1329,1,0,0,0,1331,1334,1,0,0,0,1332,1330,1,0,0,0,
+	1332,1333,1,0,0,0,1333,1338,1,0,0,0,1334,1332,1,0,0,0,1335,1336,3,244,122,
+	0,1336,1337,5,77,0,0,1337,1339,1,0,0,0,1338,1335,1,0,0,0,1338,1339,1,0,
+	0,0,1339,1340,1,0,0,0,1340,1342,5,120,0,0,1341,1343,3,254,127,0,1342,1341,
+	1,0,0,0,1343,1344,1,0,0,0,1344,1342,1,0,0,0,1344,1345,1,0,0,0,1345,1346,
+	1,0,0,0,1346,1347,5,121,0,0,1347,1361,1,0,0,0,1348,1352,5,53,0,0,1349,1351,
+	3,246,123,0,1350,1349,1,0,0,0,1351,1354,1,0,0,0,1352,1350,1,0,0,0,1352,
+	1353,1,0,0,0,1353,1356,1,0,0,0,1354,1352,1,0,0,0,1355,1357,3,254,127,0,
+	1356,1355,1,0,0,0,1357,1358,1,0,0,0,1358,1356,1,0,0,0,1358,1359,1,0,0,0,
+	1359,1361,1,0,0,0,1360,1300,1,0,0,0,1360,1315,1,0,0,0,1360,1328,1,0,0,0,
+	1360,1348,1,0,0,0,1361,243,1,0,0,0,1362,1363,7,1,0,0,1363,245,1,0,0,0,1364,
+	1365,3,248,124,0,1365,1366,5,77,0,0,1366,1367,3,250,125,0,1367,247,1,0,
+	0,0,1368,1369,7,10,0,0,1369,249,1,0,0,0,1370,1375,3,256,128,0,1371,1372,
+	5,82,0,0,1372,1374,3,256,128,0,1373,1371,1,0,0,0,1374,1377,1,0,0,0,1375,
+	1373,1,0,0,0,1375,1376,1,0,0,0,1376,1381,1,0,0,0,1377,1375,1,0,0,0,1378,
+	1381,5,123,0,0,1379,1381,5,116,0,0,1380,1370,1,0,0,0,1380,1378,1,0,0,0,
+	1380,1379,1,0,0,0,1381,251,1,0,0,0,1382,1383,7,11,0,0,1383,253,1,0,0,0,
+	1384,1386,3,252,126,0,1385,1384,1,0,0,0,1386,1387,1,0,0,0,1387,1385,1,0,
+	0,0,1387,1388,1,0,0,0,1388,1398,1,0,0,0,1389,1393,5,120,0,0,1390,1392,3,
+	254,127,0,1391,1390,1,0,0,0,1392,1395,1,0,0,0,1393,1391,1,0,0,0,1393,1394,
+	1,0,0,0,1394,1396,1,0,0,0,1395,1393,1,0,0,0,1396,1398,5,121,0,0,1397,1385,
+	1,0,0,0,1397,1389,1,0,0,0,1398,255,1,0,0,0,1399,1400,3,258,129,0,1400,1401,
+	5,80,0,0,1401,1402,3,262,131,0,1402,1409,1,0,0,0,1403,1404,3,262,131,0,
+	1404,1405,5,79,0,0,1405,1406,3,260,130,0,1406,1409,1,0,0,0,1407,1409,3,
+	264,132,0,1408,1399,1,0,0,0,1408,1403,1,0,0,0,1408,1407,1,0,0,0,1409,257,
+	1,0,0,0,1410,1411,7,12,0,0,1411,259,1,0,0,0,1412,1413,7,12,0,0,1413,261,
+	1,0,0,0,1414,1415,7,12,0,0,1415,263,1,0,0,0,1416,1417,7,13,0,0,1417,265,
+	1,0,0,0,143,269,275,292,305,345,360,366,386,391,400,404,408,416,426,431,
+	436,439,455,463,467,474,480,484,493,500,505,514,521,529,538,541,546,548,
+	552,556,560,565,569,574,582,591,596,600,614,625,631,638,647,656,679,687,
+	690,697,708,715,723,726,734,748,757,774,784,790,792,796,801,815,822,849,
+	852,856,865,880,912,924,934,938,941,956,959,968,977,988,992,999,1007,1012,
+	1020,1022,1027,1034,1041,1050,1057,1066,1071,1082,1088,1096,1098,1109,1116,
+	1124,1129,1133,1138,1140,1147,1155,1158,1167,1175,1178,1188,1205,1216,1227,
+	1232,1238,1241,1246,1261,1276,1280,1284,1289,1297,1304,1310,1319,1325,1332,
+	1338,1344,1352,1358,1360,1375,1380,1387,1393,1397,1408];
 
 	private static __ATN: ATN;
 	public static get _ATN(): ATN {
@@ -8260,6 +8308,9 @@ export class ProcessingCommandContext extends ParserRuleContext {
 	}
 	public denseVectorCommand(): DenseVectorCommandContext {
 		return this.getTypedRuleContext(DenseVectorCommandContext, 0) as DenseVectorCommandContext;
+	}
+	public decisionCommand(): DecisionCommandContext {
+		return this.getTypedRuleContext(DecisionCommandContext, 0) as DecisionCommandContext;
 	}
 	public describeCommand(): DescribeCommandContext {
 		return this.getTypedRuleContext(DescribeCommandContext, 0) as DescribeCommandContext;
@@ -10429,6 +10480,44 @@ export class RerankCommandContext extends ParserRuleContext {
 	public exitRule(listener: esql_parserListener): void {
 	    if(listener.exitRerankCommand) {
 	 		listener.exitRerankCommand(this);
+		}
+	}
+}
+
+
+export class DecisionCommandContext extends ParserRuleContext {
+	public _decisions!: FieldsContext;
+	public _inputFields!: FieldsContext;
+	constructor(parser?: esql_parser, parent?: ParserRuleContext, invokingState?: number) {
+		super(parent, invokingState);
+    	this.parser = parser;
+	}
+	public DECISION(): TerminalNode {
+		return this.getToken(esql_parser.DECISION, 0);
+	}
+	public ON(): TerminalNode {
+		return this.getToken(esql_parser.ON, 0);
+	}
+	public commandNamedParameters(): CommandNamedParametersContext {
+		return this.getTypedRuleContext(CommandNamedParametersContext, 0) as CommandNamedParametersContext;
+	}
+	public fields_list(): FieldsContext[] {
+		return this.getTypedRuleContexts(FieldsContext) as FieldsContext[];
+	}
+	public fields(i: number): FieldsContext {
+		return this.getTypedRuleContext(FieldsContext, i) as FieldsContext;
+	}
+    public get ruleIndex(): number {
+    	return esql_parser.RULE_decisionCommand;
+	}
+	public enterRule(listener: esql_parserListener): void {
+	    if(listener.enterDecisionCommand) {
+	 		listener.enterDecisionCommand(this);
+		}
+	}
+	public exitRule(listener: esql_parserListener): void {
+	    if(listener.exitDecisionCommand) {
+	 		listener.exitDecisionCommand(this);
 		}
 	}
 }
@@ -12861,14 +12950,14 @@ export class JoinCommandContext extends ParserRuleContext {
 	public JOIN_LOOKUP(): TerminalNode {
 		return this.getToken(esql_parser.JOIN_LOOKUP, 0);
 	}
-	public DEV_JOIN_RIGHT(): TerminalNode {
-		return this.getToken(esql_parser.DEV_JOIN_RIGHT, 0);
-	}
 	public subqueryJoinTarget(): SubqueryJoinTargetContext {
 		return this.getTypedRuleContext(SubqueryJoinTargetContext, 0) as SubqueryJoinTargetContext;
 	}
 	public DEV_JOIN_LEFT(): TerminalNode {
 		return this.getToken(esql_parser.DEV_JOIN_LEFT, 0);
+	}
+	public DEV_JOIN_RIGHT(): TerminalNode {
+		return this.getToken(esql_parser.DEV_JOIN_RIGHT, 0);
 	}
 	public DEV_JOIN_OUTER(): TerminalNode {
 		return this.getToken(esql_parser.DEV_JOIN_OUTER, 0);
