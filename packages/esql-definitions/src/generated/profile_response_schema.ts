@@ -464,6 +464,23 @@ export const esqlProfileResponseSchema = {
     split_discovery_probes: {
       type: 'integer',
     },
+    external_listing_mode: {
+      enum: [
+        'eager',
+        'paged_local',
+        'paged_broker',
+      ],
+    },
+    external_listing_refill_pages: {
+      type: 'integer',
+    },
+    external_listing_empty_waits: {
+      type: 'integer',
+    },
+    cache: {
+      type: 'object',
+      additionalProperties: {},
+    },
     cost: {
       type: 'object',
       properties: {
@@ -950,6 +967,10 @@ export const esqlProfileResponseSchema = {
                                 },
                               ],
                             },
+                            cache: {
+                              type: 'object',
+                              additionalProperties: {},
+                            },
                             failure: {
                               type: 'string',
                             },
@@ -1038,6 +1059,82 @@ export const esqlProfileResponseSchema = {
                           },
                           required: [
                             'bytes_read',
+                          ],
+                          additionalProperties: false,
+                        },
+                        {
+                          type: 'object',
+                          properties: {
+                            mode: {
+                              enum: [
+                                'event',
+                                'sequence',
+                                'sample',
+                              ],
+                            },
+                            indices: {
+                              type: 'array',
+                              items: {
+                                type: 'string',
+                              },
+                            },
+                            size: {
+                              type: 'integer',
+                            },
+                            field_caps_reused: {
+                              type: 'boolean',
+                            },
+                            search: {
+                              type: 'object',
+                              properties: {
+                                matches: {
+                                  type: 'integer',
+                                },
+                                took_millis: {
+                                  type: 'integer',
+                                },
+                                took_time: {
+                                  type: 'string',
+                                },
+                                timed_out: {
+                                  type: 'boolean',
+                                },
+                                shard_failures: {
+                                  type: 'integer',
+                                },
+                              },
+                              required: [
+                                'matches',
+                                'took_millis',
+                                'timed_out',
+                                'shard_failures',
+                              ],
+                              additionalProperties: false,
+                            },
+                            process_nanos: {
+                              type: 'integer',
+                            },
+                            process_time: {
+                              type: 'string',
+                            },
+                            pages_emitted: {
+                              type: 'integer',
+                            },
+                            rows_emitted: {
+                              type: 'integer',
+                            },
+                            failure: {
+                              type: 'string',
+                            },
+                          },
+                          required: [
+                            'mode',
+                            'indices',
+                            'size',
+                            'field_caps_reused',
+                            'process_nanos',
+                            'pages_emitted',
+                            'rows_emitted',
                           ],
                           additionalProperties: false,
                         },

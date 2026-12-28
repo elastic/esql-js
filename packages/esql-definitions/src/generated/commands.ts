@@ -17,6 +17,9 @@ export const commandDefinitions: CommandDefinition[] = [
     observabilityTier: 'COMPLETE',
   },
   {
+    name: 'decision',
+  },
+  {
     name: 'dedup',
   },
   {
